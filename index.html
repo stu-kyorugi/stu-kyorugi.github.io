@@ -3,10 +3,405 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-  <title>STU Kyorugi</title>
+  <title>STU Landslagsledning – Kyorugi</title>
+  <meta name="description" content="Officiell portal för Svenska Taekwondounionens Landslagsledning (Kyorugi) – öppna formulär och publik information.">
+  <style>
+    :root {
+      --stu-navy: #002b5c;
+      --stu-blue: #004b8d;
+      --stu-blue-soft: #eef4fb;
+      --stu-gold: #fecc00;
+      --text: #16202e;
+      --muted: #526071;
+      --border: #d8e1ec;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--stu-navy);
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.45rem 1.25rem;
+      border-bottom: 3px solid var(--stu-gold);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--stu-navy) 0%, var(--stu-blue) 100%);
+      color: #fff;
+      padding: 2.6rem 1.25rem 2.3rem;
+    }
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+    .hero-logo {
+      width: 96px;
+      height: auto;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+    }
+    .hero-text { min-width: 0; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--stu-gold);
+      color: var(--stu-navy);
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+    header.hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+    header.hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 640px;
+      font-size: 1rem;
+    }
+    main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.25rem;
+    }
+    .intro-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.45rem;
+      box-shadow: 0 2px 8px rgba(0, 43, 92, 0.04);
+      font-size: 0.97rem;
+      color: var(--text);
+    }
+    .intro-block p { margin: 0; }
+    .intro-block p + p { margin-top: 0.55rem; color: var(--muted); font-size: 0.92rem; }
+    hr.section-divider {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--stu-gold) 0%, var(--stu-blue) 45%, var(--border) 100%);
+      margin: 2.1rem 0 1.6rem;
+      border-radius: 2px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.32rem;
+      color: var(--stu-navy);
+      font-weight: 800;
+    }
+    .section-head .sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+    .doc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--stu-blue);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem 1.3rem;
+      box-shadow: 0 2px 10px rgba(0, 43, 92, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 0.12s, box-shadow 0.15s;
+    }
+    .doc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 43, 92, 0.09);
+    }
+    .doc-card.featured { border-top-color: var(--stu-gold); }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .tag-pill {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--stu-blue-soft);
+      color: var(--stu-navy);
+      border: 1px solid #cbd9ea;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .status-open { background: #dcfce7; color: #166534; }
+    .status-edit { background: #fef3c7; color: #92400e; }
+    .status-closed { background: #fee2e2; color: #991b1b; }
+    .status-loading { background: #f1f5f9; color: #475569; }
+    .doc-card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--stu-navy);
+      line-height: 1.3;
+    }
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .doc-meta strong { color: var(--text); font-weight: 600; }
+    .doc-card p.desc {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: 8px;
+      background: var(--stu-blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .cta:hover { background: var(--stu-navy); }
+    .doc-card.featured .cta { background: var(--stu-gold); color: var(--stu-navy); }
+    .doc-card.featured .cta:hover { background: #f0be00; }
+    .overview-link {
+      margin-top: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .overview-link a {
+      color: var(--stu-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .overview-link a:hover { text-decoration: underline; }
+    footer {
+      flex-shrink: 0;
+      background: var(--stu-navy);
+      color: rgba(255, 255, 255, 0.86);
+      border-top: 3px solid var(--stu-gold);
+      padding: 1.5rem 1.25rem;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+    }
+    .footer-inner strong { color: #fff; }
+    footer a {
+      color: var(--stu-gold);
+      text-decoration: none;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      header.hero { padding: 2rem 1rem 1.75rem; }
+      .hero-inner { flex-direction: column; text-align: center; gap: 1rem; }
+      .hero-logo { width: 82px; }
+      header.hero h1 { font-size: 1.55rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
 </head>
 <body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Svenska Taekwondounionen</span>
+      <span>Landslagsledning &middot; Kyorugi</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <img src="assets/stu-logo.png" alt="Svenska Taekwondounionen logotyp" class="hero-logo">
+      <div class="hero-text">
+        <div class="hero-tag">Publik portal &middot; Kyorugi</div>
+        <h1>Välkommen till STU Landslagsledning</h1>
+        <p>Här samlar vi våra öppna formulär, intresseanmälningar och annan publik information inför internationella tävlingar och mästerskap.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro-block">
+      <p><strong>För atleter, coacher och föreningar:</strong> På denna sida hittar du aktuella dokument och formulär som Svenska Taekwondounionens Landslagsledning (Kyorugi) publicerar öppet.</p>
+      <p>Samtliga formulär är öppna att läsa utan inloggning. För att fylla i, spara utkast eller skicka in en anmälan loggar du in eller skapar ett konto (Google eller e-post) inne på respektive formulärsida.</p>
+    </div>
+
+    <hr class="section-divider" aria-hidden="true">
+
+    <div class="section-head">
+      <h2>Öppna dokument &amp; formulär</h2>
+      <span class="sub" id="docsSubtitle">Aktuella formulär (status hämtas i realtid)</span>
+    </div>
+
+    <div class="docs-grid" id="docsGrid">
+      <article class="doc-card featured" data-slug="kadett-vm-2027-top2">
+        <div class="badges">
+          <span class="tag-pill" data-field="tag">Huvudtag: Kadett-VM 2027</span>
+          <span class="status-pill status-open" data-field="status"><span class="status-dot"></span>Nyanmälan öppen</span>
+        </div>
+        <h3>Kadett-VM 2027 – 1:a &amp; 2:a</h3>
+        <div class="doc-meta">
+          <span><strong>Typ:</strong> Formulär</span>
+          <span><strong>Publicerad:</strong> 2026-12-23</span>
+        </div>
+        <p class="desc">Intresseanmälan för nuvarande <strong>1:or och 2:or från SM 2026</strong> i kadettklasserna inför uttagningen till Kadett-VM i Heraklion (21–25 april 2027).</p>
+        <a class="cta" href="Anm%C3%A4lan/2027/kadett-vm-1-2.html">Öppna formulär &rarr;</a>
+      </article>
+
+      <article class="doc-card" data-slug="kadett-vm-2027-allman">
+        <div class="badges">
+          <span class="tag-pill" data-field="tag">Huvudtag: Kadett-VM 2027</span>
+          <span class="status-pill status-open" data-field="status"><span class="status-dot"></span>Nyanmälan öppen</span>
+        </div>
+        <h3>Kadett-VM 2027 – Allmän intresseanmälan</h3>
+        <div class="doc-meta">
+          <span><strong>Typ:</strong> Formulär</span>
+          <span><strong>Publicerad:</strong> 2026-12-23</span>
+        </div>
+        <p class="desc">Öppen intresseanmälan för <strong>3:or och utmanare (född 2013–2015)</strong> som vill kvala till Kadett-VM 2027 via öppen uttagning (2 av 5 utvalda tävlingar, minst 1 vunnen match).</p>
+        <a class="cta" href="Anm%C3%A4lan/2027/kadett-vm-allman.html">Öppna formulär &rarr;</a>
+      </article>
+    </div>
+
+    <p class="overview-link">
+      Visa samlad formuläröversikt för 2027: <a href="Anm%C3%A4lan/2027/">/Anmälan/2027/ &rarr;</a>
+    </p>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Svenska Taekwondounionen (STU)</strong> &middot; Landslagsledning Kyorugi
+      </div>
+      <div>
+        Kontakt: <a href="mailto:landslag.kyorugi@svenskataekwondounionen.se">landslag.kyorugi@&#8203;svenskataekwondounionen.se</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://herpjzolhsbeuirhyhqx.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_joBK4EOxHkbQ6hAZMe-p6w_f2Nddras";
+
+      const STATUS_MAP = {
+        open:      { label: "Nyanmälan öppen", cls: "status-open" },
+        edit_only: { label: "Redigering öppen", cls: "status-edit" },
+        closed:    { label: "Stängd",           cls: "status-closed" }
+      };
+
+      async function syncFormStatuses() {
+        try {
+          const res = await fetch(
+            SUPABASE_URL + "/rest/v1/forms?select=slug,name,tag,subtype,state,updated_at",
+            {
+              headers: {
+                "apikey": SUPABASE_KEY,
+                "Accept-Profile": "stu_landslag"
+              }
+            }
+          );
+          if (!res.ok) return;
+          const rows = await res.json();
+          if (!Array.isArray(rows)) return;
+
+          rows.forEach(function (row) {
+            const card = document.querySelector('.doc-card[data-slug="' + row.slug + '"]');
+            if (!card) return;
+
+            if (row.tag) {
+              const tagEl = card.querySelector('[data-field="tag"]');
+              if (tagEl) tagEl.textContent = "Huvudtag: " + row.tag;
+            }
+
+            const info = STATUS_MAP[row.state] || { label: row.state || "Okänd", cls: "status-loading" };
+            const statusEl = card.querySelector('[data-field="status"]');
+            if (statusEl) {
+              statusEl.className = "status-pill " + info.cls;
+              statusEl.innerHTML = '<span class="status-dot"></span>' + info.label;
+            }
+          });
+        } catch (err) {
+          // Keep static fallback silently if offline
+        }
+      }
+
+      syncFormStatuses();
+    })();
+  </script>
 </body>
 </html>
