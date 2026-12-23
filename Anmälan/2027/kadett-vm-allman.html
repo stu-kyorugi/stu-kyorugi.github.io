@@ -403,6 +403,65 @@
     }
     footer a { color: var(--stu-blue); text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
+    .rule-tip-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .rule-tip-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-bottom: 1.5px dotted var(--stu-blue);
+      color: var(--stu-navy);
+      font-weight: 700;
+      cursor: help;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      padding: 0;
+      font-size: inherit;
+      font-family: inherit;
+    }
+    .rule-tip-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--stu-blue);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .rule-tip-box {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      z-index: 60;
+      width: min(330px, 82vw);
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.45;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+    }
+    .rule-tip-box strong { color: var(--stu-gold); }
+    .rule-tip-box ul { margin: 0.35rem 0 0; padding-left: 1.15rem; }
+    .rule-tip-box li { margin-bottom: 0.2rem; }
+    .rule-tip-wrap:hover .rule-tip-box,
+    .rule-tip-wrap:focus-within .rule-tip-box,
+    .rule-tip-wrap.open .rule-tip-box {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -469,6 +528,7 @@
       <div class="highlight-note">
         <strong>Viktigt &amp; generella villkor:</strong>
         <ul style="margin:0.35rem 0 0;padding-left:1.25rem;">
+          <li>Endast nuvarande <span class="rule-tip-wrap" id="rule-tip-trea"><button type="button" class="rule-tip-trigger" aria-describedby="trea-tooltip">3:or <span class="rule-tip-q" aria-hidden="true">?</span></button><span class="rule-tip-box" id="trea-tooltip" role="tooltip"><strong>Enligt tävlingsreglementet räknas som 3:a:</strong><ul><li><strong>1:a som byter viktklass</strong> (under förutsättning att den nya viktklassen är tom).</li><li><strong>Minior-1:a som flyttar upp</strong> till kadett.</li><li>Ordinarie 3:a i aktuell viktklass på SM.</li></ul></span></span> kommer att tas hänsyn till.</li>
           <li>För Kadett-VM krävs <strong>minst en vunnen match</strong> för att medalj ska räknas.</li>
           <li><strong>Kostnader:</strong> Utövaren/vårdnadshavaren står själv för samtliga kostnader (resa, boende, anmälningsavgifter m.m.).</li>
           <li><strong>Coaching:</strong> Under mästerskapet tillåts <strong>enbart coacher från landslagsledningen</strong> att coacha.</li>
@@ -562,6 +622,7 @@
               <option value="Damer +59 kg">Damer +59 kg</option>
             </optgroup>
           </select>
+          <span class="hint"><strong>Notering:</strong> Endast 1:or får efter tävlingar byta viktklass, under förutsättning att den nya viktklassen är tom.</span>
         </div>
       </div>
 
@@ -1028,6 +1089,20 @@
       currentUser = session ? session.user : null;
       refreshSession();
     });
+
+    const treaWrap = document.getElementById('rule-tip-trea');
+    if (treaWrap) {
+      const treaBtn = treaWrap.querySelector('.rule-tip-trigger');
+      if (treaBtn) {
+        treaBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          treaWrap.classList.toggle('open');
+        });
+      }
+      document.addEventListener('click', (e) => {
+        if (!treaWrap.contains(e.target)) treaWrap.classList.remove('open');
+      });
+    }
 
     setFormEditable(false);
     refreshSession();
