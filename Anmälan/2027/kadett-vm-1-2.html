@@ -467,7 +467,13 @@
         </div>
       </div>
       <div class="highlight-note">
-        <strong>Viktigt:</strong> För Kadett-VM krävs <strong>minst en vunnen match</strong> för att medalj ska räknas. Anmälan kan sparas som utkast och uppdateras löpande när nya resultat blir klara.
+        <strong>Viktigt &amp; generella villkor:</strong>
+        <ul style="margin:0.35rem 0 0;padding-left:1.25rem;">
+          <li>För Kadett-VM krävs <strong>minst en vunnen match</strong> för att medalj ska räknas.</li>
+          <li><strong>Kostnader:</strong> Utövaren/vårdnadshavaren står själv för samtliga kostnader (resa, boende, anmälningsavgifter m.m.).</li>
+          <li><strong>Coaching:</strong> Under mästerskapet tillåts <strong>enbart coacher från landslagsledningen</strong> att coacha.</li>
+          <li>Anmälan kan sparas som utkast och uppdateras löpande när nya resultat blir klara.</li>
+        </ul>
       </div>
     </section>
 
@@ -579,10 +585,20 @@
         <textarea id="f-kommentar" data-key="kommentar" rows="2" placeholder="Valfri information till landslagsledningen…"></textarea>
       </div>
 
-      <label class="comp-item" id="confirm-wrap" style="margin-bottom:1rem;background:#eef4fb;border-color:#bfd3ea;">
-        <input type="checkbox" id="f-bekrafta" data-key="bekraftad">
-        <span>Jag (utövare/vårdnadshavare) har tagit del av uttagningskriterierna inför Kadett-VM 2027 och bekräftar att uppgifterna stämmer.</span>
-      </label>
+      <div class="comp-list" style="margin-bottom:1rem;">
+        <label class="comp-item" style="background:#eef4fb;border-color:#bfd3ea;">
+          <input type="checkbox" id="f-bekrafta" data-key="bekraftad">
+          <span>Jag (utövare/vårdnadshavare) har tagit del av uttagningskriterierna inför Kadett-VM 2027 och bekräftar att uppgifterna stämmer.</span>
+        </label>
+        <label class="comp-item" style="background:#eef4fb;border-color:#bfd3ea;">
+          <input type="checkbox" id="f-bekrafta-kostnad" data-key="bekraftad_kostnad">
+          <span>Jag (utövare/vårdnadshavare) är medveten om att jag <strong>betalar allt själv</strong> (samtliga kostnader för resa, boende, anmälningsavgifter m.m.).</span>
+        </label>
+        <label class="comp-item" style="background:#eef4fb;border-color:#bfd3ea;">
+          <input type="checkbox" id="f-bekrafta-coach" data-key="bekraftad_coach">
+          <span>Jag (utövare/vårdnadshavare) är medveten om att <strong>enbart coacher från landslagsledningen tillåts coacha</strong> under mästerskapet.</span>
+        </label>
+      </div>
 
       <div class="submit-row">
         <span id="last-saved" style="font-size:0.82rem;color:var(--muted);">Logga in för att redigera och skicka in.</span>
@@ -770,9 +786,11 @@
       if (!currentUser) return;
       if (status === 'inskickad') {
         if (!formEl.reportValidity()) return;
-        const confirmed = document.getElementById('f-bekrafta').checked;
-        if (!confirmed) {
-          showMsg(formMsg, 'Kryssa i bekräftelserutan längst ner innan du skickar in.', 'warn');
+        const c1 = document.getElementById('f-bekrafta').checked;
+        const c2 = document.getElementById('f-bekrafta-kostnad').checked;
+        const c3 = document.getElementById('f-bekrafta-coach').checked;
+        if (!c1 || !c2 || !c3) {
+          showMsg(formMsg, 'Kryssa i samtliga tre bekräftelserutor längst ner innan du skickar in.', 'warn');
           return;
         }
       }
