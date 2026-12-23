@@ -446,13 +446,20 @@
       <div class="card">
         <div class="table-head">
           <h2>Användare (<span id="user-count">0</span>)</h2>
-          <input type="search" id="search-users" class="search-input" placeholder="Sök namn, e-post eller roll…">
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+            <label id="toggle-other-wrap" class="hidden" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;color:#475569;cursor:pointer;user-select:none;">
+              <input type="checkbox" id="toggle-show-other">
+              <span>Visa även övriga konton (t.ex. klubb)</span>
+            </label>
+            <input type="search" id="search-users" class="search-input" placeholder="Sök namn, e-post eller roll…">
+          </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Användare</th>
+                <th>Källa</th>
                 <th>Roll</th>
                 <th>Status</th>
                 <th>Senast inloggad</th>
@@ -460,7 +467,7 @@
               </tr>
             </thead>
             <tbody id="users-tbody">
-              <tr><td colspan="5" style="color:var(--muted);">Laddar användare…</td></tr>
+              <tr><td colspan="6" style="color:var(--muted);">Laddar användare…</td></tr>
             </tbody>
           </table>
         </div>
@@ -480,6 +487,7 @@
           <li><strong>Editor:</strong> Kan redigera och spara ändringar på rankingsidorna, samt se CSV-export och historik.</li>
           <li><strong>Admin:</strong> Kan redigera samt öppna denna sida för att lista, lägga till, ändra och ta bort användare (kan inte skapa eller ändra <strong>SuperAdmin</strong>).</li>
           <li><strong>SuperAdmin:</strong> Full behörighet inklusive JSON-export/import, återställning och hantering av alla roller inklusive <strong>SuperAdmin</strong>.</li>
+          <li><strong>Separation från klubbkonton:</strong> Endast användare kopplade till <strong>STU Kyorugi</strong> (tabell <code>stu_landslag.editors</code>) visas för <strong>Admin</strong>. <strong>SuperAdmin</strong> kan välja att även visa övriga konton från den gemensamma inloggningstabellen.</li>
           <li><strong>Säkerhet:</strong> Alla rättigheter verifieras i databasen via Supabase Auth och Row Level Security (schema <code>stu_landslag</code>, tabell <code>editors</code>).</li>
         </ul>
       </div>
@@ -512,6 +520,8 @@
     const usersTbody = document.getElementById('users-tbody');
     const userCount = document.getElementById('user-count');
     const searchUsers = document.getElementById('search-users');
+    const toggleOtherWrap = document.getElementById('toggle-other-wrap');
+    const toggleShowOther = document.getElementById('toggle-show-other');
     const addRoleSelect = document.getElementById('add-role');
     const addUserForm = document.getElementById('add-user-form');
 
@@ -577,6 +587,9 @@
         if (rows && rows.length > 0) {
           myRole = rows[0].role || 'Reader';
           myName = rows[0].display_name || myName;
+        } else {
+          await sb.rpc('register_stu_user');
+          myRole = 'Reader';
         }
         if (myRole !== 'Admin' && myRole !== 'SuperAdmin') {
           deniedText.textContent = `Inloggad som ${currentUser.email} med rollen ${myRole}. Adminsidan kräver Admin eller SuperAdmin.`;
@@ -589,6 +602,9 @@
         badge.textContent = myRole;
         badge.className = roleBadgeClass(myRole);
         populateAddRoles();
+        if (toggleOtherWrap) {
+          toggleOtherWrap.classList.toggle('hidden', myRole !== 'SuperAdmin');
+        }
         showView(viewAdmin);
         await loadUsers();
       } catch (err) {
@@ -598,10 +614,10 @@
     }
 
     async function loadUsers() {
-      usersTbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">Laddar användare…</td></tr>';
+      usersTbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">Laddar användare…</td></tr>';
       const { data, error } = await sb.rpc('list_all_users');
       if (error) {
-        usersTbody.innerHTML = `<tr><td colspan="5" style="color:var(--red-fg);">Kunde inte hämta användare: ${esc(error.message)}</td></tr>`;
+        usersTbody.innerHTML = `<tr><td colspan="6" style="color:var(--red-fg);">Kunde inte hämta användare: ${esc(error.message)}</td></tr>`;
         return;
       }
       allUsers = data || [];
@@ -610,15 +626,18 @@
 
     function renderUsers() {
       const q = (searchUsers.value || '').trim().toLowerCase();
+      const showOther = myRole === 'SuperAdmin' && toggleShowOther && toggleShowOther.checked;
       const filtered = allUsers.filter(u => {
+        if (!u.in_editors && !showOther) return false;
         if (!q) return true;
         return (u.email || '').toLowerCase().includes(q)
           || (u.display_name || '').toLowerCase().includes(q)
-          || (u.role || '').toLowerCase().includes(q);
+          || (u.role || '').toLowerCase().includes(q)
+          || (u.origin || '').toLowerCase().includes(q);
       });
       userCount.textContent = filtered.length;
       if (filtered.length === 0) {
-        usersTbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">Inga användare matchade sökningen.</td></tr>';
+        usersTbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">Inga användare matchade sökningen.</td></tr>';
         return;
       }
       const isSuper = myRole === 'SuperAdmin';
@@ -653,11 +672,17 @@
               ? 'Standardroll (Reader) – ingen extra roll att ta bort'
               : 'Ta bort användarens roll';
 
+        const isStu = Boolean(u.in_editors);
+        const originBadge = isStu
+          ? '<span class="pill-src ok" style="background:#dbeafe;color:#1e40af;font-weight:600;">STU Kyorugi</span>'
+          : '<span class="pill-src warn" title="Finns i gemensamma Auth-tabellen men är inte registrerad under STU Kyorugi (t.ex. klubbkonto)">Övrigt / Klubb</span>';
+
         return `<tr>
           <td>
             <div style="font-weight:600;">${esc(u.display_name || u.email)}</div>
             <div class="subtext">${esc(u.email)}${isSelf ? ' (du)' : ''}</div>
           </td>
+          <td>${originBadge}</td>
           <td>
             <select class="role-select" data-email="${esc(u.email)}" data-name="${esc(u.display_name || '')}" ${locked ? 'disabled title="Endast SuperAdmin kan ändra SuperAdmin"' : ''}>
               ${roleOptions}
@@ -709,6 +734,7 @@
     }
 
     searchUsers.addEventListener('input', renderUsers);
+    if (toggleShowOther) toggleShowOther.addEventListener('change', renderUsers);
     document.getElementById('btn-refresh').addEventListener('click', () => {
       setMsg(adminMsg, '', '');
       loadUsers();
@@ -722,7 +748,7 @@
       if (!email) return;
       const btn = document.getElementById('btn-add-user');
       btn.disabled = true;
-      const payload = { email, role };
+      const payload = { email, role, origin: 'stu-kyorugi' };
       if (displayName) payload.display_name = displayName;
       const { error } = await sb.from('editors').upsert(payload, { onConflict: 'email' });
       btn.disabled = false;
