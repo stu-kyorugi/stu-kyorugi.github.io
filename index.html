@@ -49,11 +49,81 @@
       flex-wrap: wrap;
     }
     header.hero {
-      background: linear-gradient(135deg, var(--stu-navy) 0%, var(--stu-blue) 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #000d1f 0%, #001c3d 100%);
       color: #fff;
-      padding: 2.6rem 1.25rem 2.3rem;
+      padding: 3.1rem 1.25rem 2.9rem;
+      min-height: 310px;
+      display: flex;
+      align-items: center;
+    }
+    .hero-seq {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #000d1f;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: 72% center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transform: scale(1.0);
+      will-change: opacity, transform;
+    }
+    .hero-slide.s1 { background-image: url("assets/hero-seq-1.jpg"); background-position: 76% 24%; }
+    .hero-slide.s2 { background-image: url("assets/hero-seq-2.jpg"); background-position: 74% center; }
+    .hero-slide.s3 { background-image: url("assets/hero-seq-3.jpg"); background-position: 76% 28%; }
+    .hero-slide.s4 { background-image: url("assets/hero-seq-4.jpg"); background-position: 76% 42%; }
+
+    .hero-seq.play .hero-slide.s1 { animation: seq1 3.6s ease-in-out 0s forwards; }
+    .hero-seq.play .hero-slide.s2 { animation: seq2 3.8s ease-in-out 2.8s forwards; }
+    .hero-seq.play .hero-slide.s3 { animation: seq3 4.0s ease-in-out 5.8s forwards; }
+    .hero-seq.play .hero-slide.s4 { animation: seq4 6.2s ease-in-out 9.0s forwards; }
+
+    @keyframes seq1 {
+      0%   { opacity: 0; transform: scale(1.02); }
+      18%  { opacity: 0.92; transform: scale(1.03); }
+      78%  { opacity: 0.92; transform: scale(1.07); }
+      100% { opacity: 0; transform: scale(1.09); }
+    }
+    @keyframes seq2 {
+      0%   { opacity: 0; transform: scale(1.04) translateX(8px); }
+      20%  { opacity: 0.95; transform: scale(1.03) translateX(2px); }
+      78%  { opacity: 0.95; transform: scale(1.08) translateX(-4px); }
+      100% { opacity: 0; transform: scale(1.10) translateX(-6px); }
+    }
+    @keyframes seq3 {
+      0%   { opacity: 0; transform: scale(1.01); }
+      18%  { opacity: 0.96; transform: scale(1.02); }
+      78%  { opacity: 0.96; transform: scale(1.08); }
+      100% { opacity: 0; transform: scale(1.11); }
+    }
+    @keyframes seq4 {
+      0%   { opacity: 0; transform: scale(1.02); }
+      16%  { opacity: 0.95; transform: scale(1.03); }
+      58%  { opacity: 0.92; transform: scale(1.07); }
+      100% { opacity: 0.16; transform: scale(1.09); }
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(0, 14, 34, 0.94) 0%, rgba(0, 18, 42, 0.80) 40%, rgba(0, 18, 42, 0.25) 75%, rgba(0, 14, 34, 0.45) 100%),
+        linear-gradient(180deg, rgba(0, 14, 34, 0.28) 0%, rgba(0, 14, 34, 0.0) 40%, rgba(0, 14, 34, 0.55) 100%);
     }
     .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
       max-width: 960px;
       margin: 0 auto;
       display: flex;
@@ -64,7 +134,7 @@
       width: 96px;
       height: auto;
       flex-shrink: 0;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
     }
     .hero-text { min-width: 0; }
     .hero-tag {
@@ -85,12 +155,42 @@
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.01em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     }
     header.hero p {
       margin: 0;
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 640px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 540px;
       font-size: 1rem;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+    .hero-replay {
+      position: absolute;
+      right: 1rem;
+      bottom: 0.85rem;
+      z-index: 3;
+      background: rgba(0, 22, 48, 0.62);
+      color: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .hero-replay:hover {
+      background: rgba(0, 43, 92, 0.88);
+      color: #fff;
+      border-color: var(--stu-gold);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-seq.play .hero-slide.s1,
+      .hero-seq.play .hero-slide.s2,
+      .hero-seq.play .hero-slide.s3 { display: none; animation: none; }
+      .hero-seq.play .hero-slide.s4 { animation: none; opacity: 0.16; }
+      .hero-replay { display: none; }
     }
     main {
       flex: 1 0 auto;
@@ -284,6 +384,13 @@
   </div>
 
   <header class="hero">
+    <div class="hero-seq play" id="heroSeq" aria-hidden="true">
+      <div class="hero-slide s1"></div>
+      <div class="hero-slide s2"></div>
+      <div class="hero-slide s3"></div>
+      <div class="hero-slide s4"></div>
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
       <img src="assets/stu-logo.png" alt="Svenska Taekwondounionen logotyp" class="hero-logo">
       <div class="hero-text">
@@ -292,6 +399,7 @@
         <p>Här samlar vi våra öppna formulär, intresseanmälningar och annan publik information inför internationella tävlingar och mästerskap.</p>
       </div>
     </div>
+    <button type="button" class="hero-replay" id="heroReplay" title="Spela om introduktionssekvensen">&#8635; Spela om</button>
   </header>
 
   <main>
@@ -401,6 +509,16 @@
       }
 
       syncFormStatuses();
+
+      const heroSeq = document.getElementById("heroSeq");
+      const heroReplay = document.getElementById("heroReplay");
+      if (heroSeq && heroReplay) {
+        heroReplay.addEventListener("click", function () {
+          heroSeq.classList.remove("play");
+          void heroSeq.offsetWidth;
+          heroSeq.classList.add("play");
+        });
+      }
     })();
   </script>
 </body>
