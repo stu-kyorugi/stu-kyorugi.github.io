@@ -428,6 +428,7 @@
 
   <main>
     <div style="margin-bottom:0.85rem;"><a href="index.html" style="color:#004b8d;text-decoration:none;font-weight:600;font-size:0.9rem;">&larr; Tillbaka till alla anmälningsformulär 2027</a></div>
+    <div id="form-state-banner" class="msg" style="margin:0 0 1rem;font-weight:600;"></div>
     <!-- Auth Banner -->
     <div id="auth-bar" class="auth-bar">
       <div class="auth-bar-text" id="auth-bar-text">
@@ -704,8 +705,11 @@
     let currentUser = null;
     let userRole = 'Public';
     let userGroup = 'Atleter';
+    let formState = 'open';
+    let hasExistingSubmission = false;
     let allSubmissions = [];
     let authMode = 'signup';
+    const stateBanner = document.getElementById('form-state-banner');
 
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const fmtTime = (iso) => {
@@ -755,6 +759,35 @@
       });
     }
 
+    async function loadFormState() {
+      try {
+        const { data } = await sb.from('forms').select('state').eq('slug', FORM_SLUG).maybeSingle();
+        formState = (data && data.state) ? data.state : 'open';
+      } catch (e) {
+        formState = 'open';
+      }
+      renderFormStateBanner();
+    }
+
+    function renderFormStateBanner() {
+      if (!stateBanner) return;
+      if (formState === 'closed') {
+        showMsg(stateBanner, '🔒 Formuläret är stängt för redigering. Inga nya anmälningar eller ändringar kan skickas in.', 'err');
+      } else if (formState === 'edit_only') {
+        showMsg(stateBanner, '✏️ Nyanmälan är stängd – endast redigering av redan sparade/inskickade anmälningar är öppen.', 'warn');
+      } else {
+        showMsg(stateBanner, '', '');
+      }
+    }
+
+    function isEditingAllowedForUser() {
+      if (!currentUser) return false;
+      if (userRole === 'SuperAdmin' || userGroup === 'Landslagsledning' || userGroup === 'STU personal') return true;
+      if (formState === 'closed') return false;
+      if (formState === 'edit_only') return hasExistingSubmission;
+      return true;
+    }
+
     async function loadMySubmission() {
       if (!currentUser) return;
       const { data, error } = await sb
@@ -768,6 +801,7 @@
         showMsg(formMsg, 'Kunde inte hämta sparad anmälan: ' + error.message, 'err');
         return;
       }
+      hasExistingSubmission = Boolean(data);
       if (data) {
         fillFormPayload(data.payload);
         statusPill.classList.remove('hidden', 'draft', 'submitted');
@@ -781,6 +815,7 @@
         statusPill.classList.add('hidden');
         lastSavedEl.textContent = 'Ingen anmälan sparad ännu.';
       }
+      setFormEditable(isEditingAllowedForUser());
     }
 
     async function saveSubmission(status) {
@@ -926,7 +961,7 @@
       btnGoogle.classList.add('hidden');
       btnOpenEmail.classList.add('hidden');
       btnSignOut.classList.remove('hidden');
-      setFormEditable(true);
+      await loadFormState();
       await loadMySubmission();
       await loadAllSubmissions();
     }
@@ -1028,6 +1063,7 @@
     });
 
     setFormEditable(false);
+    loadFormState();
     refreshSession();
   })();
   </script>
