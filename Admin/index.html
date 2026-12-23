@@ -226,9 +226,10 @@
     .badge-editor { background: #dcfce7; color: #166534; }
     .badge-reader { background: #f1f5f9; color: #475569; }
     .badge-public { background: #fef3c7; color: #92400e; }
+    .badge-formulareditorextern { background: #cffafe; color: #155e75; }
     .add-form {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 0.9fr auto;
+      grid-template-columns: 1.35fr 0.95fr 0.9fr 0.95fr auto;
       gap: 0.65rem;
       align-items: end;
     }
@@ -427,13 +428,22 @@
             <input type="text" id="add-name" placeholder="Förnamn Efternamn">
           </div>
           <div class="field" style="margin:0;">
+            <label for="add-group">Grupp</label>
+            <select id="add-group">
+              <option value="Landslagsledning">Landslagsledning</option>
+              <option value="STU personal">STU personal</option>
+              <option value="Coacher">Coacher</option>
+              <option value="Atleter" selected>Atleter</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
             <label for="add-role">Roll</label>
             <select id="add-role"></select>
           </div>
           <button type="submit" id="btn-add-user" class="btn btn-primary">Spara</button>
         </form>
         <div class="role-legend">
-          <span><strong>Public / Reader:</strong> läsbehörighet (standard vid nytt konto)</span>
+          <span><strong>Grupper (arv):</strong> Landslagsledning &gt; STU personal &gt; Coacher &gt; Atleter (STU har ej åtkomst till Landslagsledningens rankingdata)</span><br><span><strong>Public / Reader:</strong> läsbehörighet • <strong>FormulärEditorExtern:</strong> egen anmälan (auto)</span>
           <span>• <strong>Editor:</strong> kan redigera rankingsidor</span>
           <span>• <strong>Admin:</strong> kan hantera användare (ej SuperAdmin)</span>
           <span>• <strong>SuperAdmin:</strong> full behörighet</span>
@@ -448,7 +458,14 @@
               <input type="checkbox" id="toggle-show-other">
               <span>Visa även övriga konton (t.ex. klubb)</span>
             </label>
-            <input type="search" id="search-users" class="search-input" placeholder="Sök namn, e-post eller roll…">
+            <select id="filter-group" class="role-select" aria-label="Filtrera på grupp">
+              <option value="">Alla grupper</option>
+              <option value="Landslagsledning">Landslagsledning</option>
+              <option value="STU personal">STU personal</option>
+              <option value="Coacher">Coacher</option>
+              <option value="Atleter">Atleter</option>
+            </select>
+            <input type="search" id="search-users" class="search-input" placeholder="Sök namn, e-post, grupp eller roll…">
           </div>
         </div>
         <div class="table-wrap">
@@ -457,6 +474,7 @@
               <tr>
                 <th>Användare</th>
                 <th>Källa</th>
+                <th>Grupp</th>
                 <th>Roll</th>
                 <th>Status</th>
                 <th>Senast inloggad</th>
@@ -464,7 +482,7 @@
               </tr>
             </thead>
             <tbody id="users-tbody">
-              <tr><td colspan="6" style="color:var(--muted);">Laddar användare…</td></tr>
+              <tr><td colspan="7" style="color:var(--muted);">Laddar användare…</td></tr>
             </tbody>
           </table>
         </div>
@@ -480,7 +498,9 @@
       </div>
       <div class="modal-body">
         <ul>
-          <li><strong>Public / Reader:</strong> Framtida läsroller. Alla nya konton får automatiskt <strong>Reader</strong>.</li>
+          <li><strong>Grupper (arv):</strong> <strong>Landslagsledning</strong> &gt; <strong>STU personal</strong> &gt; <strong>Coacher</strong> &gt; <strong>Atleter</strong>. <strong>STU personal</strong> kan se formuläranmälningar men har <em>inte</em> rättigheter till <strong>Landslagsledningens</strong> rankingtabeller.</li>
+          <li><strong>FormulärEditorExtern:</strong> Tilldelas automatiskt när externa användare skapar konto på <code>/Anmälan/2027/</code> för att fylla i och uppdatera sin egen anmälan.</li>
+          <li><strong>Public / Reader:</strong> Framtida läsroller.</li>
           <li><strong>Editor:</strong> Kan redigera och spara ändringar på rankingsidorna, samt se CSV-export och historik.</li>
           <li><strong>Admin:</strong> Kan redigera samt öppna denna sida för att lista, lägga till, ändra och ta bort användare (kan inte skapa eller ändra <strong>SuperAdmin</strong>).</li>
           <li><strong>SuperAdmin:</strong> Full behörighet inklusive JSON-export/import, återställning och hantering av alla roller inklusive <strong>SuperAdmin</strong>.</li>
@@ -504,8 +524,9 @@
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
 
-    const ALL_ROLES = ['SuperAdmin', 'Admin', 'Editor', 'Reader', 'Public'];
-    const ADMIN_ASSIGNABLE = ['Admin', 'Editor', 'Reader', 'Public'];
+    const ALL_ROLES = ['SuperAdmin', 'Admin', 'Editor', 'FormulärEditorExtern', 'Reader', 'Public'];
+    const ADMIN_ASSIGNABLE = ['Admin', 'Editor', 'FormulärEditorExtern', 'Reader', 'Public'];
+    const ALL_GROUPS = ['Landslagsledning', 'STU personal', 'Coacher', 'Atleter'];
 
     const viewLoading = document.getElementById('view-loading');
     const viewLogin = document.getElementById('view-login');
@@ -520,6 +541,8 @@
     const toggleOtherWrap = document.getElementById('toggle-other-wrap');
     const toggleShowOther = document.getElementById('toggle-show-other');
     const addRoleSelect = document.getElementById('add-role');
+    const addGroupSelect = document.getElementById('add-group');
+    const filterGroupSelect = document.getElementById('filter-group');
     const addUserForm = document.getElementById('add-user-form');
 
     let currentUser = null;
@@ -611,10 +634,10 @@
     }
 
     async function loadUsers() {
-      usersTbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">Laddar användare…</td></tr>';
+      usersTbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">Laddar användare…</td></tr>';
       const { data, error } = await sb.rpc('list_all_users');
       if (error) {
-        usersTbody.innerHTML = `<tr><td colspan="6" style="color:var(--red-fg);">Kunde inte hämta användare: ${esc(error.message)}</td></tr>`;
+        usersTbody.innerHTML = `<tr><td colspan="7" style="color:var(--red-fg);">Kunde inte hämta användare: ${esc(error.message)}</td></tr>`;
         return;
       }
       allUsers = data || [];
@@ -623,18 +646,21 @@
 
     function renderUsers() {
       const q = (searchUsers.value || '').trim().toLowerCase();
+      const gf = filterGroupSelect ? filterGroupSelect.value : '';
       const showOther = myRole === 'SuperAdmin' && toggleShowOther && toggleShowOther.checked;
       const filtered = allUsers.filter(u => {
         if (!u.in_editors && !showOther) return false;
+        if (gf && (u.org_group || 'Atleter') !== gf) return false;
         if (!q) return true;
         return (u.email || '').toLowerCase().includes(q)
           || (u.display_name || '').toLowerCase().includes(q)
           || (u.role || '').toLowerCase().includes(q)
+          || (u.org_group || '').toLowerCase().includes(q)
           || (u.origin || '').toLowerCase().includes(q);
       });
       userCount.textContent = filtered.length;
       if (filtered.length === 0) {
-        usersTbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">Inga användare matchade sökningen.</td></tr>';
+        usersTbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">Inga användare matchade sökningen.</td></tr>';
         return;
       }
       const isSuper = myRole === 'SuperAdmin';
@@ -681,7 +707,12 @@
           </td>
           <td>${originBadge}</td>
           <td>
-            <select class="role-select" data-email="${esc(u.email)}" data-name="${esc(u.display_name || '')}" ${locked ? 'disabled title="Endast SuperAdmin kan ändra SuperAdmin"' : ''}>
+            <select class="role-select group-select" data-email="${esc(u.email)}" data-name="${esc(u.display_name || '')}" data-role="${esc(u.role || 'Reader')}" ${locked ? 'disabled title="Endast SuperAdmin kan ändra SuperAdmin"' : ''}>
+              ${ALL_GROUPS.map(g => `<option value="${g}" ${(u.org_group || 'Atleter') === g ? 'selected' : ''}>${g}</option>`).join('')}
+            </select>
+          </td>
+          <td>
+            <select class="role-select role-edit-select" data-email="${esc(u.email)}" data-name="${esc(u.display_name || '')}" data-group="${esc(u.org_group || 'Atleter')}" ${locked ? 'disabled title="Endast SuperAdmin kan ändra SuperAdmin"' : ''}>
               ${roleOptions}
             </select>
           </td>
@@ -693,14 +724,15 @@
         </tr>`;
       }).join('');
 
-      usersTbody.querySelectorAll('.role-select').forEach(sel => {
+      usersTbody.querySelectorAll('.role-edit-select').forEach(sel => {
         sel.addEventListener('change', async () => {
           const email = sel.dataset.email;
           const displayName = sel.dataset.name || '';
+          const orgGroup = sel.dataset.group || 'Atleter';
           const newRole = sel.value;
           sel.disabled = true;
           const { error } = await sb.from('editors').upsert(
-            { email: email.toLowerCase(), display_name: displayName, role: newRole },
+            { email: email.toLowerCase(), display_name: displayName, role: newRole, org_group: orgGroup },
             { onConflict: 'email' }
           );
           if (error) {
@@ -708,6 +740,27 @@
             await loadUsers();
           } else {
             setMsg(adminMsg, `Roll för ${email} uppdaterad till ${newRole}.`, 'ok');
+            await loadUsers();
+          }
+        });
+      });
+
+      usersTbody.querySelectorAll('.group-select').forEach(sel => {
+        sel.addEventListener('change', async () => {
+          const email = sel.dataset.email;
+          const displayName = sel.dataset.name || '';
+          const role = sel.dataset.role || 'Reader';
+          const newGroup = sel.value;
+          sel.disabled = true;
+          const { error } = await sb.from('editors').upsert(
+            { email: email.toLowerCase(), display_name: displayName, role, org_group: newGroup },
+            { onConflict: 'email' }
+          );
+          if (error) {
+            setMsg(adminMsg, `Kunde inte uppdatera grupp för ${email}: ${error.message}`, 'err');
+            await loadUsers();
+          } else {
+            setMsg(adminMsg, `Grupp för ${email} uppdaterad till ${newGroup}.`, 'ok');
             await loadUsers();
           }
         });
@@ -732,6 +785,7 @@
 
     searchUsers.addEventListener('input', renderUsers);
     if (toggleShowOther) toggleShowOther.addEventListener('change', renderUsers);
+    if (filterGroupSelect) filterGroupSelect.addEventListener('change', renderUsers);
     document.getElementById('btn-refresh').addEventListener('click', () => {
       setMsg(adminMsg, '', '');
       loadUsers();
@@ -745,7 +799,8 @@
       if (!email) return;
       const btn = document.getElementById('btn-add-user');
       btn.disabled = true;
-      const payload = { email, role, origin: 'stu-kyorugi' };
+      const orgGroup = addGroupSelect ? addGroupSelect.value : 'Atleter';
+      const payload = { email, role, org_group: orgGroup, origin: 'stu-kyorugi' };
       if (displayName) payload.display_name = displayName;
       const { error } = await sb.from('editors').upsert(payload, { onConflict: 'email' });
       btn.disabled = false;
