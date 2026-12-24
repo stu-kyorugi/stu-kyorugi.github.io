@@ -107,14 +107,14 @@
   }
 
 
-  async function checkIsAdmin() {
+  async function getMyRole() {
     try {
       const ref = 'herpjzolhsbeuirhyhqx';
       const raw = localStorage.getItem('sb-' + ref + '-auth-token');
-      if (!raw) return false;
+      if (!raw) return null;
       const parsed = JSON.parse(raw);
       const token = parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token));
-      if (!token) return false;
+      if (!token) return null;
       const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_my_role`, {
         method: 'POST',
         headers: {
@@ -125,11 +125,10 @@
         },
         body: '{}'
       });
-      if (!res.ok) return false;
-      const role = await res.json();
-      return role === 'Admin' || role === 'SuperAdmin';
+      if (!res.ok) return null;
+      return await res.json();
     } catch (e) {
-      return false;
+      return null;
     }
   }
 
@@ -323,7 +322,7 @@
       <div class="stu-faq-foot">
         <a class="stu-faq-link" href="${FAQ_PAGE_URL}?page=${encodeURIComponent(path)}">Alla FAQ →</a>
         <div class="stu-faq-actions">
-          <button type="button" class="stu-faq-btn" data-faq-dl title="Ladda ner hela FAQ som JSON">⬇ JSON</button>
+          <button type="button" class="stu-faq-btn" data-faq-dl title="Ladda ner hela FAQ som JSON" style="display:none;">⬇ JSON</button>
           <a class="stu-faq-btn" data-faq-admin href="${ADMIN_FAQ_URL}" title="Redigera eller pusha ny FAQ JSON i Admin" style="display:none;">✎ Admin / Pusha JSON</a>
         </div>
         <div class="stu-faq-status"></div>
@@ -337,7 +336,12 @@
     const closeBtn = pop.querySelector('.stu-faq-close');
     const dlBtn = pop.querySelector('[data-faq-dl]');
     const adminBtn = pop.querySelector('[data-faq-admin]');
-    checkIsAdmin().then(ok => { if (ok && adminBtn) adminBtn.style.display = 'inline-flex'; });
+    let currentRole = null;
+    getMyRole().then(role => {
+      currentRole = role;
+      if (role === 'SuperAdmin' && dlBtn) dlBtn.style.display = 'inline-flex';
+      if ((role === 'Admin' || role === 'SuperAdmin') && adminBtn) adminBtn.style.display = 'inline-flex';
+    });
     const statusEl = pop.querySelector('.stu-faq-status');
 
     function setStatus(msg, isErr) {
@@ -411,6 +415,7 @@
     });
 
     dlBtn.addEventListener('click', async () => {
+      if (currentRole !== 'SuperAdmin') return;
       const items = await fetchFaqs();
       if (loadError) {
         setStatus('Kunde inte hämta JSON: ' + loadError, true);

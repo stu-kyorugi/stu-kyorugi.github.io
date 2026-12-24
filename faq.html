@@ -210,7 +210,7 @@
     <div class="top-links">
       <a class="back-link" href="index.html">&larr; Tillbaka till startsidan</a>
       <div class="actions">
-        <button type="button" id="btn-download-json" class="btn">⬇ Ladda ner JSON</button>
+        <button type="button" id="btn-download-json" class="btn" style="display:none;">⬇ Ladda ner JSON</button>
         <a id="btn-admin-faq" class="btn btn-primary" href="https://stu-kyorugi.github.io/Landslagsledning/Admin/#faq" style="display:none;">✎ Redigera i Admin</a>
       </div>
     </div>
@@ -357,6 +357,7 @@
     searchEl.addEventListener('input', renderList);
     pageOnlyEl.addEventListener('change', renderList);
     document.getElementById('btn-download-json').addEventListener('click', () => {
+      if (currentRole !== 'SuperAdmin') return;
       const payload = {
         schema: 'stu-faq-v1',
         exportedAt: new Date().toISOString(),
@@ -379,13 +380,14 @@
       URL.revokeObjectURL(url);
     });
 
-    async function checkIsAdmin() {
+    let currentRole = null;
+    async function getMyRole() {
       try {
         const raw = localStorage.getItem('sb-herpjzolhsbeuirhyhqx-auth-token');
-        if (!raw) return false;
+        if (!raw) return null;
         const parsed = JSON.parse(raw);
         const token = parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token));
-        if (!token) return false;
+        if (!token) return null;
         const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_my_role`, {
           method: 'POST',
           headers: {
@@ -396,17 +398,19 @@
           },
           body: '{}'
         });
-        if (!res.ok) return false;
-        const role = await res.json();
-        return role === 'Admin' || role === 'SuperAdmin';
+        if (!res.ok) return null;
+        return await res.json();
       } catch (e) {
-        return false;
+        return null;
       }
     }
 
-    checkIsAdmin().then(ok => {
-      const btn = document.getElementById('btn-admin-faq');
-      if (ok && btn) btn.style.display = 'inline-flex';
+    getMyRole().then(role => {
+      currentRole = role;
+      const adminBtn = document.getElementById('btn-admin-faq');
+      const dlBtn = document.getElementById('btn-download-json');
+      if ((role === 'Admin' || role === 'SuperAdmin') && adminBtn) adminBtn.style.display = 'inline-flex';
+      if (role === 'SuperAdmin' && dlBtn) dlBtn.style.display = 'inline-flex';
     });
 
     load();
