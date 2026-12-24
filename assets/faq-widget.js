@@ -293,9 +293,14 @@
     document.head.appendChild(style);
   }
 
-  function init() {
-    injectStyles();
+  async function init() {
     const path = currentPath();
+    const initialItems = await fetchFaqs();
+    if (loadError) return;
+    const initialMatched = initialItems.filter(it => matchesPath(it, path));
+    if (initialMatched.length === 0) return;
+
+    injectStyles();
 
     const btn = document.createElement('button');
     btn.type = 'button';
