@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Intresseanmälan (1:a &amp; 2:a SM 2026) – U21-VM 2027 | STU</title>
+  <title>Intresseanmälan (1:a &amp; 2:a Ranking 2026) – U21-VM 2027 | STU</title>
   <style>
     :root {
       --stu-navy: #002b5c;
@@ -459,9 +459,9 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-tag">1:a &amp; 2:a SM 2026 &middot; U21-VM 2027</div>
-      <h1>U21-VM 2027 – 1:a &amp; 2:a (SM 2026)</h1>
-      <p>Detta formulär riktar sig till dig som placerade dig <strong>1:a eller 2:a på SM 2026</strong> (U21-/seniorklasserna). Sidan är öppen att läsa – logga in eller skapa ett konto för att fylla i och skicka in din anmälan.</p>
+      <div class="hero-tag">1:a &amp; 2:a Ranking 2026 &middot; U21-VM 2027</div>
+      <h1>U21-VM 2027 – 1:a &amp; 2:a (Ranking 2026)</h1>
+      <p>Detta formulär riktar sig till dig som placerade dig <strong>1:a eller 2:a i Ranking 2026</strong> (U21-/seniorklasserna). Sidan är öppen att läsa – logga in eller skapa ett konto för att fylla i och skicka in din anmälan.</p>
       <div class="meta-strip">
         <span><strong>Mästerskap:</strong> 5–8 nov 2027, Samokov (Bulgarien)</span>
         <span><strong>Uttagningsmodell:</strong> Minst 3 av 11 utvalda tävlingar</span>
@@ -538,7 +538,7 @@
 
       <div class="form-grid">
         <div class="field">
-          <label for="f-placering">Placering SM 2026 <span class="req">*</span></label>
+          <label for="f-placering">Placering Ranking 2026 <span class="req">*</span></label>
           <select id="f-placering" data-key="placering_sm2026" required>
             <option value="">Välj…</option>
             <option value="1:a">1:a</option>
@@ -546,7 +546,7 @@
           </select>
         </div>
         <div class="field">
-          <label for="f-sm-vikt">I viktklass (SM 2026) <span class="req">*</span></label>
+          <label for="f-sm-vikt">I viktklass (Ranking 2026) <span class="req">*</span></label>
           <input type="text" id="f-sm-vikt" data-key="sm_viktklass" required placeholder="t.ex. Herrar -45 kg">
         </div>
         <div class="field">
@@ -1355,7 +1355,7 @@
     }
 
     function exportCsv() {
-      const headers = ['Status', 'Konto-epost', 'Namn', 'Födelseår', 'Klubb', 'GAL', 'SM 2026 Placering', 'SM 2026 Viktklass', 'Önskad viktklass', 'E-post', 'Telefon', 'Coach', 'Coach e-post', 'Valda tävlingar', 'Resultat', 'Kommentar', 'Uppdaterad'];
+      const headers = ['Status', 'Konto-epost', 'Namn', 'Födelseår', 'Klubb', 'GAL', 'Ranking 2026 Placering', 'Ranking 2026 Viktklass', 'Önskad viktklass', 'E-post', 'Telefon', 'Coach', 'Coach e-post', 'Valda tävlingar', 'Resultat', 'Kommentar', 'Uppdaterad'];
       const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const lines = [headers.map(q).join(';')];
       allSubmissions.forEach(r => {

@@ -598,7 +598,7 @@
 
       <div class="form-grid">
         <div class="field">
-          <label for="f-placering">Placering SM 2026 (valfritt)</label>
+          <label for="f-placering">Placering Ranking 2026 (valfritt)</label>
           <select id="f-placering" data-key="placering_sm2026">
             <option value="">Välj…</option>
             <option value="1:a">1:a</option>
@@ -609,7 +609,7 @@
           </select>
         </div>
         <div class="field">
-          <label for="f-sm-vikt">I viktklass (SM 2026, valfritt)</label>
+          <label for="f-sm-vikt">I viktklass (Ranking 2026, valfritt)</label>
           <input type="text" id="f-sm-vikt" data-key="sm_viktklass" placeholder="t.ex. Herrar -45 kg">
         </div>
         <div class="field">
@@ -1466,7 +1466,7 @@
     }
 
     function exportCsv() {
-      const headers = ['Status', 'Konto-epost', 'Namn', 'Födelseår', 'Klubb', 'GAL', 'SM 2026 Placering', 'SM 2026 Viktklass', 'Önskad viktklass', 'E-post', 'Telefon', 'Coach', 'Coach e-post', 'Valda tävlingar', 'Resultat', 'Kommentar', 'Uppdaterad'];
+      const headers = ['Status', 'Konto-epost', 'Namn', 'Födelseår', 'Klubb', 'GAL', 'Ranking 2026 Placering', 'Ranking 2026 Viktklass', 'Önskad viktklass', 'E-post', 'Telefon', 'Coach', 'Coach e-post', 'Valda tävlingar', 'Resultat', 'Kommentar', 'Uppdaterad'];
       const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const lines = [headers.map(q).join(';')];
       allSubmissions.forEach(r => {
