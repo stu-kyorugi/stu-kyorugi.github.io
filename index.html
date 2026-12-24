@@ -600,7 +600,7 @@
         },
         u21: {
           restOpacity: "0.25",
-          showU21Label: true,
+          label: "U21 2026",
           slides: Array.from({ length: 11 }, function (_, i) {
             const num = String(i + 1).padStart(2, "0");
             const isLast = i === 10;
@@ -609,6 +609,22 @@
             const kf = isLast ? "u21Last" : (i % 2 === 0 ? "u21A" : "u21B");
             return {
               img: "assets/hero-u21-" + num + ".jpg?v=1",
+              pos: "74% 18%",
+              anim: kf + " " + dur + "s ease-in-out " + delay + "s forwards"
+            };
+          })
+        },
+        jvm: {
+          restOpacity: "0.25",
+          label: "Junior-VM 2026",
+          slides: Array.from({ length: 14 }, function (_, i) {
+            const num = String(i + 1).padStart(2, "0");
+            const isLast = i === 13;
+            const delay = (i * 3.2).toFixed(1);
+            const dur = isLast ? "5.4" : "4.4";
+            const kf = isLast ? "u21Last" : (i % 2 === 0 ? "u21A" : "u21B");
+            return {
+              img: "assets/hero-jvm-" + num + ".jpg?v=1",
               pos: "74% 18%",
               anim: kf + " " + dur + "s ease-in-out " + delay + "s forwards"
             };
@@ -622,8 +638,9 @@
         if (forced && HERO_VARIANTS[forced]) return forced;
         const r = Math.random();
         if (r < 0.10) return "u21";   // 10%
-        if (r < 0.55) return "orig";  // 45% (50% of remaining 90%)
-        return "fight";               // 45% (50% of remaining 90%)
+        if (r < 0.20) return "jvm";   // 10%
+        if (r < 0.60) return "orig";  // 40% (half of remaining 80%)
+        return "fight";               // 40% (half of remaining 80%)
       }
 
       function renderHero(key) {
@@ -632,7 +649,12 @@
         heroSeq.innerHTML = "";
         heroSeq.style.setProperty("--rest-opacity", cfg.restOpacity);
         if (heroU21Label) {
-          heroU21Label.classList.toggle("show", Boolean(cfg.showU21Label));
+          if (cfg.label) {
+            heroU21Label.textContent = cfg.label;
+            heroU21Label.classList.add("show");
+          } else {
+            heroU21Label.classList.remove("show");
+          }
         }
         cfg.slides.forEach(function (s, idx) {
           const el = document.createElement("div");
