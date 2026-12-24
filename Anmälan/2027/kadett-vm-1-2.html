@@ -403,6 +403,50 @@
     }
     footer a { color: var(--stu-blue); text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
+  
+    .comp-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 0.55rem;
+      align-items: center;
+      padding: 0.6rem 0.75rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+    .comp-row-label strong { color: var(--stu-blue); }
+    .comp-row select {
+      min-width: 148px;
+      padding: 0.42rem 0.5rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+    }
+    .comp-row select.comp-medal-sel { min-width: 96px; }
+    .comp-row select:disabled { opacity: 0.62; background: #eef2f6; cursor: not-allowed; }
+    .comp-row.active { background: #f0f6fc; border-color: #93c5fd; }
+    .comp-row.disabled { opacity: 0.78; }
+    .comp-row-hdr {
+      display: grid;
+      grid-template-columns: 1fr 148px 96px;
+      gap: 0.55rem;
+      padding: 0 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    @media (max-width: 680px) {
+      .comp-row { grid-template-columns: 1fr 1fr; }
+      .comp-row-label { grid-column: 1 / -1; }
+      .comp-row select, .comp-row select.comp-medal-sel { min-width: 0; width: 100%; }
+      .comp-row-hdr { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -568,11 +612,187 @@
       <div class="field" style="margin-bottom:0.9rem;">
         <label>Planerade eller deltagna uttagningstävlingar (minst 2 av 5 krävs)</label>
         <div class="comp-list" id="comp-list">
-          <label class="comp-item"><input type="checkbox" name="tavlingar" value="Balkan International Open (31 jan–1 feb)"><span><strong>31 jan–1 feb</strong> – Balkan International Open (G-1 / E-3), Bukarest</span></label>
-          <label class="comp-item"><input type="checkbox" name="tavlingar" value="Tirana European GP Qualification (12–13 feb)"><span><strong>12–13 feb</strong> – Tirana European GP Qualification (E-6), Tirana</span></label>
-          <label class="comp-item"><input type="checkbox" name="tavlingar" value="Italy Open (19–21 feb)"><span><strong>19–21 feb</strong> – Italy Open (G-1), Busto Arsizio</span></label>
-          <label class="comp-item"><input type="checkbox" name="tavlingar" value="Serbia Open (27–28 feb)"><span><strong>27–28 feb</strong> – Serbia Open (G-1), Belgrad</span></label>
-          <label class="comp-item"><input type="checkbox" name="tavlingar" value="Bulgaria Open (5–7 mars)"><span><strong>5–7 mars</strong> – Bulgaria Open (G-1), Sofia</span></label>
+          <div class="comp-row-hdr"><span>Tävling</span><span>Viktklass</span><span>Medalj</span></div>
+          <div class="comp-row" data-comp-name="Balkan International Open (31 jan–1 feb)">
+            <span class="comp-row-label"><strong>31 jan–1 feb</strong> – Balkan International Open (G-1 / E-3), Bukarest</span>
+            <select class="comp-weight-sel" data-comp-weight="Balkan International Open (31 jan–1 feb)" aria-label="Viktklass för Balkan International Open (31 jan–1 feb)">
+              <option value="Ej deltagit">Ej deltagit</option>
+              <optgroup label="Herrar Kadett">
+                <option value="Herrar -33 kg">Herrar -33 kg</option>
+                <option value="Herrar -37 kg">Herrar -37 kg</option>
+                <option value="Herrar -41 kg">Herrar -41 kg</option>
+                <option value="Herrar -45 kg">Herrar -45 kg</option>
+                <option value="Herrar -49 kg">Herrar -49 kg</option>
+                <option value="Herrar -53 kg">Herrar -53 kg</option>
+                <option value="Herrar -57 kg">Herrar -57 kg</option>
+                <option value="Herrar -61 kg">Herrar -61 kg</option>
+                <option value="Herrar -65 kg">Herrar -65 kg</option>
+                <option value="Herrar +65 kg">Herrar +65 kg</option>
+              </optgroup>
+              <optgroup label="Damer Kadett">
+                <option value="Damer -29 kg">Damer -29 kg</option>
+                <option value="Damer -33 kg">Damer -33 kg</option>
+                <option value="Damer -37 kg">Damer -37 kg</option>
+                <option value="Damer -41 kg">Damer -41 kg</option>
+                <option value="Damer -44 kg">Damer -44 kg</option>
+                <option value="Damer -47 kg">Damer -47 kg</option>
+                <option value="Damer -51 kg">Damer -51 kg</option>
+                <option value="Damer -55 kg">Damer -55 kg</option>
+                <option value="Damer -59 kg">Damer -59 kg</option>
+                <option value="Damer +59 kg">Damer +59 kg</option>
+              </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Balkan International Open (31 jan–1 feb)" aria-label="Medalj för Balkan International Open (31 jan–1 feb)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Tirana European GP Qualification (12–13 feb)">
+            <span class="comp-row-label"><strong>12–13 feb</strong> – Tirana European GP Qualification (E-6), Tirana</span>
+            <select class="comp-weight-sel" data-comp-weight="Tirana European GP Qualification (12–13 feb)" aria-label="Viktklass för Tirana European GP Qualification (12–13 feb)">
+              <option value="Ej deltagit">Ej deltagit</option>
+              <optgroup label="Herrar Kadett">
+                <option value="Herrar -33 kg">Herrar -33 kg</option>
+                <option value="Herrar -37 kg">Herrar -37 kg</option>
+                <option value="Herrar -41 kg">Herrar -41 kg</option>
+                <option value="Herrar -45 kg">Herrar -45 kg</option>
+                <option value="Herrar -49 kg">Herrar -49 kg</option>
+                <option value="Herrar -53 kg">Herrar -53 kg</option>
+                <option value="Herrar -57 kg">Herrar -57 kg</option>
+                <option value="Herrar -61 kg">Herrar -61 kg</option>
+                <option value="Herrar -65 kg">Herrar -65 kg</option>
+                <option value="Herrar +65 kg">Herrar +65 kg</option>
+              </optgroup>
+              <optgroup label="Damer Kadett">
+                <option value="Damer -29 kg">Damer -29 kg</option>
+                <option value="Damer -33 kg">Damer -33 kg</option>
+                <option value="Damer -37 kg">Damer -37 kg</option>
+                <option value="Damer -41 kg">Damer -41 kg</option>
+                <option value="Damer -44 kg">Damer -44 kg</option>
+                <option value="Damer -47 kg">Damer -47 kg</option>
+                <option value="Damer -51 kg">Damer -51 kg</option>
+                <option value="Damer -55 kg">Damer -55 kg</option>
+                <option value="Damer -59 kg">Damer -59 kg</option>
+                <option value="Damer +59 kg">Damer +59 kg</option>
+              </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Tirana European GP Qualification (12–13 feb)" aria-label="Medalj för Tirana European GP Qualification (12–13 feb)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Italy Open (19–21 feb)">
+            <span class="comp-row-label"><strong>19–21 feb</strong> – Italy Open (G-1), Busto Arsizio</span>
+            <select class="comp-weight-sel" data-comp-weight="Italy Open (19–21 feb)" aria-label="Viktklass för Italy Open (19–21 feb)">
+              <option value="Ej deltagit">Ej deltagit</option>
+              <optgroup label="Herrar Kadett">
+                <option value="Herrar -33 kg">Herrar -33 kg</option>
+                <option value="Herrar -37 kg">Herrar -37 kg</option>
+                <option value="Herrar -41 kg">Herrar -41 kg</option>
+                <option value="Herrar -45 kg">Herrar -45 kg</option>
+                <option value="Herrar -49 kg">Herrar -49 kg</option>
+                <option value="Herrar -53 kg">Herrar -53 kg</option>
+                <option value="Herrar -57 kg">Herrar -57 kg</option>
+                <option value="Herrar -61 kg">Herrar -61 kg</option>
+                <option value="Herrar -65 kg">Herrar -65 kg</option>
+                <option value="Herrar +65 kg">Herrar +65 kg</option>
+              </optgroup>
+              <optgroup label="Damer Kadett">
+                <option value="Damer -29 kg">Damer -29 kg</option>
+                <option value="Damer -33 kg">Damer -33 kg</option>
+                <option value="Damer -37 kg">Damer -37 kg</option>
+                <option value="Damer -41 kg">Damer -41 kg</option>
+                <option value="Damer -44 kg">Damer -44 kg</option>
+                <option value="Damer -47 kg">Damer -47 kg</option>
+                <option value="Damer -51 kg">Damer -51 kg</option>
+                <option value="Damer -55 kg">Damer -55 kg</option>
+                <option value="Damer -59 kg">Damer -59 kg</option>
+                <option value="Damer +59 kg">Damer +59 kg</option>
+              </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Italy Open (19–21 feb)" aria-label="Medalj för Italy Open (19–21 feb)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Serbia Open (27–28 feb)">
+            <span class="comp-row-label"><strong>27–28 feb</strong> – Serbia Open (G-1), Belgrad</span>
+            <select class="comp-weight-sel" data-comp-weight="Serbia Open (27–28 feb)" aria-label="Viktklass för Serbia Open (27–28 feb)">
+              <option value="Ej deltagit">Ej deltagit</option>
+              <optgroup label="Herrar Kadett">
+                <option value="Herrar -33 kg">Herrar -33 kg</option>
+                <option value="Herrar -37 kg">Herrar -37 kg</option>
+                <option value="Herrar -41 kg">Herrar -41 kg</option>
+                <option value="Herrar -45 kg">Herrar -45 kg</option>
+                <option value="Herrar -49 kg">Herrar -49 kg</option>
+                <option value="Herrar -53 kg">Herrar -53 kg</option>
+                <option value="Herrar -57 kg">Herrar -57 kg</option>
+                <option value="Herrar -61 kg">Herrar -61 kg</option>
+                <option value="Herrar -65 kg">Herrar -65 kg</option>
+                <option value="Herrar +65 kg">Herrar +65 kg</option>
+              </optgroup>
+              <optgroup label="Damer Kadett">
+                <option value="Damer -29 kg">Damer -29 kg</option>
+                <option value="Damer -33 kg">Damer -33 kg</option>
+                <option value="Damer -37 kg">Damer -37 kg</option>
+                <option value="Damer -41 kg">Damer -41 kg</option>
+                <option value="Damer -44 kg">Damer -44 kg</option>
+                <option value="Damer -47 kg">Damer -47 kg</option>
+                <option value="Damer -51 kg">Damer -51 kg</option>
+                <option value="Damer -55 kg">Damer -55 kg</option>
+                <option value="Damer -59 kg">Damer -59 kg</option>
+                <option value="Damer +59 kg">Damer +59 kg</option>
+              </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Serbia Open (27–28 feb)" aria-label="Medalj för Serbia Open (27–28 feb)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Bulgaria Open (5–7 mars)">
+            <span class="comp-row-label"><strong>5–7 mars</strong> – Bulgaria Open (G-1), Sofia</span>
+            <select class="comp-weight-sel" data-comp-weight="Bulgaria Open (5–7 mars)" aria-label="Viktklass för Bulgaria Open (5–7 mars)">
+              <option value="Ej deltagit">Ej deltagit</option>
+              <optgroup label="Herrar Kadett">
+                <option value="Herrar -33 kg">Herrar -33 kg</option>
+                <option value="Herrar -37 kg">Herrar -37 kg</option>
+                <option value="Herrar -41 kg">Herrar -41 kg</option>
+                <option value="Herrar -45 kg">Herrar -45 kg</option>
+                <option value="Herrar -49 kg">Herrar -49 kg</option>
+                <option value="Herrar -53 kg">Herrar -53 kg</option>
+                <option value="Herrar -57 kg">Herrar -57 kg</option>
+                <option value="Herrar -61 kg">Herrar -61 kg</option>
+                <option value="Herrar -65 kg">Herrar -65 kg</option>
+                <option value="Herrar +65 kg">Herrar +65 kg</option>
+              </optgroup>
+              <optgroup label="Damer Kadett">
+                <option value="Damer -29 kg">Damer -29 kg</option>
+                <option value="Damer -33 kg">Damer -33 kg</option>
+                <option value="Damer -37 kg">Damer -37 kg</option>
+                <option value="Damer -41 kg">Damer -41 kg</option>
+                <option value="Damer -44 kg">Damer -44 kg</option>
+                <option value="Damer -47 kg">Damer -47 kg</option>
+                <option value="Damer -51 kg">Damer -51 kg</option>
+                <option value="Damer -55 kg">Damer -55 kg</option>
+                <option value="Damer -59 kg">Damer -59 kg</option>
+                <option value="Damer +59 kg">Damer +59 kg</option>
+              </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Bulgaria Open (5–7 mars)" aria-label="Medalj för Bulgaria Open (5–7 mars)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -733,6 +953,14 @@
       formEl.querySelectorAll('.comp-item').forEach(lbl => {
         lbl.classList.toggle('disabled', !enabled);
       });
+      formEl.querySelectorAll('.comp-row').forEach(row => {
+        row.classList.toggle('disabled', !enabled);
+        const wSel = row.querySelector('.comp-weight-sel');
+        const mSel = row.querySelector('.comp-medal-sel');
+        const participated = wSel && wSel.value !== 'Ej deltagit';
+        row.classList.toggle('active', Boolean(participated));
+        if (mSel) mSel.disabled = !enabled || !participated;
+      });
       btnSaveDraft.disabled = !enabled;
       btnSubmitForm.disabled = !enabled;
     }
@@ -743,7 +971,17 @@
         if (el.type === 'checkbox') payload[el.dataset.key] = el.checked;
         else payload[el.dataset.key] = el.value.trim();
       });
-      payload.tavlingar = Array.from(formEl.querySelectorAll('input[name="tavlingar"]:checked')).map(cb => cb.value);
+      payload.tavlingar_detaljer = Array.from(formEl.querySelectorAll('.comp-row')).map(row => {
+        const tavling = row.dataset.compName;
+        const wSel = row.querySelector('.comp-weight-sel');
+        const mSel = row.querySelector('.comp-medal-sel');
+        const viktklass = wSel ? wSel.value : 'Ej deltagit';
+        const medalj = (viktklass !== 'Ej deltagit' && mSel) ? mSel.value : 'Inga';
+        return { tavling, viktklass, medalj };
+      });
+      payload.tavlingar = payload.tavlingar_detaljer
+        .filter(d => d.viktklass !== 'Ej deltagit')
+        .map(d => d.tavling);
       return payload;
     }
 
@@ -753,11 +991,43 @@
         if (el.type === 'checkbox') el.checked = Boolean(p[el.dataset.key]);
         else el.value = p[el.dataset.key] ?? '';
       });
-      const selected = new Set(Array.isArray(p.tavlingar) ? p.tavlingar : []);
-      formEl.querySelectorAll('input[name="tavlingar"]').forEach(cb => {
-        cb.checked = selected.has(cb.value);
+      const detList = Array.isArray(p.tavlingar_detaljer) ? p.tavlingar_detaljer : null;
+      const detMap = {};
+      if (detList) detList.forEach(d => { if (d && d.tavling) detMap[d.tavling] = d; });
+      const legacySelected = new Set(Array.isArray(p.tavlingar) ? p.tavlingar : []);
+      const fallbackWeight = p.onskad_viktklass || 'Ej deltagit';
+      formEl.querySelectorAll('.comp-row').forEach(row => {
+        const name = row.dataset.compName;
+        const wSel = row.querySelector('.comp-weight-sel');
+        const mSel = row.querySelector('.comp-medal-sel');
+        if (detMap[name]) {
+          wSel.value = detMap[name].viktklass || 'Ej deltagit';
+          mSel.value = detMap[name].medalj || 'Inga';
+        } else if (legacySelected.has(name)) {
+          wSel.value = fallbackWeight;
+          mSel.value = 'Inga';
+        } else {
+          wSel.value = 'Ej deltagit';
+          mSel.value = 'Inga';
+        }
+        const participated = wSel.value !== 'Ej deltagit';
+        row.classList.toggle('active', participated);
+        if (mSel) mSel.disabled = wSel.disabled || !participated;
       });
     }
+
+    formEl.querySelectorAll('.comp-weight-sel').forEach(wSel => {
+      wSel.addEventListener('change', () => {
+        const row = wSel.closest('.comp-row');
+        const mSel = row ? row.querySelector('.comp-medal-sel') : null;
+        const participated = wSel.value !== 'Ej deltagit';
+        if (row) row.classList.toggle('active', participated);
+        if (mSel) {
+          if (!participated) mSel.value = 'Inga';
+          mSel.disabled = wSel.disabled || !participated;
+        }
+      });
+    });
 
     async function loadFormState() {
       try {
@@ -919,7 +1189,7 @@
           r.status, r.user_email, p.namn, p.fodelsear, p.klubb, p.gal,
           p.placering_sm2026, p.sm_viktklass, p.onskad_viktklass,
           p.epost, p.telefon, p.coach_namn, p.coach_epost,
-          (p.tavlingar || []).join(' | '), p.resultat, p.kommentar, r.updated_at
+          (Array.isArray(p.tavlingar_detaljer) ? p.tavlingar_detaljer.filter(d => d.viktklass !== 'Ej deltagit').map(d => `${d.tavling}: ${d.viktklass} (${d.medalj})`).join(' | ') : (p.tavlingar || []).join(' | ')), p.resultat, p.kommentar, r.updated_at
         ].map(q).join(';'));
       });
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
