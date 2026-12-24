@@ -106,6 +106,33 @@
     URL.revokeObjectURL(url);
   }
 
+
+  async function checkIsAdmin() {
+    try {
+      const ref = 'herpjzolhsbeuirhyhqx';
+      const raw = localStorage.getItem('sb-' + ref + '-auth-token');
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      const token = parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token));
+      if (!token) return false;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_my_role`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: 'Bearer ' + token,
+          'Content-Profile': SCHEMA,
+          'Content-Type': 'application/json'
+        },
+        body: '{}'
+      });
+      if (!res.ok) return false;
+      const role = await res.json();
+      return role === 'Admin' || role === 'SuperAdmin';
+    } catch (e) {
+      return false;
+    }
+  }
+
   function injectStyles() {
     if (document.getElementById('stu-faq-widget-style')) return;
     const style = document.createElement('style');
@@ -292,7 +319,7 @@
         <a class="stu-faq-link" href="${FAQ_PAGE_URL}?page=${encodeURIComponent(path)}">Alla FAQ →</a>
         <div class="stu-faq-actions">
           <button type="button" class="stu-faq-btn" data-faq-dl title="Ladda ner hela FAQ som JSON">⬇ JSON</button>
-          <a class="stu-faq-btn" href="${ADMIN_FAQ_URL}" title="Redigera eller pusha ny FAQ JSON i Admin">✎ Admin / Pusha JSON</a>
+          <a class="stu-faq-btn" data-faq-admin href="${ADMIN_FAQ_URL}" title="Redigera eller pusha ny FAQ JSON i Admin" style="display:none;">✎ Admin / Pusha JSON</a>
         </div>
         <div class="stu-faq-status"></div>
       </div>
@@ -304,6 +331,8 @@
     const bodyEl = pop.querySelector('.stu-faq-body');
     const closeBtn = pop.querySelector('.stu-faq-close');
     const dlBtn = pop.querySelector('[data-faq-dl]');
+    const adminBtn = pop.querySelector('[data-faq-admin]');
+    checkIsAdmin().then(ok => { if (ok && adminBtn) adminBtn.style.display = 'inline-flex'; });
     const statusEl = pop.querySelector('.stu-faq-status');
 
     function setStatus(msg, isErr) {

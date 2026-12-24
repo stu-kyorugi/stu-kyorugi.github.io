@@ -211,7 +211,7 @@
       <a class="back-link" href="index.html">&larr; Tillbaka till startsidan</a>
       <div class="actions">
         <button type="button" id="btn-download-json" class="btn">⬇ Ladda ner JSON</button>
-        <a class="btn btn-primary" href="https://stu-kyorugi.github.io/Landslagsledning/Admin/#faq">✎ Redigera i Admin</a>
+        <a id="btn-admin-faq" class="btn btn-primary" href="https://stu-kyorugi.github.io/Landslagsledning/Admin/#faq" style="display:none;">✎ Redigera i Admin</a>
       </div>
     </div>
 
@@ -377,6 +377,36 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
+    });
+
+    async function checkIsAdmin() {
+      try {
+        const raw = localStorage.getItem('sb-herpjzolhsbeuirhyhqx-auth-token');
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        const token = parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token));
+        if (!token) return false;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_my_role`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: 'Bearer ' + token,
+            'Content-Profile': SCHEMA,
+            'Content-Type': 'application/json'
+          },
+          body: '{}'
+        });
+        if (!res.ok) return false;
+        const role = await res.json();
+        return role === 'Admin' || role === 'SuperAdmin';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    checkIsAdmin().then(ok => {
+      const btn = document.getElementById('btn-admin-faq');
+      if (ok && btn) btn.style.display = 'inline-flex';
     });
 
     load();
