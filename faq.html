@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ – Vanliga frågor | STU Landslagsledning</title>
+  <style>
+    :root {
+      --stu-blue: #002b5c;
+      --stu-blue-light: #004b8d;
+      --stu-gold: #fecc00;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, var(--stu-blue) 0%, var(--stu-blue-light) 100%);
+      color: #fff;
+      padding: 2rem 1.25rem;
+      border-bottom: 4px solid var(--stu-gold);
+    }
+    .container { max-width: 900px; margin: 0 auto; width: 100%; }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--stu-gold);
+      margin-bottom: 0.35rem;
+    }
+    header h1 { margin: 0 0 0.35rem; font-size: clamp(1.5rem, 3.5vw, 2rem); }
+    header p { margin: 0; color: rgba(255,255,255,0.88); font-size: 0.96rem; }
+    main { flex: 1 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+    }
+    .back-link {
+      color: var(--stu-blue-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .btn:hover { background: #eef4fb; border-color: #93c5fd; }
+    .btn-primary {
+      background: var(--stu-blue);
+      border-color: var(--stu-blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--stu-blue-light); }
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--stu-blue);
+      border-color: var(--stu-blue);
+      color: #fff;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    details.faq-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.faq-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.15rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--stu-blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    details.faq-card summary::-webkit-details-marker { display: none; }
+    details.faq-card summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--stu-blue-light);
+      flex: 0 0 auto;
+    }
+    details.faq-card[open] summary::after { content: "−"; }
+    details.faq-card[open] summary { border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+    .faq-answer {
+      padding: 0.95rem 1.15rem 1.05rem;
+      color: var(--text);
+      white-space: pre-line;
+      font-size: 0.95rem;
+    }
+    .faq-tags {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .empty {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    footer {
+      background: var(--stu-blue);
+      color: rgba(255,255,255,0.85);
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.88rem;
+      border-top: 3px solid var(--stu-gold);
+    }
+    footer a { color: var(--stu-gold); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="eyebrow">STU Landslagsledning &middot; Kyorugi</div>
+      <h1>Vanliga frågor (FAQ)</h1>
+      <p>Samlade frågor och svar för anmälningar, uttagningar och mästerskap. Filtreras automatiskt per sida.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-links">
+      <a class="back-link" href="index.html">&larr; Tillbaka till startsidan</a>
+      <div class="actions">
+        <button type="button" id="btn-download-json" class="btn">⬇ Ladda ner JSON</button>
+        <a class="btn btn-primary" href="https://stu-kyorugi.github.io/Landslagsledning/Admin/#faq">✎ Redigera i Admin</a>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <input type="search" id="faq-search" class="search-input" placeholder="Sök i frågor och svar…">
+        <label style="font-size:0.85rem;color:var(--muted);display:none;align-items:center;gap:0.35rem;" id="page-filter-wrap">
+          <input type="checkbox" id="page-filter-only" checked>
+          <span>Endast för <code id="page-filter-label"></code></span>
+        </label>
+      </div>
+      <div class="chips" id="pattern-chips"></div>
+    </div>
+
+    <div class="faq-list" id="faq-list">
+      <div class="empty">Laddar frågor…</div>
+    </div>
+  </main>
+
+  <footer>
+    Frågor? Kontakta STU Landslagsledning (Kyorugi):
+    <a href="mailto:landslag.kyorugi@svenskataekwondounionen.se">landslag.kyorugi@svenskataekwondounionen.se</a>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://herpjzolhsbeuirhyhqx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_joBK4EOxHkbQ6hAZMe-p6w_f2Nddras';
+    const SCHEMA = 'stu_landslag';
+
+    const params = new URLSearchParams(window.location.search);
+    const filterPageParam = params.get('page') || '';
+
+    let allItems = [];
+    let selectedPattern = '';
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function wildcardToRegex(pattern) {
+      const p = String(pattern || '').trim();
+      if (!p) return null;
+      if (p === '*') return /^.*$/i;
+      const escaped = p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+      return new RegExp('^' + escaped + '$', 'i');
+    }
+
+    function matchesPath(item, path) {
+      const pages = Array.isArray(item.pages) ? item.pages : [];
+      if (pages.length === 0) return false;
+      const normPath = path || '/';
+      return pages.some(pat => {
+        const raw = String(pat || '').trim();
+        if (!raw) return false;
+        if (raw.includes('*')) {
+          const re = wildcardToRegex(raw);
+          return re ? re.test(normPath) : false;
+        }
+        if (raw.endsWith('/')) return normPath.toLowerCase().startsWith(raw.toLowerCase());
+        return normPath.toLowerCase() === raw.toLowerCase();
+      });
+    }
+
+    const searchEl = document.getElementById('faq-search');
+    const listEl = document.getElementById('faq-list');
+    const chipsEl = document.getElementById('pattern-chips');
+    const pageWrapEl = document.getElementById('page-filter-wrap');
+    const pageOnlyEl = document.getElementById('page-filter-only');
+    const pageLabelEl = document.getElementById('page-filter-label');
+
+    if (filterPageParam) {
+      pageWrapEl.style.display = 'inline-flex';
+      pageLabelEl.textContent = filterPageParam;
+    }
+
+    function renderChips() {
+      const patterns = Array.from(new Set(allItems.flatMap(it => Array.isArray(it.pages) ? it.pages : []))).sort();
+      if (patterns.length === 0) { chipsEl.innerHTML = ''; return; }
+      chipsEl.innerHTML =
+        `<button type="button" class="chip${selectedPattern === '' ? ' active' : ''}" data-pat="">Alla sidor (${allItems.length})</button>` +
+        patterns.map(p => {
+          const cnt = allItems.filter(it => (it.pages || []).includes(p)).length;
+          return `<button type="button" class="chip${selectedPattern === p ? ' active' : ''}" data-pat="${esc(p)}">${esc(p)} (${cnt})</button>`;
+        }).join('');
+      chipsEl.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedPattern = btn.dataset.pat;
+          renderChips();
+          renderList();
+        });
+      });
+    }
+
+    function renderList() {
+      const q = (searchEl.value || '').trim().toLowerCase();
+      const onlyPage = filterPageParam && pageOnlyEl.checked;
+      const filtered = allItems.filter(it => {
+        if (onlyPage && !matchesPath(it, filterPageParam)) return false;
+        if (selectedPattern && !(it.pages || []).includes(selectedPattern)) return false;
+        if (q) {
+          const hay = `${it.question} ${it.answer} ${(it.pages || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty">Inga frågor matchar nuvarande filter.</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(it => {
+        const tags = (Array.isArray(it.pages) ? it.pages : []).map(p => `<span class="tag">${esc(p)}</span>`).join('');
+        return `
+          <details class="faq-card" open>
+            <summary>${esc(it.question)}</summary>
+            <div class="faq-answer">
+              ${esc(it.answer)}
+              ${tags ? `<div class="faq-tags">${tags}</div>` : ''}
+            </div>
+          </details>
+        `;
+      }).join('');
+    }
+
+    async function load() {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/faq?select=id,question,answer,pages,sort_order&order=sort_order.asc,question.asc`,
+          { headers: { apikey: SUPABASE_KEY, 'Accept-Profile': SCHEMA } }
+        );
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        allItems = await res.json();
+        renderChips();
+        renderList();
+      } catch (err) {
+        listEl.innerHTML = `<div class="empty">Kunde inte ladda FAQ: ${esc(err.message)}</div>`;
+      }
+    }
+
+    searchEl.addEventListener('input', renderList);
+    pageOnlyEl.addEventListener('change', renderList);
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      const payload = {
+        schema: 'stu-faq-v1',
+        exportedAt: new Date().toISOString(),
+        items: allItems.map(it => ({
+          id: it.id,
+          question: it.question,
+          answer: it.answer,
+          pages: Array.isArray(it.pages) ? it.pages : [],
+          sort_order: Number(it.sort_order || 0)
+        }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `stu-faq-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    load();
+  </script>
+</body>
+</html>
