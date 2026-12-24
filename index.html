@@ -51,7 +51,7 @@
     header.hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #000d1f 0%, #001c3d 100%);
+      background: #000;
       color: #fff;
       padding: 3.3rem 1.25rem 3.1rem;
       min-height: 340px;
@@ -64,51 +64,59 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: #000d1f;
+      background: #000;
     }
     .hero-slide {
       position: absolute;
       inset: 0;
       background-size: cover;
-      background-position: 74% center;
+      background-position: 72% 40%;
       background-repeat: no-repeat;
       opacity: 0;
       transform: scale(1.0);
       will-change: opacity, transform;
     }
-    .hero-slide.s1 { background-image: url("assets/hero-seq-1.jpg?v=2"); background-position: 74% 55%; }
-    .hero-slide.s2 { background-image: url("assets/hero-seq-2.jpg?v=2"); background-position: 74% 52%; }
-    .hero-slide.s3 { background-image: url("assets/hero-seq-3.jpg?v=2"); background-position: 74% 55%; }
-    .hero-slide.s4 { background-image: url("assets/hero-seq-4.jpg?v=2"); background-position: 74% 48%; }
+    .hero-slide.s1 { background-image: url("assets/hero-seq-1.jpg?v=3"); background-position: 72% 36%; }
+    .hero-slide.s2 { background-image: url("assets/hero-seq-2.jpg?v=3"); background-position: 74% 38%; }
+    .hero-slide.s3 { background-image: url("assets/hero-seq-3.jpg?v=3"); background-position: 72% 36%; }
+    .hero-slide.s4 { background-image: url("assets/hero-seq-4.jpg?v=3"); background-position: 74% 38%; }
+    .hero-slide.s5 { background-image: url("assets/hero-seq-5.jpg?v=3"); background-position: 74% 34%; }
 
-    .hero-seq.play .hero-slide.s1 { animation: seq1 3.6s ease-in-out 0s forwards; }
-    .hero-seq.play .hero-slide.s2 { animation: seq2 3.8s ease-in-out 2.8s forwards; }
-    .hero-seq.play .hero-slide.s3 { animation: seq3 4.0s ease-in-out 5.8s forwards; }
-    .hero-seq.play .hero-slide.s4 { animation: seq4 6.2s ease-in-out 9.0s forwards; }
+    .hero-seq.play .hero-slide.s1 { animation: seq1 3.6s ease-in-out 0.0s forwards; }
+    .hero-seq.play .hero-slide.s2 { animation: seq2 3.7s ease-in-out 2.8s forwards; }
+    .hero-seq.play .hero-slide.s3 { animation: seq3 3.7s ease-in-out 5.7s forwards; }
+    .hero-seq.play .hero-slide.s4 { animation: seq4 3.8s ease-in-out 8.6s forwards; }
+    .hero-seq.play .hero-slide.s5 { animation: seq5 5.0s ease-in-out 11.6s forwards; }
 
     @keyframes seq1 {
-      0%   { opacity: 0; transform: scale(1.02); }
-      18%  { opacity: 0.92; transform: scale(1.03); }
-      78%  { opacity: 0.92; transform: scale(1.07); }
-      100% { opacity: 0; transform: scale(1.09); }
+      0%   { opacity: 0;    transform: scale(1.02) translateX(6px); }
+      18%  { opacity: 0.96; transform: scale(1.03) translateX(2px); }
+      78%  { opacity: 0.96; transform: scale(1.07) translateX(-4px); }
+      100% { opacity: 0;    transform: scale(1.09) translateX(-6px); }
     }
     @keyframes seq2 {
-      0%   { opacity: 0; transform: scale(1.04) translateX(8px); }
-      20%  { opacity: 0.95; transform: scale(1.03) translateX(2px); }
-      78%  { opacity: 0.95; transform: scale(1.08) translateX(-4px); }
-      100% { opacity: 0; transform: scale(1.10) translateX(-6px); }
+      0%   { opacity: 0;    transform: scale(1.02) translateX(-5px); }
+      18%  { opacity: 0.96; transform: scale(1.03) translateX(-2px); }
+      78%  { opacity: 0.96; transform: scale(1.07) translateX(4px); }
+      100% { opacity: 0;    transform: scale(1.09) translateX(6px); }
     }
     @keyframes seq3 {
-      0%   { opacity: 0; transform: scale(1.01); }
-      18%  { opacity: 0.96; transform: scale(1.02); }
-      78%  { opacity: 0.96; transform: scale(1.08); }
-      100% { opacity: 0; transform: scale(1.11); }
+      0%   { opacity: 0;    transform: scale(1.02) translateX(-5px); }
+      18%  { opacity: 0.96; transform: scale(1.03) translateX(-2px); }
+      78%  { opacity: 0.96; transform: scale(1.07) translateX(4px); }
+      100% { opacity: 0;    transform: scale(1.09) translateX(6px); }
     }
     @keyframes seq4 {
-      0%   { opacity: 0; transform: scale(1.02); }
-      16%  { opacity: 0.95; transform: scale(1.03); }
-      58%  { opacity: 0.92; transform: scale(1.07); }
-      100% { opacity: 0.16; transform: scale(1.09); }
+      0%   { opacity: 0;    transform: scale(1.02) translateX(5px); }
+      18%  { opacity: 0.96; transform: scale(1.03) translateX(2px); }
+      78%  { opacity: 0.96; transform: scale(1.07) translateX(-4px); }
+      100% { opacity: 0;    transform: scale(1.09) translateX(-6px); }
+    }
+    @keyframes seq5 {
+      0%   { opacity: 0;    transform: scale(1.01); }
+      16%  { opacity: 0.98; transform: scale(1.03); }
+      58%  { opacity: 0.96; transform: scale(1.07); }
+      100% { opacity: 0.25; transform: scale(1.09); }
     }
 
     .hero-scrim {
@@ -117,8 +125,8 @@
       z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(0, 14, 34, 0.94) 0%, rgba(0, 18, 42, 0.80) 40%, rgba(0, 18, 42, 0.25) 75%, rgba(0, 14, 34, 0.45) 100%),
-        linear-gradient(180deg, rgba(0, 14, 34, 0.28) 0%, rgba(0, 14, 34, 0.0) 40%, rgba(0, 14, 34, 0.55) 100%);
+        linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.72) 38%, rgba(0, 0, 0, 0.12) 72%, rgba(0, 0, 0, 0.34) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.0) 45%, rgba(0, 0, 0, 0.48) 100%);
     }
     .hero-inner {
       position: relative;
@@ -169,13 +177,18 @@
       right: 1rem;
       bottom: 0.85rem;
       z-index: 3;
-      background: rgba(0, 22, 48, 0.62);
-      color: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 22, 48, 0.72);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
-      padding: 0.28rem 0.72rem;
-      font-size: 0.74rem;
-      font-weight: 600;
+      padding: 0;
+      font-size: 0.95rem;
+      line-height: 1;
       cursor: pointer;
       backdrop-filter: blur(4px);
       transition: background 0.15s, color 0.15s, border-color 0.15s;
@@ -188,8 +201,9 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-seq.play .hero-slide.s1,
       .hero-seq.play .hero-slide.s2,
-      .hero-seq.play .hero-slide.s3 { display: none; animation: none; }
-      .hero-seq.play .hero-slide.s4 { animation: none; opacity: 0.16; }
+      .hero-seq.play .hero-slide.s3,
+      .hero-seq.play .hero-slide.s4 { display: none; animation: none; }
+      .hero-seq.play .hero-slide.s5 { animation: none; opacity: 0.25; }
       .hero-replay { display: none; }
     }
     main {
@@ -389,6 +403,7 @@
       <div class="hero-slide s2"></div>
       <div class="hero-slide s3"></div>
       <div class="hero-slide s4"></div>
+      <div class="hero-slide s5"></div>
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
@@ -399,7 +414,7 @@
         <p>Här samlar vi våra öppna formulär, intresseanmälningar och annan publik information inför internationella tävlingar och mästerskap.</p>
       </div>
     </div>
-    <button type="button" class="hero-replay" id="heroReplay" title="Spela om introduktionssekvensen">&#8635; Spela om</button>
+    <button type="button" class="hero-replay" id="heroReplay" aria-label="Spela om" title="Spela om introduktionssekvensen">&#8635;</button>
   </header>
 
   <main>
