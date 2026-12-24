@@ -1197,14 +1197,19 @@
       return true;
     }
 
+    const EDIT_ID_PARAM = new URLSearchParams(window.location.search).get('edit_id') || '';
+    let editingSubmissionId = null;
+
     async function loadMySubmission() {
       if (!currentUser) return;
-      const { data, error } = await sb
-        .from('anmalningar')
-        .select('*')
-        .eq('form_slug', FORM_SLUG)
-        .eq('user_id', currentUser.id)
-        .maybeSingle();
+      let query = sb.from('anmalningar').select('*').eq('form_slug', FORM_SLUG);
+      const staffEditMode = Boolean(EDIT_ID_PARAM) && canViewAllSubmissions();
+      if (staffEditMode) {
+        query = query.eq('id', EDIT_ID_PARAM);
+      } else {
+        query = query.eq('user_id', currentUser.id);
+      }
+      const { data, error } = await query.maybeSingle();
 
       if (error) {
         showMsg(formMsg, 'Kunde inte hämta sparad anmälan: ' + error.message, 'err');
@@ -1212,6 +1217,11 @@
       }
       hasExistingSubmission = Boolean(data);
       if (data) {
+        editingSubmissionId = staffEditMode ? data.id : null;
+        if (staffEditMode) {
+          const pName = (data.payload && data.payload.namn) || data.user_email || data.id;
+          authBarText.innerHTML = `<strong>Adminläge:</strong> Redigerar inlämnat svar för <strong>${esc(pName)}</strong> (${esc(data.user_email || '')}) &middot; Inloggad som ${esc(currentUser.email)}.`;
+        }
         fillFormPayload(data.payload);
         statusPill.classList.remove('hidden', 'draft', 'submitted');
         statusPill.classList.add(data.status === 'inskickad' ? 'submitted' : 'draft');
@@ -1243,18 +1253,30 @@
       btnSubmitForm.disabled = true;
       showMsg(formMsg, '', '');
       const payload = readFormPayload();
-      const { data, error } = await sb
-        .from('anmalningar')
-        .upsert({
-          form_slug: FORM_SLUG,
-          user_id: currentUser.id,
-          user_email: currentUser.email || '',
-          status,
-          payload,
-          updated_at: new Date().toISOString()
-        }, { onConflict: 'form_slug,user_id' })
-        .select()
-        .single();
+      const saveRes = editingSubmissionId
+        ? await sb
+            .from('anmalningar')
+            .update({
+              status,
+              payload,
+              updated_at: new Date().toISOString()
+            })
+            .eq('id', editingSubmissionId)
+            .select()
+            .single()
+        : await sb
+            .from('anmalningar')
+            .upsert({
+              form_slug: FORM_SLUG,
+              user_id: currentUser.id,
+              user_email: currentUser.email || '',
+              status,
+              payload,
+              updated_at: new Date().toISOString()
+            }, { onConflict: 'form_slug,user_id' })
+            .select()
+            .single();
+      const { data, error } = saveRes;
 
       btnSaveDraft.disabled = false;
       btnSubmitForm.disabled = false;
@@ -1384,7 +1406,7 @@
     document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
 
     btnGoogle.addEventListener('click', async () => {
-      const redirectTo = window.location.origin + window.location.pathname;
+      const redirectTo = window.location.origin + window.location.pathname + (EDIT_ID_PARAM ? '?edit_id=' + encodeURIComponent(EDIT_ID_PARAM) : '');
       const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
       if (error) showMsg(formMsg, 'Kunde inte starta Google-inloggning: ' + error.message, 'err');
     });
