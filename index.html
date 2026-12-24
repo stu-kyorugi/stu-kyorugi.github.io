@@ -221,30 +221,37 @@
     }
     .hero-meta.show { display: inline-flex; }
     .hero-athlete {
+      position: relative;
+      display: grid;
+      align-items: center;
+    }
+    .hero-athlete-item {
+      grid-area: 1 / 1;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.02em;
-      color: rgba(255, 255, 255, 0.88);
-      background: rgba(0, 14, 32, 0.58);
+      color: rgba(255, 255, 255, 0.90);
+      background: rgba(0, 14, 32, 0.60);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       padding: 0.2rem 0.7rem;
       backdrop-filter: blur(4px);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       opacity: 0;
-      transform: translateY(3px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transform: translateY(4px);
+      will-change: opacity, transform;
+      justify-self: end;
     }
-    .hero-athlete.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .hero-athlete .wt {
+    .hero-athlete-item .wt {
       color: var(--stu-gold);
       font-weight: 700;
       margin-left: 0.35rem;
+    }
+    @keyframes athleteCap {
+      0%   { opacity: 0; transform: translateY(4px); }
+      20%  { opacity: 1; transform: translateY(0); }
+      78%  { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-3px); }
     }
     .hero-u21-label {
       display: inline-block;
@@ -480,7 +487,7 @@
         gap: 0.35rem;
         max-width: calc(100% - 4.8rem);
       }
-      .hero-athlete { font-size: 0.68rem; }
+      .hero-athlete-item { font-size: 0.68rem; justify-self: start; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
@@ -680,18 +687,19 @@
         u21: {
           restOpacity: "0.25",
           label: "U21 2026",
-          stepMs: 3200,
-          fadeOutMs: 10 * 3200 + 3600,
           slides: U21_ATHLETES.map(function (a, i) {
             const num = String(i + 1).padStart(2, "0");
             const isLast = i === U21_ATHLETES.length - 1;
-            const delay = (i * 3.2).toFixed(1);
+            const delay = i * 3.2;
             const dur = isLast ? "5.4" : "4.4";
             const kf = isLast ? "u21Last" : (i % 2 === 0 ? "u21A" : "u21B");
+            const capDelay = (delay + 0.45).toFixed(2);
+            const capDur = isLast ? "3.2" : "2.5";
             return {
               img: "assets/hero-u21-" + num + ".jpg?v=1",
               pos: "74% 18%",
-              anim: kf + " " + dur + "s ease-in-out " + delay + "s forwards",
+              anim: kf + " " + dur + "s ease-in-out " + delay.toFixed(1) + "s forwards",
+              capAnim: "athleteCap " + capDur + "s ease-in-out " + capDelay + "s forwards",
               name: a.name,
               wt: a.wt
             };
@@ -700,52 +708,25 @@
         jvm: {
           restOpacity: "0.25",
           label: "Junior-VM 2026",
-          stepMs: 3200,
-          fadeOutMs: 13 * 3200 + 3600,
           slides: JVM_ATHLETES.map(function (a, i) {
             const num = String(i + 1).padStart(2, "0");
             const isLast = i === JVM_ATHLETES.length - 1;
-            const delay = (i * 3.2).toFixed(1);
+            const delay = i * 3.2;
             const dur = isLast ? "5.4" : "4.4";
             const kf = isLast ? "u21Last" : (i % 2 === 0 ? "u21A" : "u21B");
+            const capDelay = (delay + 0.45).toFixed(2);
+            const capDur = isLast ? "3.2" : "2.5";
             return {
               img: "assets/hero-jvm-" + num + ".jpg?v=1",
               pos: "74% 18%",
-              anim: kf + " " + dur + "s ease-in-out " + delay + "s forwards",
+              anim: kf + " " + dur + "s ease-in-out " + delay.toFixed(1) + "s forwards",
+              capAnim: "athleteCap " + capDur + "s ease-in-out " + capDelay + "s forwards",
               name: a.name,
               wt: a.wt
             };
           })
         }
       };
-
-      let captionTimers = [];
-      function clearCaptionTimers() {
-        captionTimers.forEach(clearTimeout);
-        captionTimers = [];
-      }
-
-      function scheduleCaptions(cfg) {
-        clearCaptionTimers();
-        if (!heroAthlete || !cfg.stepMs) return;
-        heroAthlete.classList.remove("visible");
-        heroAthlete.textContent = "";
-        cfg.slides.forEach(function (s, i) {
-          if (!s.name) return;
-          captionTimers.push(setTimeout(function () {
-            heroAthlete.classList.remove("visible");
-            captionTimers.push(setTimeout(function () {
-              heroAthlete.innerHTML = s.name + '<span class="wt">' + s.wt + '</span>';
-              heroAthlete.classList.add("visible");
-            }, i === 0 ? 120 : 280));
-          }, i * cfg.stepMs + (i === 0 ? 350 : 0)));
-        });
-        if (cfg.fadeOutMs) {
-          captionTimers.push(setTimeout(function () {
-            heroAthlete.classList.remove("visible");
-          }, cfg.fadeOutMs));
-        }
-      }
 
       function pickHeroVariant() {
         const params = new URLSearchParams(window.location.search);
@@ -762,6 +743,7 @@
         if (!heroSeq) return;
         const cfg = HERO_VARIANTS[key] || HERO_VARIANTS.fight;
         heroSeq.innerHTML = "";
+        if (heroAthlete) heroAthlete.innerHTML = "";
         heroSeq.style.setProperty("--rest-opacity", cfg.restOpacity);
         if (heroMeta && heroU21Label) {
           if (cfg.label) {
@@ -779,8 +761,16 @@
           el.dataset.anim = s.anim;
           el.style.animation = s.anim;
           heroSeq.appendChild(el);
+
+          if (heroAthlete && s.name && s.capAnim) {
+            const cap = document.createElement("div");
+            cap.className = "hero-athlete-item";
+            cap.innerHTML = s.name + '<span class="wt">' + s.wt + '</span>';
+            cap.dataset.anim = s.capAnim;
+            cap.style.animation = s.capAnim;
+            heroAthlete.appendChild(cap);
+          }
         });
-        scheduleCaptions(cfg);
       }
 
       if (heroSeq) {
@@ -789,14 +779,12 @@
         if (heroReplay) {
           heroReplay.addEventListener("click", function () {
             const els = heroSeq.querySelectorAll(".hero-slide");
-            els.forEach(function (el) {
-              el.style.animation = "none";
-            });
+            const caps = heroAthlete ? heroAthlete.querySelectorAll(".hero-athlete-item") : [];
+            els.forEach(function (el) { el.style.animation = "none"; });
+            caps.forEach(function (c) { c.style.animation = "none"; });
             void heroSeq.offsetWidth;
-            els.forEach(function (el) {
-              el.style.animation = el.dataset.anim || "";
-            });
-            scheduleCaptions(HERO_VARIANTS[activeKey] || HERO_VARIANTS.fight);
+            els.forEach(function (el) { el.style.animation = el.dataset.anim || ""; });
+            caps.forEach(function (c) { c.style.animation = c.dataset.anim || ""; });
           });
         }
       }
