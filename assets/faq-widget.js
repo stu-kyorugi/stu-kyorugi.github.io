@@ -321,10 +321,7 @@
       <div class="stu-faq-body"><p class="stu-faq-empty">Laddar frågor…</p></div>
       <div class="stu-faq-foot">
         <a class="stu-faq-link" href="${FAQ_PAGE_URL}?page=${encodeURIComponent(path)}">Alla FAQ →</a>
-        <div class="stu-faq-actions">
-          <button type="button" class="stu-faq-btn" data-faq-dl title="Ladda ner hela FAQ som JSON" style="display:none;">⬇ JSON</button>
-          <a class="stu-faq-btn" data-faq-admin href="${ADMIN_FAQ_URL}" title="Redigera eller pusha ny FAQ JSON i Admin" style="display:none;">✎ Admin / Pusha JSON</a>
-        </div>
+        <div class="stu-faq-actions" data-faq-actions></div>
         <div class="stu-faq-status"></div>
       </div>
     `;
@@ -334,13 +331,37 @@
 
     const bodyEl = pop.querySelector('.stu-faq-body');
     const closeBtn = pop.querySelector('.stu-faq-close');
-    const dlBtn = pop.querySelector('[data-faq-dl]');
-    const adminBtn = pop.querySelector('[data-faq-admin]');
+    const actionsEl = pop.querySelector('[data-faq-actions]');
     let currentRole = null;
     getMyRole().then(role => {
       currentRole = role;
-      if (role === 'SuperAdmin' && dlBtn) dlBtn.style.display = 'inline-flex';
-      if ((role === 'Admin' || role === 'SuperAdmin') && adminBtn) adminBtn.style.display = 'inline-flex';
+      if (!actionsEl) return;
+      if (role === 'SuperAdmin') {
+        const dlBtn = document.createElement('button');
+        dlBtn.type = 'button';
+        dlBtn.className = 'stu-faq-btn';
+        dlBtn.title = 'Ladda ner hela FAQ som JSON';
+        dlBtn.textContent = '⬇ JSON';
+        dlBtn.addEventListener('click', async () => {
+          if (currentRole !== 'SuperAdmin') return;
+          const items = await fetchFaqs();
+          if (loadError) {
+            setStatus('Kunde inte hämta JSON: ' + loadError, true);
+            return;
+          }
+          downloadJson(items);
+          setStatus(`Laddade ner ${items.length} frågor som JSON.`, false);
+        });
+        actionsEl.appendChild(dlBtn);
+      }
+      if (role === 'Admin' || role === 'SuperAdmin') {
+        const adminBtn = document.createElement('a');
+        adminBtn.className = 'stu-faq-btn';
+        adminBtn.href = ADMIN_FAQ_URL;
+        adminBtn.title = 'Redigera eller pusha ny FAQ JSON i Admin';
+        adminBtn.textContent = '✎ Admin / Pusha JSON';
+        actionsEl.appendChild(adminBtn);
+      }
     });
     const statusEl = pop.querySelector('.stu-faq-status');
 
@@ -414,16 +435,7 @@
       if (e.key === 'Escape' && isOpen) closeNow();
     });
 
-    dlBtn.addEventListener('click', async () => {
-      if (currentRole !== 'SuperAdmin') return;
-      const items = await fetchFaqs();
-      if (loadError) {
-        setStatus('Kunde inte hämta JSON: ' + loadError, true);
-        return;
-      }
-      downloadJson(items);
-      setStatus(`Laddade ner ${items.length} frågor som JSON.`, false);
-    });
+
   }
 
   if (document.readyState === 'loading') {
