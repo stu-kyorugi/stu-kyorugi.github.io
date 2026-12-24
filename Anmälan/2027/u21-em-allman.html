@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Allmän intresseanmälan – U21-EM 2027 | Svenska Taekwondounionen</title>
+  <style>
+    :root {
+      --stu-navy: #002b5c;
+      --stu-blue: #004b8d;
+      --stu-blue-soft: #eef4fb;
+      --stu-gold: #fecc00;
+      --stu-gold-dark: #d4a600;
+      --text: #16202e;
+      --muted: #526071;
+      --border: #d8e1ec;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--stu-navy);
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.45rem 1.25rem;
+      border-bottom: 3px solid var(--stu-gold);
+    }
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--stu-navy) 0%, var(--stu-blue) 100%);
+      color: #fff;
+      padding: 2rem 1.25rem 1.8rem;
+      position: relative;
+    }
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--stu-gold);
+      color: var(--stu-navy);
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.65rem;
+    }
+    header.hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    header.hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+      font-size: 1rem;
+      max-width: 680px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.95);
+    }
+    .meta-strip strong { color: var(--stu-gold); }
+    main {
+      max-width: 900px;
+      margin: 1.25rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 1px 4px rgba(0,43,92,0.05);
+    }
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      color: var(--stu-navy);
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--stu-blue-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--stu-navy);
+      color: var(--stu-gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .auth-bar {
+      background: var(--stu-blue-soft);
+      border: 1px solid #bfd3ea;
+      border-left: 5px solid var(--stu-blue);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .auth-bar.unlocked {
+      background: var(--green-bg);
+      border-color: #a7f3d0;
+      border-left-color: #059669;
+    }
+    .auth-bar-text {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .auth-bar-text strong { color: var(--stu-navy); }
+    .auth-bar.unlocked .auth-bar-text strong { color: var(--green-fg); }
+    .auth-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.87rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-google svg { width: 16px; height: 16px; }
+    .btn-primary {
+      background: var(--stu-blue);
+      border-color: var(--stu-blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--stu-navy); }
+    .btn-gold {
+      background: var(--stu-gold);
+      border-color: var(--stu-gold-dark);
+      color: var(--stu-navy);
+      font-weight: 800;
+    }
+    .btn-gold:hover { background: #f0be00; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    @media (max-width: 680px) {
+      .info-grid { grid-template-columns: 1fr; }
+      header.hero h1 { font-size: 1.5rem; }
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+    }
+    .info-box h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.93rem;
+      color: var(--stu-navy);
+    }
+    .info-box p, .info-box ul { margin: 0; }
+    .info-box ul { padding-left: 1.2rem; }
+    .highlight-note {
+      background: #fffbeb;
+      border-left: 4px solid var(--stu-gold);
+      padding: 0.7rem 0.95rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      margin-top: 0.85rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem 1rem;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--stu-navy);
+    }
+    .field .req { color: #dc2626; }
+    .field .hint { font-size: 0.77rem; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    .field input:disabled, .field select:disabled, .field textarea:disabled {
+      background: #f1f5f9;
+      color: #475569;
+      cursor: not-allowed;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--stu-blue);
+      box-shadow: 0 0 0 3px rgba(0,75,141,0.14);
+    }
+    .comp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .comp-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .comp-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 0.2rem;
+      accent-color: var(--stu-blue);
+      flex-shrink: 0;
+    }
+    .comp-item.disabled { opacity: 0.78; cursor: not-allowed; }
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+    .msg {
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-top: 0.85rem;
+      display: none;
+    }
+    .msg.ok { display: block; background: var(--green-bg); color: var(--green-fg); border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: var(--red-bg); color: var(--red-fg); border: 1px solid #fecaca; }
+    .msg.warn { display: block; background: var(--amber-bg); color: var(--amber-fg); border: 1px solid #fde68a; }
+    .status-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .status-pill.draft { background: var(--amber-bg); color: var(--amber-fg); }
+    .status-pill.submitted { background: var(--green-bg); color: var(--green-fg); }
+    .hidden { display: none !important; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 0.55rem 0.6rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,43,92,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h2 { margin: 0; font-size: 1.05rem; color: var(--stu-navy); }
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .modal-body { padding: 1rem 1.15rem; }
+    .tabs {
+      display: flex;
+      gap: 0.25rem;
+      background: #f1f5f9;
+      padding: 0.25rem;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+    }
+    .tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.42rem 0.4rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: #fff;
+      color: var(--stu-navy);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 1.5rem 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    footer a { color: var(--stu-blue); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    .rule-tip-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .rule-tip-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-bottom: 1.5px dotted var(--stu-blue);
+      color: var(--stu-navy);
+      font-weight: 700;
+      cursor: help;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      padding: 0;
+      font-size: inherit;
+      font-family: inherit;
+    }
+    .rule-tip-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--stu-blue);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .rule-tip-box {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      z-index: 60;
+      width: min(330px, 82vw);
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.45;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+    }
+    .rule-tip-box strong { color: var(--stu-gold); }
+    .rule-tip-box ul { margin: 0.35rem 0 0; padding-left: 1.15rem; }
+    .rule-tip-box li { margin-bottom: 0.2rem; }
+    .rule-tip-wrap:hover .rule-tip-box,
+    .rule-tip-wrap:focus-within .rule-tip-box,
+    .rule-tip-wrap.open .rule-tip-box {
+      display: block;
+    }
+  
+    .comp-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 0.55rem;
+      align-items: center;
+      padding: 0.6rem 0.75rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+    .comp-row-label strong { color: var(--stu-blue); }
+    .comp-row select {
+      min-width: 148px;
+      padding: 0.42rem 0.5rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+    }
+    .comp-row select.comp-medal-sel { min-width: 96px; }
+    .comp-row select:disabled { opacity: 0.62; background: #eef2f6; cursor: not-allowed; }
+    .comp-row.active { background: #f0f6fc; border-color: #93c5fd; }
+    .comp-row.disabled { opacity: 0.78; }
+    .comp-row-hdr {
+      display: grid;
+      grid-template-columns: 1fr 148px 96px;
+      gap: 0.55rem;
+      padding: 0 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    @media (max-width: 680px) {
+      .comp-row { grid-template-columns: 1fr 1fr; }
+      .comp-row-label { grid-column: 1 / -1; }
+      .comp-row select, .comp-row select.comp-medal-sel { min-width: 0; width: 100%; }
+      .comp-row-hdr { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Svenska Taekwondounionen &middot; Kyorugi</span>
+      <span>Landslagsledning &amp; Uttagning 2027</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">Allmän intresseanmälan &middot; Öppen uttagning</div>
+      <h1>U21-EM 2027 – Allmän intresseanmälan</h1>
+      <p>Öppen intresseanmälan för <strong>samtliga kadetter (född U21 (född 2007–2011, 16–20 år 2027))</strong> som är intresserade av att kvala till U21-EM 2027. Sidan är öppen att läsa – logga in eller skapa ett konto för att fylla i och skicka in din anmälan.</p>
+      <div class="meta-strip">
+        <span><strong>Mästerskap:</strong> Datum &amp; ort TBC 2027</span>
+        <span><strong>Uttagningsmodell:</strong> 2 av 5 utvalda tävlingar</span>
+        <span><strong>Åldersklass:</strong> Kadett (född U21 (född 2007–2011, 16–20 år 2027))</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div style="margin-bottom:0.85rem;"><a href="index.html" style="color:#004b8d;text-decoration:none;font-weight:600;font-size:0.9rem;">&larr; Tillbaka till alla anmälningsformulär 2027</a></div>
+    <div id="form-state-banner" class="msg" style="margin:0 0 1rem;font-weight:600;"></div>
+    <!-- Auth Banner -->
+    <div id="auth-bar" class="auth-bar">
+      <div class="auth-bar-text" id="auth-bar-text">
+        <strong>Läsläge:</strong> Logga in eller skapa ett konto för att fylla i och skicka in din intresseanmälan.
+      </div>
+      <div class="auth-actions">
+        <button type="button" id="btn-google" class="btn btn-google">
+          <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Logga in med Google</span>
+        </button>
+        <button type="button" id="btn-open-email" class="btn">✉️ E-post / Skapa konto</button>
+        <button type="button" id="btn-signout" class="btn hidden">Logga ut</button>
+      </div>
+    </div>
+
+    <!-- Intro & Criteria -->
+    <section class="card">
+      <h2>Information inför uttagning till U21-EM 2027</h2>
+      <p>Uttagningen till U21-EM 2027 följer Svenska Taekwondounionens tävlingsreglemente med beslutade anpassningar inför 2027. Inför mästerskapet används <strong>öppen uttagning (ingen direktuttagning)</strong>, där deltagande på <strong>minst 2 av 5</strong> utvalda tävlingar krävs.</p>
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>Utvalda uttagningstävlingar (5 st)</h3>
+          <ul>
+            <li><strong>31 jan–1 feb</strong> – Balkan International Open (G-1 / E-3), Bukarest</li>
+            <li><strong>12–13 feb</strong> – Tirana European GP Qualification (E-6), Tirana</li>
+            <li><strong>19–21 feb</strong> – Italy Open (G-1), Busto Arsizio</li>
+            <li><strong>27–28 feb</strong> – Serbia Open (G-1), Belgrad</li>
+            <li><strong>5–7 mars</strong> – Bulgaria Open (G-1), Sofia</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Övriga viktiga datum</h3>
+          <ul>
+            <li><strong>23 januari 2027</strong> – Nordiska mästerskapen (NM), Kristianstad.<br><span style="font-size:0.83rem;color:var(--muted);">Landslagsledningen rekommenderar samtliga atleter som önskar delta i landslaget 2027 att delta (ej uttagningstävling).</span></li>
+            <li style="margin-top:0.35rem;"><strong>6 februari 2027</strong> – Första gemensamma landslagsträffen i Malmö <em>(preliminärt)</em>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight-note">
+        <strong>Viktigt &amp; generella villkor:</strong>
+        <ul style="margin:0.35rem 0 0;padding-left:1.25rem;">
+          <li>Endast nuvarande <span class="rule-tip-wrap" id="rule-tip-trea"><button type="button" class="rule-tip-trigger" aria-describedby="trea-tooltip">3:or <span class="rule-tip-q" aria-hidden="true">?</span></button><span class="rule-tip-box" id="trea-tooltip" role="tooltip"><strong>Enligt tävlingsreglementet räknas som 3:a:</strong><ul><li><strong>1:a som byter viktklass</strong> (under förutsättning att den nya viktklassen är tom).</li><li><strong>Minior-1:a som flyttar upp</strong> till kadett.</li><li>Ordinarie 3:a i aktuell viktklass på SM.</li></ul></span></span> kommer att tas hänsyn till.</li>
+          <li>För Kadett-VM krävs <strong>minst en vunnen match</strong> för att medalj ska räknas.</li>
+          <li><strong>Kostnader:</strong> Utövaren/vårdnadshavaren står själv för samtliga kostnader (resa, boende, anmälningsavgifter m.m.).</li>
+          <li><strong>Coaching:</strong> Under mästerskapet tillåts <strong>enbart coacher från landslagsledningen</strong> att coacha.</li>
+          <li>Anmälan kan sparas som utkast och uppdateras löpande när nya resultat blir klara.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Registration Form -->
+    <form id="kadett-form" class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;border-bottom:2px solid var(--stu-blue-soft);padding-bottom:0.45rem;">
+        <h2 style="margin:0;border:none;padding:0;"><span class="step-num">1</span> Uppgifter om utövare</h2>
+        <span id="form-status-pill" class="status-pill draft hidden">Utkast</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-placering">Placering SM 2026 (valfritt)</label>
+          <select id="f-placering" data-key="placering_sm2026">
+            <option value="">Välj…</option>
+            <option value="1:a">1:a</option>
+            <option value="2:a">2:a</option>
+            <option value="3:a">3:a</option>
+            <option value="Ej placerad">Ej placerad</option>
+            <option value="Deltog ej">Deltog ej</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-sm-vikt">I viktklass (SM 2026, valfritt)</label>
+          <input type="text" id="f-sm-vikt" data-key="sm_viktklass" placeholder="t.ex. Herrar -45 kg">
+        </div>
+        <div class="field">
+          <label for="f-namn">Namn (utövare) <span class="req">*</span></label>
+          <input type="text" id="f-namn" data-key="namn" required placeholder="Förnamn Efternamn">
+        </div>
+        <div class="field">
+          <label for="f-fodelsear">Födelseår <span class="req">*</span></label>
+          <input type="number" id="f-fodelsear" data-key="fodelsear" min="2010" max="2017" required placeholder="U21 (född 2007–2011, 16–20 år 2027)">
+          <span class="hint">U21-EM 2027 avser normalt födelseår U21 (född 2007–2011, 16–20 år 2027).</span>
+        </div>
+        <div class="field">
+          <label for="f-klubb">Klubb / Förening <span class="req">*</span></label>
+          <input type="text" id="f-klubb" data-key="klubb" required placeholder="Klubbnamn">
+        </div>
+        <div class="field">
+          <label for="f-gal">GAL-nummer</label>
+          <input type="text" id="f-gal" data-key="gal" placeholder="Global Athlete License (valfritt nu)">
+        </div>
+        <div class="field">
+          <label for="f-epost">E-postadress (utövare / vårdnadshavare) <span class="req">*</span></label>
+          <input type="email" id="f-epost" data-key="epost" required placeholder="namn@exempel.se">
+        </div>
+        <div class="field">
+          <label for="f-telefon">Telefonnummer (utövare / vårdnadshavare) <span class="req">*</span></label>
+          <input type="tel" id="f-telefon" data-key="telefon" required placeholder="070-123 45 67">
+        </div>
+        <div class="field">
+          <label for="f-coach">Ansvarig coach</label>
+          <input type="text" id="f-coach" data-key="coach_namn" placeholder="Coachnamn">
+        </div>
+        <div class="field">
+          <label for="f-coach-epost">Coach e-post</label>
+          <input type="email" id="f-coach-epost" data-key="coach_epost" placeholder="coach@klubb.se">
+        </div>
+        <div class="field full">
+          <label for="f-onskad-vikt">Önskad viktklass till U21-EM 2027 <span class="req">*</span></label>
+          <select id="f-onskad-vikt" data-key="onskad_viktklass" required>
+            <option value="">Välj viktklass…</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+          </select>
+          <span class="hint"><strong>Notering:</strong> Endast 1:or får efter tävlingar byta viktklass, under förutsättning att den nya viktklassen är tom.</span>
+        </div>
+      </div>
+
+      <h2 style="margin-top:1.5rem;"><span class="step-num">2</span> Tävlingar &amp; resultat</h2>
+      <div class="field" style="margin-bottom:0.9rem;">
+        <label>Planerade eller deltagna uttagningstävlingar (minst 3 krävs)</label>
+        <div class="comp-list" id="comp-list">
+          <div class="comp-row-hdr"><span>Tävling</span><span>Viktklass</span><span>Medalj</span></div>
+          <div class="comp-row" data-comp-name="Balkan International Open (31 jan–1 feb)">
+            <span class="comp-row-label"><strong>31 jan–1 feb</strong> – Balkan International Open (G-1 / E-3), Bukarest</span>
+            <select class="comp-weight-sel" data-comp-weight="Balkan International Open (31 jan–1 feb)" aria-label="Viktklass för Balkan International Open (31 jan–1 feb)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Balkan International Open (31 jan–1 feb)" aria-label="Medalj för Balkan International Open (31 jan–1 feb)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Italy Open (19–21 feb)">
+            <span class="comp-row-label"><strong>19–21 feb</strong> – Italy Open (G-1), Busto Arsizio</span>
+            <select class="comp-weight-sel" data-comp-weight="Italy Open (19–21 feb)" aria-label="Viktklass för Italy Open (19–21 feb)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Italy Open (19–21 feb)" aria-label="Medalj för Italy Open (19–21 feb)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Serbia Open (27–28 feb)">
+            <span class="comp-row-label"><strong>27–28 feb</strong> – Serbia Open (G-1), Belgrad</span>
+            <select class="comp-weight-sel" data-comp-weight="Serbia Open (27–28 feb)" aria-label="Viktklass för Serbia Open (27–28 feb)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Serbia Open (27–28 feb)" aria-label="Medalj för Serbia Open (27–28 feb)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Bulgaria Open (5–7 mars)">
+            <span class="comp-row-label"><strong>5–7 mars</strong> – Bulgaria Open (G-1), Sofia</span>
+            <select class="comp-weight-sel" data-comp-weight="Bulgaria Open (5–7 mars)" aria-label="Viktklass för Bulgaria Open (5–7 mars)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Bulgaria Open (5–7 mars)" aria-label="Medalj för Bulgaria Open (5–7 mars)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Dutch Open (13–14 mars)">
+            <span class="comp-row-label"><strong>13–14 mars</strong> – Dutch Open (G-2 / E-2), Eindhoven</span>
+            <select class="comp-weight-sel" data-comp-weight="Dutch Open (13–14 mars)" aria-label="Viktklass för Dutch Open (13–14 mars)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Dutch Open (13–14 mars)" aria-label="Medalj för Dutch Open (13–14 mars)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Belgian Open (20–21 mars)">
+            <span class="comp-row-label"><strong>20–21 mars</strong> – Belgian Open (G-klass), Lommel</span>
+            <select class="comp-weight-sel" data-comp-weight="Belgian Open (20–21 mars)" aria-label="Viktklass för Belgian Open (20–21 mars)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Belgian Open (20–21 mars)" aria-label="Medalj för Belgian Open (20–21 mars)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="International Spanish Open (2–4 april)">
+            <span class="comp-row-label"><strong>2–4 april</strong> – International Spanish Open (G-klass), La Nucía</span>
+            <select class="comp-weight-sel" data-comp-weight="International Spanish Open (2–4 april)" aria-label="Viktklass för International Spanish Open (2–4 april)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="International Spanish Open (2–4 april)" aria-label="Medalj för International Spanish Open (2–4 april)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="WT President's Cup – Europe (13–15 maj)">
+            <span class="comp-row-label"><strong>13–15 maj</strong> – WT President's Cup – Europe (G-3), Bulgarien</span>
+            <select class="comp-weight-sel" data-comp-weight="WT President's Cup – Europe (13–15 maj)" aria-label="Viktklass för WT President's Cup – Europe (13–15 maj)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="WT President's Cup – Europe (13–15 maj)" aria-label="Medalj för WT President's Cup – Europe (13–15 maj)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="Polish Open (18–19 sep)">
+            <span class="comp-row-label"><strong>18–19 sep</strong> – Polish Open – Warsaw Cup (G-1), Warszawa</span>
+            <select class="comp-weight-sel" data-comp-weight="Polish Open (18–19 sep)" aria-label="Viktklass för Polish Open (18–19 sep)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="Polish Open (18–19 sep)" aria-label="Medalj för Polish Open (18–19 sep)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="German Open (25 sep)">
+            <span class="comp-row-label"><strong>25 sep</strong> – German Open (G-1), Wiesbaden</span>
+            <select class="comp-weight-sel" data-comp-weight="German Open (25 sep)" aria-label="Viktklass för German Open (25 sep)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="German Open (25 sep)" aria-label="Medalj för German Open (25 sep)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+          <div class="comp-row" data-comp-name="ETU Grand Prix Open-serien (TBD)">
+            <span class="comp-row-label"><strong>Vår/höst (TBD)</strong> – ETU Grand Prix Open-serien (E-klass)</span>
+            <select class="comp-weight-sel" data-comp-weight="ETU Grand Prix Open-serien (TBD)" aria-label="Viktklass för ETU Grand Prix Open-serien (TBD)">
+              <option value="Ej deltagit">Ej deltagit</option>
+            <optgroup label="Herrar">
+              <option value="Herrar -54 kg">Herrar -54 kg</option>
+              <option value="Herrar -58 kg">Herrar -58 kg</option>
+              <option value="Herrar -63 kg">Herrar -63 kg</option>
+              <option value="Herrar -68 kg">Herrar -68 kg</option>
+              <option value="Herrar -74 kg">Herrar -74 kg</option>
+              <option value="Herrar -80 kg">Herrar -80 kg</option>
+              <option value="Herrar -87 kg">Herrar -87 kg</option>
+              <option value="Herrar +87 kg">Herrar +87 kg</option>
+            </optgroup>
+            <optgroup label="Damer">
+              <option value="Damer -46 kg">Damer -46 kg</option>
+              <option value="Damer -49 kg">Damer -49 kg</option>
+              <option value="Damer -53 kg">Damer -53 kg</option>
+              <option value="Damer -57 kg">Damer -57 kg</option>
+              <option value="Damer -62 kg">Damer -62 kg</option>
+              <option value="Damer -67 kg">Damer -67 kg</option>
+              <option value="Damer -73 kg">Damer -73 kg</option>
+              <option value="Damer +73 kg">Damer +73 kg</option>
+            </optgroup>
+            </select>
+            <select class="comp-medal-sel" data-comp-medal="ETU Grand Prix Open-serien (TBD)" aria-label="Medalj för ETU Grand Prix Open-serien (TBD)" disabled>
+              <option value="Inga">Inga</option>
+              <option value="Brons">Brons</option>
+              <option value="Silver">Silver</option>
+              <option value="Guld">Guld</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0.9rem;">
+        <label for="f-resultat">Resultat från ovanstående tävlingar</label>
+        <textarea id="f-resultat" data-key="resultat" rows="4" placeholder="Ange tävling, viktklass, antal vunna matcher och eventuell placering… (Kan uppdateras efter hand.)"></textarea>
+        <span class="hint">Påminnelse: Minst 3 av nedanstående utvalda tävlingar krävs inför U21-EM. (Exakt datum och värdstad uppdateras när ETU publicerar 2027-kalendern.)</span>
+      </div>
+
+      <div class="field" style="margin-bottom:1rem;">
+        <label for="f-kommentar">Övrig kommentar</label>
+        <textarea id="f-kommentar" data-key="kommentar" rows="2" placeholder="Valfri information till landslagsledningen…"></textarea>
+      </div>
+
+      <div class="comp-list" style="margin-bottom:1rem;">
+        <label class="comp-item" style="background:#eef4fb;border-color:#bfd3ea;">
+          <input type="checkbox" id="f-bekrafta" data-key="bekraftad">
+          <span>Jag (utövare/vårdnadshavare) har tagit del av uttagningskriterierna inför U21-EM 2027 och bekräftar att uppgifterna stämmer.</span>
+        </label>
+        <label class="comp-item" style="background:#eef4fb;border-color:#bfd3ea;">
+          <input type="checkbox" id="f-bekrafta-kostnad" data-key="bekraftad_kostnad">
+          <span>Jag (utövare/vårdnadshavare) är medveten om att jag <strong>betalar allt själv</strong> (samtliga kostnader för resa, boende, anmälningsavgifter m.m.).</span>
+        </label>
+        <label class="comp-item" style="background:#eef4fb;border-color:#bfd3ea;">
+          <input type="checkbox" id="f-bekrafta-coach" data-key="bekraftad_coach">
+          <span>Jag (utövare/vårdnadshavare) är medveten om att <strong>enbart coacher från landslagsledningen tillåts coacha</strong> under mästerskapet.</span>
+        </label>
+      </div>
+
+      <div class="submit-row">
+        <span id="last-saved" style="font-size:0.82rem;color:var(--muted);">Logga in för att redigera och skicka in.</span>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" id="btn-save-draft" class="btn" disabled>Spara utkast</button>
+          <button type="submit" id="btn-submit-form" class="btn btn-gold" disabled>Skicka in anmälan</button>
+        </div>
+      </div>
+      <div id="form-msg" class="msg"></div>
+    </form>
+
+    <!-- Staff View: Only visible to Landslagsledning, STU personal, or SuperAdmin -->
+    <section id="staff-panel" class="card hidden">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.8rem;">
+        <h2 style="margin:0;border:none;padding:0;">Inkomna anmälningar (<span id="sub-count">0</span>)</h2>
+        <div style="display:flex;gap:0.45rem;">
+          <button type="button" id="btn-refresh-subs" class="btn">Uppdatera</button>
+          <button type="button" id="btn-export-csv" class="btn btn-primary">Exportera CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Utövare / Klubb</th>
+              <th>Födelseår</th>
+              <th>Önskad vikt</th>
+              <th>Tävlingar</th>
+              <th>Status</th>
+              <th>Uppdaterad</th>
+            </tr>
+          </thead>
+          <tbody id="subs-tbody">
+            <tr><td colspan="6" style="color:var(--muted);">Laddar…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Svenska Taekwondounionen (STU) &middot; Landslagsledning Kyorugi<br>
+    Frågor? Kontakta <a href="mailto:landslag.kyorugi@svenskataekwondounionen.se">landslag.kyorugi@svenskataekwondounionen.se</a>
+  </footer>
+
+  <!-- Email Login / Signup Modal -->
+  <div id="email-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="email-modal-title">Logga in / Skapa konto</h2>
+        <button type="button" id="btn-close-email-x" class="modal-close" aria-label="Stäng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button type="button" class="tab active" data-mode="signup">Skapa konto</button>
+          <button type="button" class="tab" data-mode="password">Logga in</button>
+          <button type="button" class="tab" data-mode="magic">Engångslänk</button>
+        </div>
+        <form id="email-form">
+          <div class="field" style="margin-bottom:0.7rem;">
+            <label for="auth-email">E-postadress</label>
+            <input type="email" id="auth-email" required autocomplete="email" placeholder="namn@exempel.se">
+          </div>
+          <div class="field" id="auth-pw-wrap" style="margin-bottom:0.85rem;">
+            <label for="auth-pw">Lösenord</label>
+            <input type="password" id="auth-pw" autocomplete="new-password" minlength="6" placeholder="Minst 6 tecken">
+          </div>
+          <button type="submit" id="btn-email-submit" class="btn btn-primary" style="width:100%;">Skapa konto</button>
+        </form>
+        <div id="email-msg" class="msg"></div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:0.7rem 0 0;">Nya konton får automatiskt behörighet (<strong>FormulärEditorExtern</strong>) att fylla i och uppdatera sin egen anmälan.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+  (() => {
+    const FORM_SLUG = 'u21-em-2027-allman';
+    const SUPABASE_URL = 'https://herpjzolhsbeuirhyhqx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_joBK4EOxHkbQ6hAZMe-p6w_f2Nddras';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      db: { schema: 'stu_landslag' },
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+
+    const formEl = document.getElementById('kadett-form');
+    const authBar = document.getElementById('auth-bar');
+    const authBarText = document.getElementById('auth-bar-text');
+    const btnGoogle = document.getElementById('btn-google');
+    const btnOpenEmail = document.getElementById('btn-open-email');
+    const btnSignOut = document.getElementById('btn-signout');
+    const btnSaveDraft = document.getElementById('btn-save-draft');
+    const btnSubmitForm = document.getElementById('btn-submit-form');
+    const statusPill = document.getElementById('form-status-pill');
+    const lastSavedEl = document.getElementById('last-saved');
+    const formMsg = document.getElementById('form-msg');
+    const staffPanel = document.getElementById('staff-panel');
+    const subsTbody = document.getElementById('subs-tbody');
+    const subCount = document.getElementById('sub-count');
+
+    let currentUser = null;
+    let userRole = 'Public';
+    let userGroup = 'Atleter';
+    let formState = 'closed';
+    let hasExistingSubmission = false;
+    let allSubmissions = [];
+    let authMode = 'signup';
+    const stateBanner = document.getElementById('form-state-banner');
+
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const fmtTime = (iso) => {
+      if (!iso) return '—';
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('sv-SE') + ' ' + d.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return iso; }
+    };
+
+    function showMsg(el, text, type) {
+      if (!text) { el.className = 'msg'; el.textContent = ''; return; }
+      el.className = 'msg ' + (type === 'ok' ? 'ok' : type === 'warn' ? 'warn' : 'err');
+      el.textContent = text;
+    }
+
+    function setFormEditable(enabled) {
+      formEl.querySelectorAll('input, select, textarea').forEach(el => {
+        el.disabled = !enabled;
+      });
+      formEl.querySelectorAll('.comp-item').forEach(lbl => {
+        lbl.classList.toggle('disabled', !enabled);
+      });
+      formEl.querySelectorAll('.comp-row').forEach(row => {
+        row.classList.toggle('disabled', !enabled);
+        const wSel = row.querySelector('.comp-weight-sel');
+        const mSel = row.querySelector('.comp-medal-sel');
+        const participated = wSel && wSel.value !== 'Ej deltagit';
+        row.classList.toggle('active', Boolean(participated));
+        if (mSel) mSel.disabled = !enabled || !participated;
+      });
+      btnSaveDraft.disabled = !enabled;
+      btnSubmitForm.disabled = !enabled;
+    }
+
+    function readFormPayload() {
+      const payload = {};
+      formEl.querySelectorAll('[data-key]').forEach(el => {
+        if (el.type === 'checkbox') payload[el.dataset.key] = el.checked;
+        else payload[el.dataset.key] = el.value.trim();
+      });
+      payload.tavlingar_detaljer = Array.from(formEl.querySelectorAll('.comp-row')).map(row => {
+        const tavling = row.dataset.compName;
+        const wSel = row.querySelector('.comp-weight-sel');
+        const mSel = row.querySelector('.comp-medal-sel');
+        const viktklass = wSel ? wSel.value : 'Ej deltagit';
+        const medalj = (viktklass !== 'Ej deltagit' && mSel) ? mSel.value : 'Inga';
+        return { tavling, viktklass, medalj };
+      });
+      payload.tavlingar = payload.tavlingar_detaljer
+        .filter(d => d.viktklass !== 'Ej deltagit')
+        .map(d => d.tavling);
+      return payload;
+    }
+
+    function fillFormPayload(payload) {
+      const p = payload || {};
+      formEl.querySelectorAll('[data-key]').forEach(el => {
+        if (el.type === 'checkbox') el.checked = Boolean(p[el.dataset.key]);
+        else el.value = p[el.dataset.key] ?? '';
+      });
+      const detList = Array.isArray(p.tavlingar_detaljer) ? p.tavlingar_detaljer : null;
+      const detMap = {};
+      if (detList) detList.forEach(d => { if (d && d.tavling) detMap[d.tavling] = d; });
+      const legacySelected = new Set(Array.isArray(p.tavlingar) ? p.tavlingar : []);
+      const fallbackWeight = p.onskad_viktklass || 'Ej deltagit';
+      formEl.querySelectorAll('.comp-row').forEach(row => {
+        const name = row.dataset.compName;
+        const wSel = row.querySelector('.comp-weight-sel');
+        const mSel = row.querySelector('.comp-medal-sel');
+        if (detMap[name]) {
+          wSel.value = detMap[name].viktklass || 'Ej deltagit';
+          mSel.value = detMap[name].medalj || 'Inga';
+        } else if (legacySelected.has(name)) {
+          wSel.value = fallbackWeight;
+          mSel.value = 'Inga';
+        } else {
+          wSel.value = 'Ej deltagit';
+          mSel.value = 'Inga';
+        }
+        const participated = wSel.value !== 'Ej deltagit';
+        row.classList.toggle('active', participated);
+        if (mSel) mSel.disabled = wSel.disabled || !participated;
+      });
+    }
+
+    formEl.querySelectorAll('.comp-weight-sel').forEach(wSel => {
+      wSel.addEventListener('change', () => {
+        const row = wSel.closest('.comp-row');
+        const mSel = row ? row.querySelector('.comp-medal-sel') : null;
+        const participated = wSel.value !== 'Ej deltagit';
+        if (row) row.classList.toggle('active', participated);
+        if (mSel) {
+          if (!participated) mSel.value = 'Inga';
+          mSel.disabled = wSel.disabled || !participated;
+        }
+      });
+    });
+
+    async function loadFormState() {
+      try {
+        const { data } = await sb.from('forms').select('state').eq('slug', FORM_SLUG).maybeSingle();
+        formState = (data && data.state) ? data.state : 'open';
+      } catch (e) {
+        formState = 'open';
+      }
+      renderFormStateBanner();
+    }
+
+    function renderFormStateBanner() {
+      if (!stateBanner) return;
+      if (formState === 'closed') {
+        showMsg(stateBanner, '🔒 Formuläret är stängt för redigering. Inga nya anmälningar eller ändringar kan skickas in.', 'err');
+      } else if (formState === 'edit_only') {
+        showMsg(stateBanner, '✏️ Nyanmälan är stängd – endast redigering av redan sparade/inskickade anmälningar är öppen.', 'warn');
+      } else {
+        showMsg(stateBanner, '', '');
+      }
+    }
+
+    function isEditingAllowedForUser() {
+      if (!currentUser) return false;
+      if (userRole === 'SuperAdmin' || userGroup === 'Landslagsledning' || userGroup === 'STU personal') return true;
+      if (formState === 'closed') return false;
+      if (formState === 'edit_only') return hasExistingSubmission;
+      return true;
+    }
+
+    async function loadMySubmission() {
+      if (!currentUser) return;
+      const { data, error } = await sb
+        .from('anmalningar')
+        .select('*')
+        .eq('form_slug', FORM_SLUG)
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+      if (error) {
+        showMsg(formMsg, 'Kunde inte hämta sparad anmälan: ' + error.message, 'err');
+        return;
+      }
+      hasExistingSubmission = Boolean(data);
+      if (data) {
+        fillFormPayload(data.payload);
+        statusPill.classList.remove('hidden', 'draft', 'submitted');
+        statusPill.classList.add(data.status === 'inskickad' ? 'submitted' : 'draft');
+        statusPill.textContent = data.status === 'inskickad' ? 'Inskickad' : 'Utkast';
+        lastSavedEl.textContent = `Senast sparad: ${fmtTime(data.updated_at)}`;
+      } else {
+        // Pre-fill email from account
+        const ep = document.getElementById('f-epost');
+        if (ep && !ep.value && currentUser.email) ep.value = currentUser.email;
+        statusPill.classList.add('hidden');
+        lastSavedEl.textContent = 'Ingen anmälan sparad ännu.';
+      }
+      setFormEditable(isEditingAllowedForUser());
+    }
+
+    async function saveSubmission(status) {
+      if (!currentUser) return;
+      if (status === 'inskickad') {
+        if (!formEl.reportValidity()) return;
+        const c1 = document.getElementById('f-bekrafta').checked;
+        const c2 = document.getElementById('f-bekrafta-kostnad').checked;
+        const c3 = document.getElementById('f-bekrafta-coach').checked;
+        if (!c1 || !c2 || !c3) {
+          showMsg(formMsg, 'Kryssa i samtliga tre bekräftelserutor längst ner innan du skickar in.', 'warn');
+          return;
+        }
+      }
+      btnSaveDraft.disabled = true;
+      btnSubmitForm.disabled = true;
+      showMsg(formMsg, '', '');
+      const payload = readFormPayload();
+      const { data, error } = await sb
+        .from('anmalningar')
+        .upsert({
+          form_slug: FORM_SLUG,
+          user_id: currentUser.id,
+          user_email: currentUser.email || '',
+          status,
+          payload,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'form_slug,user_id' })
+        .select()
+        .single();
+
+      btnSaveDraft.disabled = false;
+      btnSubmitForm.disabled = false;
+      if (error) {
+        showMsg(formMsg, 'Kunde inte spara: ' + error.message, 'err');
+        return;
+      }
+      statusPill.classList.remove('hidden', 'draft', 'submitted');
+      statusPill.classList.add(status === 'inskickad' ? 'submitted' : 'draft');
+      statusPill.textContent = status === 'inskickad' ? 'Inskickad' : 'Utkast';
+      lastSavedEl.textContent = `Senast sparad: ${fmtTime(data.updated_at)}`;
+      showMsg(
+        formMsg,
+        status === 'inskickad'
+          ? 'Tack! Din intresseanmälan är inskickad. Du kan logga in igen när som helst för att uppdatera resultat eller uppgifter.'
+          : 'Utkast sparat! Kom tillbaka och skicka in när du är redo.',
+        'ok'
+      );
+      if (canViewAllSubmissions()) await loadAllSubmissions();
+    }
+
+    function canViewAllSubmissions() {
+      return userRole === 'SuperAdmin' || userGroup === 'Landslagsledning' || userGroup === 'STU personal';
+    }
+
+    async function loadAllSubmissions() {
+      if (!canViewAllSubmissions()) {
+        staffPanel.classList.add('hidden');
+        return;
+      }
+      staffPanel.classList.remove('hidden');
+      const { data, error } = await sb
+        .from('anmalningar')
+        .select('*')
+        .eq('form_slug', FORM_SLUG)
+        .order('updated_at', { ascending: false });
+      if (error) {
+        subsTbody.innerHTML = `<tr><td colspan="6" style="color:var(--red-fg);">Kunde inte hämta anmälningar: ${esc(error.message)}</td></tr>`;
+        return;
+      }
+      allSubmissions = data || [];
+      subCount.textContent = allSubmissions.length;
+      if (allSubmissions.length === 0) {
+        subsTbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">Inga anmälningar ännu.</td></tr>';
+        return;
+      }
+      subsTbody.innerHTML = allSubmissions.map(row => {
+        const p = row.payload || {};
+        const comps = Array.isArray(p.tavlingar) ? p.tavlingar.length : 0;
+        const badge = row.status === 'inskickad'
+          ? '<span class="status-pill submitted">Inskickad</span>'
+          : '<span class="status-pill draft">Utkast</span>';
+        return `<tr>
+          <td><strong>${esc(p.namn || row.user_email)}</strong><br><span style="font-size:0.78rem;color:var(--muted);">${esc(p.klubb || '—')} &middot; ${esc(row.user_email)}</span></td>
+          <td>${esc(p.fodelsear || '—')}</td>
+          <td>${esc(p.onskad_viktklass || '—')}</td>
+          <td>${comps} st</td>
+          <td>${badge}</td>
+          <td style="font-size:0.78rem;color:var(--muted);">${fmtTime(row.updated_at)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function exportCsv() {
+      const headers = ['Status', 'Konto-epost', 'Namn', 'Födelseår', 'Klubb', 'GAL', 'SM 2026 Placering', 'SM 2026 Viktklass', 'Önskad viktklass', 'E-post', 'Telefon', 'Coach', 'Coach e-post', 'Valda tävlingar', 'Resultat', 'Kommentar', 'Uppdaterad'];
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.map(q).join(';')];
+      allSubmissions.forEach(r => {
+        const p = r.payload || {};
+        lines.push([
+          r.status, r.user_email, p.namn, p.fodelsear, p.klubb, p.gal,
+          p.placering_sm2026, p.sm_viktklass, p.onskad_viktklass,
+          p.epost, p.telefon, p.coach_namn, p.coach_epost,
+          (Array.isArray(p.tavlingar_detaljer) ? p.tavlingar_detaljer.filter(d => d.viktklass !== 'Ej deltagit').map(d => `${d.tavling}: ${d.viktklass} (${d.medalj})`).join(' | ') : (p.tavlingar || []).join(' | ')), p.resultat, p.kommentar, r.updated_at
+        ].map(q).join(';'));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `anmalningar-${FORM_SLUG}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function refreshSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      currentUser = session ? session.user : null;
+      if (!currentUser) {
+        userRole = 'Public';
+        userGroup = 'Atleter';
+        authBar.classList.remove('unlocked');
+        authBarText.innerHTML = '<strong>Läsläge:</strong> Logga in eller skapa ett konto för att fylla i och skicka in din intresseanmälan.';
+        btnGoogle.classList.remove('hidden');
+        btnOpenEmail.classList.remove('hidden');
+        btnSignOut.classList.add('hidden');
+        setFormEditable(false);
+        statusPill.classList.add('hidden');
+        staffPanel.classList.add('hidden');
+        lastSavedEl.textContent = 'Logga in för att redigera och skicka in.';
+        return;
+      }
+
+      // Ensure external form signups automatically get FormulärEditorExtern / Atleter
+      const { data: regData } = await sb.rpc('register_form_user');
+      if (regData && regData.length > 0) {
+        userRole = regData[0].role || 'FormulärEditorExtern';
+        userGroup = regData[0].org_group || 'Atleter';
+      }
+
+      authBar.classList.add('unlocked');
+      authBarText.innerHTML = `<strong>Inloggad som ${esc(currentUser.email)}</strong> (${esc(userGroup)} &middot; ${esc(userRole)}) – du kan nu fylla i och spara din anmälan.`;
+      btnGoogle.classList.add('hidden');
+      btnOpenEmail.classList.add('hidden');
+      btnSignOut.classList.remove('hidden');
+      await loadFormState();
+      await loadMySubmission();
+      await loadAllSubmissions();
+    }
+
+    btnSaveDraft.addEventListener('click', () => saveSubmission('utkast'));
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveSubmission('inskickad');
+    });
+    document.getElementById('btn-refresh-subs').addEventListener('click', loadAllSubmissions);
+    document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+
+    btnGoogle.addEventListener('click', async () => {
+      const redirectTo = window.location.origin + window.location.pathname;
+      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+      if (error) showMsg(formMsg, 'Kunde inte starta Google-inloggning: ' + error.message, 'err');
+    });
+
+    btnSignOut.addEventListener('click', async () => {
+      await sb.auth.signOut();
+      showMsg(formMsg, '', '');
+      await refreshSession();
+    });
+
+    // Email modal logic
+    const emailModal = document.getElementById('email-modal');
+    const emailMsg = document.getElementById('email-msg');
+    const openEmail = () => { showMsg(emailMsg, '', ''); emailModal.classList.add('open'); };
+    const closeEmail = () => emailModal.classList.remove('open');
+    btnOpenEmail.addEventListener('click', openEmail);
+    document.getElementById('btn-close-email-x').addEventListener('click', closeEmail);
+    emailModal.addEventListener('click', e => { if (e.target === emailModal) closeEmail(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEmail(); });
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        authMode = tab.dataset.mode;
+        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
+        const pwWrap = document.getElementById('auth-pw-wrap');
+        const pwInput = document.getElementById('auth-pw');
+        const submitBtn = document.getElementById('btn-email-submit');
+        showMsg(emailMsg, '', '');
+        if (authMode === 'magic') {
+          pwWrap.style.display = 'none';
+          pwInput.required = false;
+          submitBtn.textContent = 'Skicka engångslänk';
+        } else if (authMode === 'password') {
+          pwWrap.style.display = 'flex';
+          pwInput.required = true;
+          pwInput.autocomplete = 'current-password';
+          submitBtn.textContent = 'Logga in';
+        } else {
+          pwWrap.style.display = 'flex';
+          pwInput.required = true;
+          pwInput.autocomplete = 'new-password';
+          submitBtn.textContent = 'Skapa konto';
+        }
+      });
+    });
+
+    document.getElementById('email-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-pw').value;
+      const submitBtn = document.getElementById('btn-email-submit');
+      const redirectTo = window.location.origin + window.location.pathname;
+      submitBtn.disabled = true;
+      showMsg(emailMsg, '', '');
+      try {
+        if (authMode === 'magic') {
+          const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
+          if (error) throw error;
+          showMsg(emailMsg, 'Engångslänk skickad! Kontrollera din inkorg (och skräppost).', 'ok');
+        } else if (authMode === 'password') {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          closeEmail();
+          await refreshSession();
+        } else {
+          const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo } });
+          if (error) throw error;
+          if (data && data.session) {
+            closeEmail();
+            await refreshSession();
+          } else {
+            showMsg(emailMsg, 'Konto skapat! Bekräfta e-postadressen via länken i mejlet (kolla även skräppost).', 'ok');
+          }
+        }
+      } catch (err) {
+        showMsg(emailMsg, err.message || String(err), 'err');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      currentUser = session ? session.user : null;
+      refreshSession();
+    });
+
+    const treaWrap = document.getElementById('rule-tip-trea');
+    if (treaWrap) {
+      const treaBtn = treaWrap.querySelector('.rule-tip-trigger');
+      if (treaBtn) {
+        treaBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          treaWrap.classList.toggle('open');
+        });
+      }
+      document.addEventListener('click', (e) => {
+        if (!treaWrap.contains(e.target)) treaWrap.classList.remove('open');
+      });
+    }
+
+    setFormEditable(false);
+    loadFormState();
+    refreshSession();
+  })();
+  </script>
+  <script src="/assets/faq-widget.js?v=3" defer></script>
+</body>
+</html>
