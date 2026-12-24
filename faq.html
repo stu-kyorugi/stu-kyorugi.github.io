@@ -409,7 +409,7 @@
       currentRole = role;
       const adminBtn = document.getElementById('btn-admin-faq');
       const dlBtn = document.getElementById('btn-download-json');
-      if ((role === 'Admin' || role === 'SuperAdmin') && adminBtn) adminBtn.style.display = 'inline-flex';
+      if ((role === 'Editor' || role === 'Admin' || role === 'SuperAdmin') && adminBtn) adminBtn.style.display = 'inline-flex';
       if (role === 'SuperAdmin' && dlBtn) dlBtn.style.display = 'inline-flex';
     });
 

@@ -354,7 +354,7 @@
         });
         actionsEl.appendChild(dlBtn);
       }
-      if (role === 'Admin' || role === 'SuperAdmin') {
+      if (role === 'Editor' || role === 'Admin' || role === 'SuperAdmin') {
         const adminBtn = document.createElement('a');
         adminBtn.className = 'stu-faq-btn';
         adminBtn.href = ADMIN_FAQ_URL;
