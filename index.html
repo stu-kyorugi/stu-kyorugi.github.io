@@ -70,53 +70,89 @@
       position: absolute;
       inset: 0;
       background-size: cover;
-      background-position: 72% 40%;
+      background-position: 74% center;
       background-repeat: no-repeat;
       opacity: 0;
       transform: scale(1.0);
       will-change: opacity, transform;
     }
-    .hero-slide.s1 { background-image: url("assets/hero-seq-1.jpg?v=3"); background-position: 72% 36%; }
-    .hero-slide.s2 { background-image: url("assets/hero-seq-2.jpg?v=3"); background-position: 74% 38%; }
-    .hero-slide.s3 { background-image: url("assets/hero-seq-3.jpg?v=3"); background-position: 72% 36%; }
-    .hero-slide.s4 { background-image: url("assets/hero-seq-4.jpg?v=3"); background-position: 74% 38%; }
-    .hero-slide.s5 { background-image: url("assets/hero-seq-5.jpg?v=3"); background-position: 74% 34%; }
 
-    .hero-seq.play .hero-slide.s1 { animation: seq1 3.6s ease-in-out 0.0s forwards; }
-    .hero-seq.play .hero-slide.s2 { animation: seq2 3.7s ease-in-out 2.8s forwards; }
-    .hero-seq.play .hero-slide.s3 { animation: seq3 3.7s ease-in-out 5.7s forwards; }
-    .hero-seq.play .hero-slide.s4 { animation: seq4 3.8s ease-in-out 8.6s forwards; }
-    .hero-seq.play .hero-slide.s5 { animation: seq5 5.0s ease-in-out 11.6s forwards; }
+    /* Variant 1: Original (tjej går in på mattan) */
+    @keyframes orig1 {
+      0%   { opacity: 0;    transform: scale(1.02); }
+      18%  { opacity: 0.92; transform: scale(1.03); }
+      78%  { opacity: 0.92; transform: scale(1.07); }
+      100% { opacity: 0;    transform: scale(1.09); }
+    }
+    @keyframes orig2 {
+      0%   { opacity: 0;    transform: scale(1.04) translateX(8px); }
+      20%  { opacity: 0.95; transform: scale(1.03) translateX(2px); }
+      78%  { opacity: 0.95; transform: scale(1.08) translateX(-4px); }
+      100% { opacity: 0;    transform: scale(1.10) translateX(-6px); }
+    }
+    @keyframes orig3 {
+      0%   { opacity: 0;    transform: scale(1.01); }
+      18%  { opacity: 0.96; transform: scale(1.02); }
+      78%  { opacity: 0.96; transform: scale(1.08); }
+      100% { opacity: 0;    transform: scale(1.11); }
+    }
+    @keyframes orig4 {
+      0%   { opacity: 0;    transform: scale(1.02); }
+      16%  { opacity: 0.95; transform: scale(1.03); }
+      58%  { opacity: 0.92; transform: scale(1.07); }
+      100% { opacity: 0.16; transform: scale(1.09); }
+    }
 
-    @keyframes seq1 {
+    /* Variant 2: Fight (5 kyorugi-sekvenser, hjälm på båda) */
+    @keyframes fight1 {
       0%   { opacity: 0;    transform: scale(1.02) translateX(6px); }
       18%  { opacity: 0.96; transform: scale(1.03) translateX(2px); }
       78%  { opacity: 0.96; transform: scale(1.07) translateX(-4px); }
       100% { opacity: 0;    transform: scale(1.09) translateX(-6px); }
     }
-    @keyframes seq2 {
+    @keyframes fight2 {
       0%   { opacity: 0;    transform: scale(1.02) translateX(-5px); }
       18%  { opacity: 0.96; transform: scale(1.03) translateX(-2px); }
       78%  { opacity: 0.96; transform: scale(1.07) translateX(4px); }
       100% { opacity: 0;    transform: scale(1.09) translateX(6px); }
     }
-    @keyframes seq3 {
+    @keyframes fight3 {
       0%   { opacity: 0;    transform: scale(1.02) translateX(-5px); }
       18%  { opacity: 0.96; transform: scale(1.03) translateX(-2px); }
       78%  { opacity: 0.96; transform: scale(1.07) translateX(4px); }
       100% { opacity: 0;    transform: scale(1.09) translateX(6px); }
     }
-    @keyframes seq4 {
+    @keyframes fight4 {
       0%   { opacity: 0;    transform: scale(1.02) translateX(5px); }
       18%  { opacity: 0.96; transform: scale(1.03) translateX(2px); }
       78%  { opacity: 0.96; transform: scale(1.07) translateX(-4px); }
       100% { opacity: 0;    transform: scale(1.09) translateX(-6px); }
     }
-    @keyframes seq5 {
+    @keyframes fight5 {
       0%   { opacity: 0;    transform: scale(1.01); }
       16%  { opacity: 0.98; transform: scale(1.03); }
       58%  { opacity: 0.96; transform: scale(1.07); }
       100% { opacity: 0.25; transform: scale(1.09); }
+    }
+
+    /* Variant 3: U21 2026 (lugnare tempo, 11 atleter mot svart) */
+    @keyframes u21A {
+      0%   { opacity: 0;    transform: scale(1.01) translateX(4px); }
+      22%  { opacity: 0.86; transform: scale(1.02) translateX(0px); }
+      74%  { opacity: 0.86; transform: scale(1.06) translateX(-4px); }
+      100% { opacity: 0;    transform: scale(1.08) translateX(-6px); }
+    }
+    @keyframes u21B {
+      0%   { opacity: 0;    transform: scale(1.01) translateX(-4px); }
+      22%  { opacity: 0.86; transform: scale(1.02) translateX(0px); }
+      74%  { opacity: 0.86; transform: scale(1.06) translateX(4px); }
+      100% { opacity: 0;    transform: scale(1.08) translateX(6px); }
+    }
+    @keyframes u21Last {
+      0%   { opacity: 0;    transform: scale(1.01); }
+      20%  { opacity: 0.86; transform: scale(1.03); }
+      58%  { opacity: 0.80; transform: scale(1.06); }
+      100% { opacity: 0.25; transform: scale(1.08); }
     }
 
     .hero-scrim {
@@ -172,6 +208,25 @@
       font-size: 1rem;
       text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
     }
+    .hero-u21-label {
+      display: none;
+      position: absolute;
+      right: 3.4rem;
+      bottom: 0.92rem;
+      z-index: 3;
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      background: rgba(0, 18, 40, 0.52);
+      border: 1px solid rgba(254, 204, 0, 0.35);
+      border-radius: 999px;
+      padding: 0.2rem 0.66rem;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+    .hero-u21-label.show { display: inline-block; }
     .hero-replay {
       position: absolute;
       right: 1rem;
@@ -199,11 +254,8 @@
       border-color: var(--stu-gold);
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-seq.play .hero-slide.s1,
-      .hero-seq.play .hero-slide.s2,
-      .hero-seq.play .hero-slide.s3,
-      .hero-seq.play .hero-slide.s4 { display: none; animation: none; }
-      .hero-seq.play .hero-slide.s5 { animation: none; opacity: 0.25; }
+      .hero-seq .hero-slide { display: none; animation: none !important; }
+      .hero-seq .hero-slide.is-last { display: block; opacity: var(--rest-opacity, 0.25); }
       .hero-replay { display: none; }
     }
     main {
@@ -381,10 +433,11 @@
     }
     footer a:hover { text-decoration: underline; }
     @media (max-width: 640px) {
-      header.hero { padding: 2rem 1rem 1.75rem; }
+      header.hero { padding: 2rem 1rem 2.6rem; }
       .hero-inner { flex-direction: column; text-align: center; gap: 1rem; }
       .hero-logo { width: 82px; }
       header.hero h1 { font-size: 1.55rem; }
+      .hero-u21-label { right: auto; left: 1rem; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
@@ -398,13 +451,7 @@
   </div>
 
   <header class="hero">
-    <div class="hero-seq play" id="heroSeq" aria-hidden="true">
-      <div class="hero-slide s1"></div>
-      <div class="hero-slide s2"></div>
-      <div class="hero-slide s3"></div>
-      <div class="hero-slide s4"></div>
-      <div class="hero-slide s5"></div>
-    </div>
+    <div class="hero-seq" id="heroSeq" aria-hidden="true"></div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
       <img src="assets/stu-logo.png" alt="Svenska Taekwondounionen logotyp" class="hero-logo">
@@ -414,6 +461,7 @@
         <p>Här samlar vi våra öppna formulär, intresseanmälningar och annan publik information inför internationella tävlingar och mästerskap.</p>
       </div>
     </div>
+    <div class="hero-u21-label" id="heroU21Label" aria-hidden="true">U21 2026</div>
     <button type="button" class="hero-replay" id="heroReplay" aria-label="Spela om" title="Spela om introduktionssekvensen">&#8635;</button>
   </header>
 
@@ -528,12 +576,90 @@
 
       const heroSeq = document.getElementById("heroSeq");
       const heroReplay = document.getElementById("heroReplay");
-      if (heroSeq && heroReplay) {
-        heroReplay.addEventListener("click", function () {
-          heroSeq.classList.remove("play");
-          void heroSeq.offsetWidth;
-          heroSeq.classList.add("play");
+      const heroU21Label = document.getElementById("heroU21Label");
+
+      const HERO_VARIANTS = {
+        orig: {
+          restOpacity: "0.16",
+          slides: [
+            { img: "assets/hero-orig-1.jpg?v=1", pos: "74% 55%", anim: "orig1 3.6s ease-in-out 0.0s forwards" },
+            { img: "assets/hero-orig-2.jpg?v=1", pos: "74% 52%", anim: "orig2 3.8s ease-in-out 2.8s forwards" },
+            { img: "assets/hero-orig-3.jpg?v=1", pos: "74% 55%", anim: "orig3 4.0s ease-in-out 5.8s forwards" },
+            { img: "assets/hero-orig-4.jpg?v=1", pos: "74% 48%", anim: "orig4 6.2s ease-in-out 9.0s forwards" }
+          ]
+        },
+        fight: {
+          restOpacity: "0.25",
+          slides: [
+            { img: "assets/hero-seq-1.jpg?v=3", pos: "72% 36%", anim: "fight1 3.6s ease-in-out 0.0s forwards" },
+            { img: "assets/hero-seq-2.jpg?v=3", pos: "74% 38%", anim: "fight2 3.7s ease-in-out 2.8s forwards" },
+            { img: "assets/hero-seq-3.jpg?v=3", pos: "72% 36%", anim: "fight3 3.7s ease-in-out 5.7s forwards" },
+            { img: "assets/hero-seq-4.jpg?v=3", pos: "74% 38%", anim: "fight4 3.8s ease-in-out 8.6s forwards" },
+            { img: "assets/hero-seq-5.jpg?v=3", pos: "74% 34%", anim: "fight5 5.0s ease-in-out 11.6s forwards" }
+          ]
+        },
+        u21: {
+          restOpacity: "0.25",
+          showU21Label: true,
+          slides: Array.from({ length: 11 }, function (_, i) {
+            const num = String(i + 1).padStart(2, "0");
+            const isLast = i === 10;
+            const delay = (i * 3.2).toFixed(1);
+            const dur = isLast ? "5.4" : "4.4";
+            const kf = isLast ? "u21Last" : (i % 2 === 0 ? "u21A" : "u21B");
+            return {
+              img: "assets/hero-u21-" + num + ".jpg?v=1",
+              pos: "74% 18%",
+              anim: kf + " " + dur + "s ease-in-out " + delay + "s forwards"
+            };
+          })
+        }
+      };
+
+      function pickHeroVariant() {
+        const params = new URLSearchParams(window.location.search);
+        const forced = params.get("hero");
+        if (forced && HERO_VARIANTS[forced]) return forced;
+        const r = Math.random();
+        if (r < 0.10) return "u21";   // 10%
+        if (r < 0.55) return "orig";  // 45% (50% of remaining 90%)
+        return "fight";               // 45% (50% of remaining 90%)
+      }
+
+      function renderHero(key) {
+        if (!heroSeq) return;
+        const cfg = HERO_VARIANTS[key] || HERO_VARIANTS.fight;
+        heroSeq.innerHTML = "";
+        heroSeq.style.setProperty("--rest-opacity", cfg.restOpacity);
+        if (heroU21Label) {
+          heroU21Label.classList.toggle("show", Boolean(cfg.showU21Label));
+        }
+        cfg.slides.forEach(function (s, idx) {
+          const el = document.createElement("div");
+          el.className = "hero-slide" + (idx === cfg.slides.length - 1 ? " is-last" : "");
+          el.style.backgroundImage = 'url("' + s.img + '")';
+          el.style.backgroundPosition = s.pos;
+          el.dataset.anim = s.anim;
+          el.style.animation = s.anim;
+          heroSeq.appendChild(el);
         });
+      }
+
+      if (heroSeq) {
+        const activeKey = pickHeroVariant();
+        renderHero(activeKey);
+        if (heroReplay) {
+          heroReplay.addEventListener("click", function () {
+            const els = heroSeq.querySelectorAll(".hero-slide");
+            els.forEach(function (el) {
+              el.style.animation = "none";
+            });
+            void heroSeq.offsetWidth;
+            els.forEach(function (el) {
+              el.style.animation = el.dataset.anim || "";
+            });
+          });
+        }
       }
     })();
   </script>
