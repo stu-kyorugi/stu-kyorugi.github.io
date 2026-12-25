@@ -353,7 +353,6 @@
       <p class="subtitle">Samlad översikt över alla mästerskap, cutoff-datum, uttagningstävlingar, planerade landslagsläger och anmälda svenskar i respektive åldersklass.</p>
       <div class="meta-bar">
         <span class="meta-pill" id="last-verified">Laddar status…</span>
-        <span id="source-label"></span>
       </div>
     </div>
   </header>
@@ -438,7 +437,6 @@
 
       function render(data) {
         document.getElementById('last-verified').textContent = 'Senast verifierad: ' + formatVerified(data.lastVerified);
-        document.getElementById('source-label').textContent = data.source || '';
 
         // Check for any postponed event alert
         const hasPostponed = (data.championships || []).some(c => (c.events || []).some(e => e.statusType === 'postponed'));
