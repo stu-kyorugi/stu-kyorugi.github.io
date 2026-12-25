@@ -15,17 +15,22 @@
 
   const MENU_GROUPS = [
     {
-      title: 'Administration & Publikt',
+      title: 'Publikt',
       items: [
         { label: 'Startsida (Publik)', url: `${ORIGIN}/` },
+        { label: 'Uttagna tävlingar 2027 (Events)', url: `${ORIGIN}/Events/2027/` },
+        { label: 'Anmälan 2027 – Översikt', url: `${ORIGIN}/Anmälan/2027/` },
+        { label: 'Vanliga frågor (FAQ)', url: `${ORIGIN}/faq.html` },
+      ]
+    },
+    {
+      title: 'Admin',
+      items: [
         { label: 'Sitemap / Landslagsledning', url: `${ORIGIN}/Landslagsledning/` },
         { label: 'Admin – Användare & Roller', url: `${ORIGIN}/Landslagsledning/Admin/`, role: 'admin' },
         { label: 'Admin – Formulärsvar', url: `${ORIGIN}/Landslagsledning/Admin/formular.html`, role: 'admin' },
         { label: 'Admin – Jobb & Status', url: `${ORIGIN}/Landslagsledning/Admin/jobb.html`, role: 'admin', jobTrigger: 'update-events-2027.yml' },
         { label: 'Admin – FAQ', url: `${ORIGIN}/Landslagsledning/Admin/faq.html` },
-        { label: 'Vanliga frågor (FAQ)', url: `${ORIGIN}/faq.html` },
-        { label: 'Uttagna tävlingar 2027 (Events)', url: `${ORIGIN}/Events/2027/` },
-        { label: 'Anmälan 2027 – Översikt', url: `${ORIGIN}/Anmälan/2027/` },
       ]
     },
     {
