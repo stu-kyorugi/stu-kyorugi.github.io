@@ -98,7 +98,7 @@ const jsScript = `
 
 async function run() {
   console.log(`Hämtar SimplyCompete-data för ${eventIds.size} tävlingar via Firecrawl…`);
-  const resp = await fetch('https://api.firecrawl.dev/v1/scrape', {
+  const resp = await fetch('https://api.firecrawl.dev/v2/scrape', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${API_KEY}`,
