@@ -59,10 +59,23 @@ const jsScript = `
       };
       if (athleteCount > 0) {
         const seen = new Set();
+        let lastStatus = null;
+        let lastErr = null;
         for (let p = 0; p <= 30; p++) {
-          const r = await fetch('/events/getEventParticipant?eventId=' + id + '&isHideUnpaidEntries=false&pageNo=' + p);
-          if (!r.ok) break;
-          const j = await r.json();
+          const url = 'https://worldtkd.simplycompete.com/events/getEventParticipant?eventId=' + encodeURIComponent(id) + '&isHideUnpaidEntries=false&pageNo=' + p;
+          const r = await fetch(url, { credentials: 'include', headers: { Accept: 'application/json' } });
+          lastStatus = r.status;
+          if (!r.ok) {
+            lastErr = 'HTTP ' + r.status;
+            break;
+          }
+          let j;
+          try {
+            j = await r.json();
+          } catch (e) {
+            lastErr = 'JSON parse error: ' + String(e);
+            break;
+          }
           const rows = j?.data?.data?.participantList || [];
           if (p > 0 && rows.length === 0) break;
           for (const x of rows) {
@@ -88,7 +101,10 @@ const jsScript = `
             }
           }
         }
-        entry.athleteCount = seen.size || athleteCount;
+        entry.fetchedTotal = seen.size;
+        entry.lastStatus = lastStatus;
+        entry.lastErr = lastErr;
+        if (seen.size > 0) entry.athleteCount = seen.size;
       }
       result[id] = entry;
     }
@@ -108,7 +124,7 @@ async function run() {
       url: 'https://worldtkd.simplycompete.com/events?eventType=All&invitationStatus=all&da&isArchived=false&pageNumber=1&itemsPerPage=12',
       formats: ['html'],
       actions: [
-        { type: 'wait', milliseconds: 2500 },
+        { type: 'wait', milliseconds: 4000 },
         { type: 'executeJavascript', script: jsScript }
       ]
     })
@@ -127,6 +143,11 @@ async function run() {
   }
 
   const fetched = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  console.log('Sammanfattning från SimplyCompete:', JSON.stringify(
+    Object.fromEntries(Object.entries(fetched).filter(([, v]) => v.athleteCount > 0 || v.postponed)),
+    null,
+    2
+  ));
 
   for (const ch of data.championships || []) {
     const age = ch.ageClass; // cadet | junior | senior | u21
@@ -145,6 +166,12 @@ async function run() {
       } else {
         ev.status = 'Upplagd (0 anmälda)';
         ev.statusType = 'pending';
+      }
+
+      // Skydd: skriv inte över befintliga klass/SWE-siffror om participant-anropet gav 0 rader trots athleteCount > 0
+      if (info.athleteCount > 0 && !info.fetchedTotal) {
+        console.warn(`Varning: ${ev.name} har athleteCount=${info.athleteCount} men fetchedTotal=0 (${info.lastErr || info.lastStatus}). Behåller tidigare klassdata.`);
+        continue;
       }
 
       if (age === 'cadet') {

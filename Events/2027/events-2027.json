@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "lastVerified": "2026-12-25T13:04:38.634Z",
+  "lastVerified": "2026-12-25T12:13:00Z",
   "source": "SimplyCompete (via Firecrawl) + STU Tävlingskalender & Uttagningskriterier 2027",
   "driveMasterDoc": "https://docs.google.com/document/d/1L_EY8xp3jfDR2xz7Fe4PanlySDJZk2uQTxFnaUHgs7A/edit",
   "camps": [
@@ -44,7 +44,7 @@
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
           "registeredTotal": 64,
-          "registeredInClass": 0,
+          "registeredInClass": 12,
           "swedishInClass": [],
           "note": "DAEDO. 12 anmälda kadetter totalt (övriga SWE i tävlingen: 2 seniorer + 2 ledare)."
         },
@@ -124,8 +124,11 @@
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
           "registeredTotal": 64,
-          "registeredInClass": 0,
-          "swedishInClass": [],
+          "registeredInClass": 22,
+          "swedishInClass": [
+            { "name": "Anis Mubarak", "license": "SWE-3783", "club": "Tian Dao", "division": "M-54 kg" },
+            { "name": "Emma Kelc", "license": "SWE-4438", "club": "Chae Taekwondo Angelholm", "division": "F-49 kg" }
+          ],
           "note": "DAEDO. 22 anmälda seniorer totalt."
         },
         {
@@ -175,8 +178,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1feb6-16f7-8893-aacd-02ffdf5500ad",
-          "registeredTotal": 5,
-          "registeredInClass": 0,
+          "registeredTotal": 3,
+          "registeredInClass": 2,
           "swedishInClass": [],
           "note": "DAEDO. 2 anmälda seniorer totalt."
         },
@@ -243,7 +246,7 @@
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
           "registeredTotal": 64,
-          "registeredInClass": 0,
+          "registeredInClass": 10,
           "swedishInClass": [],
           "note": "DAEDO. 10 anmälda juniorer totalt."
         },
@@ -295,7 +298,7 @@
           "statusType": "open",
           "simplyCompeteId": "11f1feb6-a559-e1e0-aacd-02ffdf5500ad",
           "registeredTotal": 11,
-          "registeredInClass": 0,
+          "registeredInClass": 3,
           "swedishInClass": [],
           "note": "DAEDO. 3 anmälda juniorer totalt."
         },
@@ -388,8 +391,11 @@
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
           "registeredTotal": 64,
-          "registeredInClass": 0,
-          "swedishInClass": [],
+          "registeredInClass": 22,
+          "swedishInClass": [
+            { "name": "Anis Mubarak", "license": "SWE-3783", "club": "Tian Dao", "division": "Senior M-54 kg" },
+            { "name": "Emma Kelc", "license": "SWE-4438", "club": "Chae Taekwondo Angelholm", "division": "Senior F-49 kg" }
+          ],
           "note": "Visar anmälda svenskar i Senior-klassen (U21 saknar egen åldersdivision på SimplyCompete)."
         },
         {
@@ -439,8 +445,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1feb6-16f7-8893-aacd-02ffdf5500ad",
-          "registeredTotal": 5,
-          "registeredInClass": 0,
+          "registeredTotal": 14,
+          "registeredInClass": 5,
           "swedishInClass": [],
           "note": "DAEDO. 2 seniorer + 3 juniorer anmälda totalt."
         },
@@ -520,8 +526,11 @@
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
           "registeredTotal": 64,
-          "registeredInClass": 0,
-          "swedishInClass": [],
+          "registeredInClass": 22,
+          "swedishInClass": [
+            { "name": "Anis Mubarak", "license": "SWE-3783", "club": "Tian Dao", "division": "Senior M-54 kg" },
+            { "name": "Emma Kelc", "license": "SWE-4438", "club": "Chae Taekwondo Angelholm", "division": "Senior F-49 kg" }
+          ],
           "note": "Visar anmälda svenskar i Senior-klassen."
         },
         {
@@ -571,8 +580,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1feb6-16f7-8893-aacd-02ffdf5500ad",
-          "registeredTotal": 5,
-          "registeredInClass": 0,
+          "registeredTotal": 14,
+          "registeredInClass": 5,
           "swedishInClass": [],
           "note": "DAEDO."
         },
@@ -678,7 +687,7 @@
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
           "registeredTotal": 64,
-          "registeredInClass": 0,
+          "registeredInClass": 12,
           "swedishInClass": [],
           "note": "DAEDO. 12 anmälda kadetter totalt."
         },
@@ -730,7 +739,7 @@
           "statusType": "open",
           "simplyCompeteId": "11f1feb6-a559-e1e0-aacd-02ffdf5500ad",
           "registeredTotal": 11,
-          "registeredInClass": 0,
+          "registeredInClass": 6,
           "swedishInClass": [],
           "note": "DAEDO. 6 anmälda kadetter totalt."
         },
