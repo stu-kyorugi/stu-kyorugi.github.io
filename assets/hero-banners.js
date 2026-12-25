@@ -146,10 +146,24 @@
     };
   }
 
+  function ensureUnionTopbar(header) {
+    if (document.querySelector(".stu-union-topbar")) return;
+    const bar = document.createElement("div");
+    bar.className = "stu-union-topbar";
+    bar.innerHTML =
+      '<div class="stu-union-topbar-inner">' +
+        '<a href="https://www.svenskataekwondounionen.se/" target="_blank" rel="noopener">' +
+          '&larr; svenskataekwondounionen.se' +
+        '</a>' +
+      '</div>';
+    header.parentNode.insertBefore(bar, header);
+  }
+
   function init() {
     const header = document.querySelector("header.hero") || document.querySelector("header");
     if (!header) return;
     header.classList.add("hero");
+    ensureUnionTopbar(header);
 
     const path = window.location.pathname;
     const isHome = path === "/" || path === "/index.html";
