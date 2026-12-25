@@ -244,36 +244,8 @@ header.hero.hero-subpage {
   .hero-replay { display: none; }
 }
 
-.stu-union-topbar {
-  background: #001833;
-  border-bottom: 1px solid rgba(254, 204, 0, 0.25);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.78rem;
-  line-height: 1.2;
-}
-.stu-union-topbar-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0.42rem 6.5rem 0.42rem 1rem;
-  display: flex;
-  align-items: center;
-}
-.stu-union-topbar a {
-  color: rgba(255, 255, 255, 0.88);
-  text-decoration: none;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  transition: color 0.15s ease;
-}
-.stu-union-topbar a:hover {
-  color: #fecc00;
-  text-decoration: underline;
-}
-@media (max-width: 640px) {
-  .stu-union-topbar-inner {
-    padding: 0.4rem 5.8rem 0.4rem 0.85rem;
-    font-size: 0.74rem;
-  }
+.top-bar a:hover,
+.stu-union-link:hover {
+  color: #fecc00 !important;
+  text-decoration: underline !important;
 }
