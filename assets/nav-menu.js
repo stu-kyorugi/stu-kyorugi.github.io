@@ -20,6 +20,7 @@
         { label: 'Startsida (Publik)', url: `${ORIGIN}/` },
         { label: 'Sitemap / Landslagsledning', url: `${ORIGIN}/Landslagsledning/` },
         { label: 'Admin – Användare & Formulär', url: `${ORIGIN}/Landslagsledning/Admin/`, role: 'admin' },
+        { label: 'Admin – Jobb & Status', url: `${ORIGIN}/Landslagsledning/Admin/#jobs`, role: 'admin', jobTrigger: 'update-events-2027.yml' },
         { label: 'Admin – FAQ', url: `${ORIGIN}/Landslagsledning/Admin/#faq` },
         { label: 'Vanliga frågor (FAQ)', url: `${ORIGIN}/faq.html` },
         { label: 'Uttagna tävlingar 2027 (Events)', url: `${ORIGIN}/Events/2027/` },
@@ -148,20 +149,27 @@
     return res;
   }
 
+  async function getValidAccessToken() {
+    let session = readStoredSession();
+    if (!session) return null;
+    const now = Math.floor(Date.now() / 1000);
+    if (!session.access_token || (session.expires_at && session.expires_at < now + 60)) {
+      session = await refreshSession(session.refresh_token);
+      if (!session || !session.access_token) return null;
+    }
+    return session.access_token;
+  }
+
   async function getMyRole() {
     try {
-      let session = readStoredSession();
-      if (!session) return null;
-      const now = Math.floor(Date.now() / 1000);
-      if (!session.access_token || (session.expires_at && session.expires_at < now + 60)) {
-        session = await refreshSession(session.refresh_token);
-        if (!session || !session.access_token) return null;
-      }
-      let res = await fetchRoleWithToken(session.access_token);
-      if (res.status === 401 && session.refresh_token) {
-        session = await refreshSession(session.refresh_token);
-        if (!session || !session.access_token) return null;
-        res = await fetchRoleWithToken(session.access_token);
+      let token = await getValidAccessToken();
+      if (!token) return null;
+      let res = await fetchRoleWithToken(token);
+      if (res.status === 401) {
+        const s = readStoredSession();
+        const refreshed = s && s.refresh_token ? await refreshSession(s.refresh_token) : null;
+        if (!refreshed || !refreshed.access_token) return null;
+        res = await fetchRoleWithToken(refreshed.access_token);
       }
       if (!res.ok) return null;
       return await res.json();
@@ -328,6 +336,44 @@
       .stu-nav-badge.open { background: #dcfce7; color: #166534; }
       .stu-nav-badge.closed { background: #fee2e2; color: #991b1b; }
       .stu-nav-hidden { display: none !important; }
+      .stu-nav-row {
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .stu-nav-row:last-child { border-bottom: none; }
+      .stu-nav-row .stu-nav-link { flex: 1 1 auto; border-bottom: none; }
+      .stu-nav-job-btn {
+        flex: 0 0 auto;
+        margin-right: 0.5rem;
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #002b5c;
+        font-size: 0.92rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .stu-nav-job-btn:hover { background: #dbeafe; border-color: #004b8d; }
+      .stu-nav-job-btn:disabled { opacity: 0.55; cursor: wait; }
+      @keyframes stuSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      .stu-nav-job-btn.spinning { animation: stuSpin 0.8s linear infinite; }
+      .stu-nav-toast {
+        margin: 0.45rem 0.85rem 0;
+        padding: 0.45rem 0.65rem;
+        border-radius: 7px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        display: none;
+      }
+      .stu-nav-toast.show { display: block; }
+      .stu-nav-toast.ok { background: #dcfce7; color: #166534; }
+      .stu-nav-toast.err { background: #fee2e2; color: #991b1b; }
     `;
     document.head.appendChild(style);
   }
@@ -379,6 +425,9 @@
         const badgeHtml = it.badge
           ? `<span class="stu-nav-badge ${it.badge === 'Öppen' ? 'open' : 'closed'}">${esc(it.badge)}</span>`
           : '';
+        if (it.jobTrigger && isAdminOrSuper) {
+          return `<div class="stu-nav-row"><a class="stu-nav-link${isActive ? ' active' : ''}" href="${esc(it.url)}"><span>${esc(it.label)}</span>${badgeHtml}</a><button type="button" class="stu-nav-job-btn" data-job-trigger="${esc(it.jobTrigger)}" title="Kör SimplyCompete-validering nu (Admin+)" aria-label="Kör jobb nu">&#8635;</button></div>`;
+        }
         return `<a class="stu-nav-link${isActive ? ' active' : ''}" href="${esc(it.url)}"><span>${esc(it.label)}</span>${badgeHtml}</a>`;
       }).join('');
       return `
@@ -400,6 +449,7 @@
       <div class="stu-nav-search-wrap">
         <input type="search" class="stu-nav-search" placeholder="Sök sida…">
       </div>
+      <div class="stu-nav-toast" role="status"></div>
       <div class="stu-nav-body">${groupsHtml}</div>
     `;
 
@@ -407,6 +457,46 @@
     document.body.appendChild(backdrop);
     document.body.appendChild(drawer);
     mountedEls = { btn, backdrop, drawer };
+
+    const toastEl = drawer.querySelector('.stu-nav-toast');
+    function showToast(msg, isErr) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.className = 'stu-nav-toast show ' + (isErr ? 'err' : 'ok');
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => { toastEl.classList.remove('show'); }, 6000);
+    }
+
+    drawer.querySelectorAll('[data-job-trigger]').forEach(jb => {
+      jb.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const wf = jb.getAttribute('data-job-trigger');
+        jb.disabled = true;
+        jb.classList.add('spinning');
+        try {
+          const token = await getValidAccessToken();
+          if (!token) throw new Error('Inte inloggad – ladda om och logga in.');
+          const res = await fetch(`${SUPABASE_URL}/functions/v1/trigger-gh-job`, {
+            method: 'POST',
+            headers: {
+              Authorization: 'Bearer ' + token,
+              apikey: SUPABASE_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ workflow: wf })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          showToast('✓ Jobbet har startats på GitHub Actions!', false);
+        } catch (err) {
+          showToast(err.message || 'Kunde inte starta jobbet.', true);
+        } finally {
+          jb.disabled = false;
+          jb.classList.remove('spinning');
+        }
+      });
+    });
 
     const searchInput = drawer.querySelector('.stu-nav-search');
     const closeBtn = drawer.querySelector('.stu-nav-close');
