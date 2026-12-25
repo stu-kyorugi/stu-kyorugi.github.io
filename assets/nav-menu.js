@@ -78,6 +78,12 @@
         { label: 'Protokoll 2025 – Översikt', url: `${ORIGIN}/Landslagsledning/2025/protokoll/index.html` },
         { label: '2025-12-16 LL-möte', url: `${ORIGIN}/Landslagsledning/2025/protokoll/20251216-mote-landslagsledning.html` },
       ]
+    },
+    {
+      title: 'Masterdokument (SuperAdmin)',
+      items: [
+        { label: 'Tävlingskalender & Mästerskap 2027 (Drive)', url: 'https://docs.google.com/document/d/1L_EY8xp3jfDR2xz7Fe4PanlySDJZk2uQTxFnaUHgs7A/edit', role: 'superadmin' },
+      ]
     }
   ];
 
@@ -398,6 +404,7 @@
 
     injectStyles();
     const isAdminOrSuper = role === 'Admin' || role === 'SuperAdmin';
+    const isSuperAdmin = role === 'SuperAdmin';
     const curNorm = normUrl(window.location.href);
 
     const btn = document.createElement('button');
@@ -417,7 +424,11 @@
     drawer.setAttribute('aria-label', 'Snabbmeny');
 
     const groupsHtml = MENU_GROUPS.map(g => {
-      const items = g.items.filter(it => !it.role || (it.role === 'admin' && isAdminOrSuper));
+      const items = g.items.filter(it =>
+        !it.role
+        || (it.role === 'admin' && isAdminOrSuper)
+        || (it.role === 'superadmin' && isSuperAdmin)
+      );
       if (items.length === 0) return '';
       const hasActive = items.some(it => normUrl(it.url) === curNorm);
       const linksHtml = items.map(it => {

@@ -332,7 +332,6 @@
       <div class="meta-bar">
         <span class="meta-pill" id="last-verified">Laddar status…</span>
         <span id="source-label"></span>
-        <a class="meta-link" id="drive-link" href="https://docs.google.com/document/d/1L_EY8xp3jfDR2xz7Fe4PanlySDJZk2uQTxFnaUHgs7A/edit" target="_blank" rel="noopener">Masterdokument (Drive) ↗</a>
       </div>
     </div>
   </header>
@@ -418,9 +417,6 @@
       function render(data) {
         document.getElementById('last-verified').textContent = 'Senast verifierad: ' + formatVerified(data.lastVerified);
         document.getElementById('source-label').textContent = data.source || '';
-        if (data.driveMasterDoc) {
-          document.getElementById('drive-link').href = data.driveMasterDoc;
-        }
 
         // Check for any postponed event alert
         const hasPostponed = (data.championships || []).some(c => (c.events || []).some(e => e.statusType === 'postponed'));
@@ -461,12 +457,16 @@
 
           const rowsHtml = events.map(ev => {
             const swe = ev.swedishInClass || [];
-            const sweCell = swe.length
-              ? `<ul class="swe-list">${swe.map(s => `<li><strong>${esc(s.name)}</strong> (${esc(s.division || '—')})<br><span style="color:#64748b">${esc(s.club || '')}${s.license ? ' · ' + esc(s.license) : ''}</span></li>`).join('')}</ul>`
-              : `<span class="swe-none">0 i klassen${ev.registeredInClass ? ` (${ev.registeredInClass} tot. i klassen)` : ''}</span>`;
+            const sweCell = ev.externalUrl && !swe.length
+              ? `<a class="sc-link" style="margin-left:0;" href="${esc(ev.externalUrl)}" target="_blank" rel="noopener">Se anmälda på newtpss.eu ↗</a>`
+              : swe.length
+                ? `<ul class="swe-list">${swe.map(s => `<li><strong>${esc(s.name)}</strong> (${esc(s.division || '—')})<br><span style="color:#64748b">${esc(s.club || '')}${s.license ? ' · ' + esc(s.license) : ''}</span></li>`).join('')}</ul>`
+                : `<span class="swe-none">0 i klassen${ev.registeredInClass ? ` (${ev.registeredInClass} tot. i klassen)` : ''}</span>`;
             const scLink = ev.simplyCompeteId
               ? `<a class="sc-link" href="https://worldtkd.simplycompete.com/eventDetails/${encodeURIComponent(ev.simplyCompeteId)}/1" target="_blank" rel="noopener" title="Öppna på SimplyCompete">SC ↗</a>`
-              : '';
+              : ev.externalUrl
+                ? `<a class="sc-link" href="${esc(ev.externalUrl)}" target="_blank" rel="noopener" title="Öppna extern tävlingssida">${esc(ev.externalLabel || 'Länk ↗')}</a>`
+                : '';
             return `
               <tr class="${ev.statusType === 'postponed' ? 'row-postponed' : ''}">
                 <td style="white-space:nowrap;font-weight:600;">${esc(ev.date)}</td>

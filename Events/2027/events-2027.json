@@ -1,7 +1,7 @@
 {
   "year": 2027,
   "lastVerified": "2026-12-25T13:07:36.130Z",
-  "source": "SimplyCompete (via Firecrawl) + STU Tävlingskalender & Uttagningskriterier 2027",
+  "source": "SimplyCompete + newtpss.eu + STU Tävlingskalender & Uttagningskriterier 2027",
   "driveMasterDoc": "https://docs.google.com/document/d/1L_EY8xp3jfDR2xz7Fe4PanlySDJZk2uQTxFnaUHgs7A/edit",
   "camps": [
     {
@@ -22,6 +22,36 @@
     }
   ],
   "championships": [
+    {
+      "id": "nm-2027",
+      "title": "Nordiska mästerskapen (NM) 2027 – Kyorugi",
+      "ageClass": "all",
+      "ageLabel": "Samtliga klasser",
+      "dates": "23 jan 2027",
+      "location": "Kristianstad, Sverige",
+      "grade": "NM",
+      "cutoff": "Ej uttagning",
+      "cutoffNote": "Rekommenderas av landslagsledningen",
+      "criteria": "Ej uttagningstävling – landslagsledningen rekommenderar samtliga intresserade atleter att delta (extra chans att lära känna er). Anmälan sker via newtpss.eu (Kristianstad Taekwondo).",
+      "simplyCompeteId": null,
+      "events": [
+        {
+          "date": "23 jan 2027",
+          "name": "Nordic Championships 2027 Kyorugi",
+          "location": "Kristianstad, Sverige",
+          "grade": "NM (Daedo EBP / HG / IVR)",
+          "status": "Via newtpss.eu",
+          "statusType": "open",
+          "simplyCompeteId": null,
+          "externalUrl": "https://newtpss.eu/CheckTournament.aspx?Code=nVSiGzVaaIL3S%2bAU0AY29Q87%2b9qL%2b6osHC0M3xm3FAQ%3d",
+          "externalLabel": "TPSS ↗",
+          "registeredTotal": 0,
+          "registeredInClass": 0,
+          "swedishInClass": [],
+          "note": "Arrangör: Kristianstad Taekwondo. Anmälan och deltagarlista finns på newtpss.eu (ej SimplyCompete). Outline: https://newtpss.eu/getpdf?filename=4669.pdf"
+        }
+      ]
+    },
     {
       "id": "kadett-vm-2027",
       "title": "Kadett-VM 2027 (WT Cadet Championships)",
