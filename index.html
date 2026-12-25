@@ -448,13 +448,97 @@
       text-decoration: none;
     }
     .overview-link a:hover { text-decoration: underline; }
+    .section-spacer { margin-top: 2.25rem; }
+    .calendar-showcase {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #04152a;
+      color: #fff;
+      border: 1px solid rgba(254, 204, 0, 0.28);
+      box-shadow: 0 10px 28px rgba(0, 43, 92, 0.16);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      min-height: 230px;
+    }
+    .calendar-showcase-content {
+      position: relative;
+      z-index: 2;
+      padding: 1.75rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.7rem;
+      background: linear-gradient(90deg, #04152a 0%, #04152a 78%, rgba(4, 21, 42, 0.0) 100%);
+    }
+    .calendar-showcase .tag-pill {
+      background: rgba(254, 204, 0, 0.16);
+      color: var(--stu-gold);
+      border: 1px solid rgba(254, 204, 0, 0.35);
+    }
+    .calendar-showcase .status-open {
+      background: rgba(22, 163, 74, 0.22);
+      color: #86efac;
+      border: 1px solid rgba(134, 239, 172, 0.3);
+    }
+    .calendar-showcase h3 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .calendar-showcase p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 52ch;
+    }
+    .calendar-showcase .cta {
+      align-self: flex-start;
+      margin-top: 0.25rem;
+      background: var(--stu-gold);
+      color: var(--stu-navy);
+      padding: 0.62rem 1.15rem;
+    }
+    .calendar-showcase .cta:hover { background: #f0be00; }
+    .calendar-showcase-media {
+      position: relative;
+      min-height: 220px;
+      background: #04152a url('assets/calendar-banner-2027.jpg') center right / cover no-repeat;
+    }
+    .calendar-showcase-media::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #04152a 0%, rgba(4, 21, 42, 0.45) 32%, rgba(4, 21, 42, 0.05) 100%);
+      pointer-events: none;
+    }
+    @media (max-width: 760px) {
+      .calendar-showcase {
+        grid-template-columns: 1fr;
+      }
+      .calendar-showcase-media {
+        order: -1;
+        min-height: 185px;
+        background-position: 72% center;
+      }
+      .calendar-showcase-media::before {
+        background: linear-gradient(180deg, rgba(4, 21, 42, 0.08) 0%, #04152a 100%);
+      }
+      .calendar-showcase-content {
+        padding: 1.1rem 1.35rem 1.5rem;
+        background: #04152a;
+      }
+    }
     footer {
       flex-shrink: 0;
       background: var(--stu-navy);
       color: rgba(255, 255, 255, 0.86);
       border-top: 3px solid var(--stu-gold);
-      padding: 1.5rem 1.25rem;
+      padding: 1.45rem 1.25rem;
       font-size: 0.88rem;
+      text-align: center;
     }
     .footer-inner {
       max-width: 960px;
@@ -463,9 +547,14 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.65rem 1.5rem;
+      gap: 0.6rem 1.5rem;
     }
     .footer-inner strong { color: #fff; }
+    .footer-faq {
+      margin-top: 0.55rem;
+      font-size: 0.86rem;
+      text-align: center;
+    }
     footer a {
       color: var(--stu-gold);
       text-decoration: none;
@@ -528,7 +617,7 @@
     <hr class="section-divider" aria-hidden="true">
 
     <div class="section-head">
-      <h2>Öppna dokument &amp; formulär</h2>
+      <h2>Öppna formulär</h2>
       <span class="sub" id="docsSubtitle">Aktuella formulär (status hämtas i realtid)</span>
     </div>
 
@@ -560,26 +649,29 @@
         <p class="desc">Öppen intresseanmälan för <strong>3:or och utmanare (född 2013–2015)</strong> som vill kvala till Kadett-VM 2027 via öppen uttagning (2 av 5 utvalda tävlingar, minst 1 vunnen match).</p>
         <a class="cta" href="Anm%C3%A4lan/2027/kadett-vm-allman.html">Öppna formulär &rarr;</a>
       </article>
-
-      <article class="doc-card">
-        <div class="badges">
-          <span class="tag-pill">Huvudtag: Kalender 2027</span>
-          <span class="status-pill status-open"><span class="status-dot"></span>Uppdateras dagligen</span>
-        </div>
-        <h3>Tävlingskalender 2027 – Mästerskap &amp; uttagna tävlingar</h3>
-        <div class="doc-meta">
-          <span><strong>Typ:</strong> Översikt</span>
-          <span><strong>Publicerad:</strong> 2026-12-25</span>
-        </div>
-        <p class="desc">Samlad översikt med <strong>NM (23 jan)</strong>, samtliga mästerskap 2027, <strong>cutoff-datum</strong>, uttagna tävlingar, planerade landslagsläger och anmälda svenskar i respektive åldersklass.</p>
-        <a class="cta" href="Events/2027/">Öppna tävlingskalender &rarr;</a>
-      </article>
     </div>
 
     <p class="overview-link">
-      Visa samlad formuläröversikt för 2027: <a href="Anm%C3%A4lan/2027/">/Anmälan/2027/ &rarr;</a><br>
-      Uttagna tävlingar, cutoff &amp; anmälda svenskar 2027: <a href="Events/2027/">/Events/2027/ &rarr;</a>
+      Visa samlad formuläröversikt för 2027: <a href="Anm%C3%A4lan/2027/">/Anmälan/2027/ &rarr;</a>
     </p>
+
+    <div class="section-head section-spacer">
+      <h2>Tävlingskalender 2027</h2>
+      <span class="sub">Mästerskap, cutoff &amp; uttagna tävlingar</span>
+    </div>
+
+    <section class="calendar-showcase" aria-label="Tävlingskalender 2027">
+      <div class="calendar-showcase-content">
+        <div class="badges">
+          <span class="tag-pill">Kalender 2027</span>
+          <span class="status-pill status-open"><span class="status-dot"></span>Uppdateras dagligen</span>
+        </div>
+        <h3>Mästerskap, uttagna tävlingar &amp; landslagsläger</h3>
+        <p>Samlad översikt med <strong>Nordiska mästerskapen (23 jan)</strong>, samtliga mästerskap 2027, tydliga <strong>cutoff-datum</strong>, planerade landslagsläger och anmälda svenskar i respektive åldersklass.</p>
+        <a class="cta" href="Events/2027/">Öppna tävlingskalender &rarr;</a>
+      </div>
+      <div class="calendar-showcase-media" role="img" aria-label="Taekwondo Kyorugi tävlingsbanner 2027"></div>
+    </section>
   </main>
 
   <footer>
@@ -588,10 +680,12 @@
         <strong>Svenska Taekwondounionen (STU)</strong> &middot; Landslagsledning Kyorugi
       </div>
       <div>
+        <a href="faq.html">Vanliga frågor (FAQ)</a>
+      </div>
+      <div>
         Kontakt: <a href="mailto:landslag.kyorugi@svenskataekwondounionen.se">landslag.kyorugi@&#8203;svenskataekwondounionen.se</a>
       </div>
     </div>
-    <div style="margin-top:0.35rem;"><a href="faq.html">Vanliga frågor (FAQ)</a></div>
   </footer>
 
   <script>
