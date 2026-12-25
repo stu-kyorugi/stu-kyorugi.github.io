@@ -4,6 +4,12 @@ on:
   schedule:
     # Körs dagligen kl 06:00 UTC (07:00 CET / 08:00 CEST)
     - cron: '0 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'Events/2027/events-2027.json'
+      - 'scripts/update_events_2027.mjs'
+      - '.github/workflows/update-events-2027.yml'
   workflow_dispatch:
 
 permissions:
@@ -11,6 +17,7 @@ permissions:
 
 jobs:
   update-events:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checka ut repo
