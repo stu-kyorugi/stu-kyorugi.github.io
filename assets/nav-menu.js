@@ -22,6 +22,7 @@
         { label: 'Admin – Användare & Formulär', url: `${ORIGIN}/Landslagsledning/Admin/`, role: 'admin' },
         { label: 'Admin – FAQ', url: `${ORIGIN}/Landslagsledning/Admin/#faq` },
         { label: 'Vanliga frågor (FAQ)', url: `${ORIGIN}/faq.html` },
+        { label: 'Uttagna tävlingar 2027 (Events)', url: `${ORIGIN}/Events/2027/` },
         { label: 'Anmälan 2027 – Översikt', url: `${ORIGIN}/Anmälan/2027/` },
       ]
     },

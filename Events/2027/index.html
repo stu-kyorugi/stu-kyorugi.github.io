@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uttagna tävlingar &amp; Mästerskap 2027 | STU Landslagsledning Kyorugi</title>
+  <style>
+    :root {
+      --stu-navy: #002b5c;
+      --stu-blue: #004b8d;
+      --stu-gold: #fecc00;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green-bg: #dcfce7;
+      --green-tx: #166534;
+      --amber-bg: #fef3c7;
+      --amber-tx: #92400e;
+      --red-bg: #fee2e2;
+      --red-tx: #991b1b;
+      --slate-bg: #f1f5f9;
+      --slate-tx: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--stu-navy) 0%, var(--stu-blue) 100%);
+      color: #fff;
+      border-bottom: 5px solid var(--stu-gold);
+      padding: 2.2rem 1.2rem 1.8rem;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stu-gold);
+      margin-bottom: 0.35rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #e2e8f0;
+      max-width: 780px;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      align-items: center;
+      margin-top: 1rem;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 600;
+    }
+    .meta-link {
+      color: var(--stu-gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .meta-link:hover { text-decoration: underline; }
+    main {
+      max-width: 1120px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .back-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .back-link {
+      color: var(--stu-blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .btn {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      color: var(--stu-navy);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #eff6ff; border-color: var(--stu-blue); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.12rem;
+      color: var(--stu-navy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .camps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+    }
+    .camp-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--stu-gold);
+      border-radius: 9px;
+      padding: 0.85rem 1rem;
+      background: #f8fafc;
+    }
+    .camp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .camp-date { font-weight: 800; color: var(--stu-navy); font-size: 0.92rem; }
+    .camp-title { font-weight: 700; font-size: 0.98rem; margin: 0.1rem 0; }
+    .camp-loc { font-size: 0.85rem; color: var(--muted); }
+    .camp-note { font-size: 0.84rem; color: #334155; margin: 0.35rem 0 0; }
+
+    .acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    details.champ-acc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    details.champ-acc[open] {
+      border-color: var(--stu-blue);
+      box-shadow: 0 4px 16px rgba(0, 43, 92, 0.08);
+    }
+    details.champ-acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: #ffffff;
+      user-select: none;
+    }
+    details.champ-acc summary::-webkit-details-marker { display: none; }
+    details.champ-acc[open] summary {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+    .acc-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .acc-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--stu-navy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .acc-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .acc-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .chev {
+      font-size: 0.9rem;
+      color: var(--stu-blue);
+      margin-left: 0.25rem;
+      transition: transform 0.18s ease;
+      display: inline-block;
+    }
+    details.champ-acc[open] .chev { transform: rotate(180deg); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-open { background: var(--green-bg); color: var(--green-tx); }
+    .b-pending { background: var(--slate-bg); color: var(--slate-tx); }
+    .b-postponed { background: var(--red-bg); color: var(--red-tx); }
+    .b-closed { background: var(--amber-bg); color: var(--amber-tx); }
+    .b-cutoff { background: #dbeafe; color: #1e40af; }
+    .b-swe { background: #fef9c3; color: #854d0e; border: 1px solid #facc15; }
+    .b-age { background: #e0e7ff; color: #3730a3; }
+
+    .acc-body { padding: 1rem 1.25rem 1.25rem; }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--stu-blue);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+    .info-box strong { color: var(--stu-navy); }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th {
+      text-align: left;
+      padding: 0.65rem 0.7rem;
+      background: #f1f5f9;
+      color: var(--stu-navy);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.68rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.row-postponed { background: #fff5f5; }
+    .ev-name { font-weight: 700; color: var(--stu-navy); }
+    .ev-grade { font-size: 0.78rem; color: var(--muted); }
+    .ev-note { font-size: 0.78rem; color: #475569; margin-top: 0.2rem; }
+    .swe-list { margin: 0; padding-left: 1rem; font-size: 0.83rem; }
+    .swe-list li { margin-bottom: 0.15rem; }
+    .swe-none { color: #94a3b8; font-size: 0.82rem; }
+    .sc-link {
+      font-size: 0.75rem;
+      color: var(--stu-blue);
+      text-decoration: none;
+      margin-left: 0.35rem;
+    }
+    .sc-link:hover { text-decoration: underline; }
+    .alert-postponed {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 1.8rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+    footer a { color: var(--stu-blue); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 680px) {
+      header { padding: 1.6rem 1rem 1.3rem; }
+      details.champ-acc summary { padding: 0.85rem 1rem; }
+      .acc-body { padding: 0.85rem 0.9rem 1rem; }
+      th, td { padding: 0.55rem 0.5rem; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="eyebrow">STU Landslagsledning &middot; Kyorugi &middot; Events 2027</div>
+      <h1>Uttagna tävlingar &amp; Mästerskap 2027</h1>
+      <p class="subtitle">Samlad översikt över alla mästerskap, cutoff-datum, uttagningstävlingar, planerade landslagsläger och anmälda svenskar i respektive åldersklass.</p>
+      <div class="meta-bar">
+        <span class="meta-pill" id="last-verified">Laddar status…</span>
+        <span id="source-label"></span>
+        <a class="meta-link" id="drive-link" href="https://docs.google.com/document/d/1L_EY8xp3jfDR2xz7Fe4PanlySDJZk2uQTxFnaUHgs7A/edit" target="_blank" rel="noopener">Masterdokument (Drive) ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="back-row">
+      <a class="back-link" href="https://stu-kyorugi.github.io/">&larr; Tillbaka till startsidan</a>
+      <div class="controls">
+        <button type="button" class="btn" id="btn-expand-all">Öppna alla</button>
+        <button type="button" class="btn" id="btn-collapse-all">Stäng alla</button>
+      </div>
+    </div>
+
+    <div id="alert-area"></div>
+
+    <section class="card" id="camps-section">
+      <h2>Planerade landslagsläger &amp; samlingar 2027</h2>
+      <div class="camps-grid" id="camps-grid">
+        <div class="swe-none">Laddar…</div>
+      </div>
+    </section>
+
+    <div class="acc-list" id="championships-list">
+      <div class="card">Laddar tävlingskalender…</div>
+    </div>
+  </main>
+
+  <footer>
+    Svenska Taekwondounionen (STU) &middot; Landslagsledning Kyorugi &middot;
+    <a href="mailto:landslag.kyorugi@svenskataekwondounionen.se">landslag.kyorugi@svenskataekwondounionen.se</a>
+  </footer>
+
+  <script>
+    (function () {
+      const COOKIE_NAME = 'stu_events_2027_open';
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function readOpenIds() {
+        try {
+          const m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_NAME + '=([^;]*)'));
+          if (!m) return [];
+          const arr = JSON.parse(decodeURIComponent(m[1]));
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveOpenIds(ids) {
+        try {
+          const expires = new Date(Date.now() + 30 * 864e5).toUTCString();
+          document.cookie = `${COOKIE_NAME}=${encodeURIComponent(JSON.stringify(ids))}; expires=${expires}; path=/; SameSite=Lax`;
+        } catch (e) {}
+      }
+
+      function statusBadgeClass(type) {
+        if (type === 'open') return 'b-open';
+        if (type === 'postponed') return 'b-postponed';
+        if (type === 'closed' || type === 'finished') return 'b-closed';
+        return 'b-pending';
+      }
+
+      function formatVerified(iso) {
+        if (!iso) return 'Okänt';
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString('sv-SE', {
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Stockholm'
+          }) + ' (svensk tid)';
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      function render(data) {
+        document.getElementById('last-verified').textContent = 'Senast verifierad: ' + formatVerified(data.lastVerified);
+        document.getElementById('source-label').textContent = data.source || '';
+        if (data.driveMasterDoc) {
+          document.getElementById('drive-link').href = data.driveMasterDoc;
+        }
+
+        // Check for any postponed event alert
+        const hasPostponed = (data.championships || []).some(c => (c.events || []).some(e => e.statusType === 'postponed'));
+        if (hasPostponed) {
+          document.getElementById('alert-area').innerHTML = `
+            <div class="alert-postponed">
+              <strong>OBS – Statusändring:</strong> <em>2027 Italy Open (19–21 feb)</em> står för närvarande markerad som <strong>POSTPONED</strong> på SimplyCompete. Följ uppdateringar från landslagsledningen om eventuellt ersättningsbeslut.
+            </div>`;
+        }
+
+        // Camps
+        const campsGrid = document.getElementById('camps-grid');
+        if (Array.isArray(data.camps) && data.camps.length) {
+          campsGrid.innerHTML = data.camps.map(c => {
+            const bCls = c.statusType === 'recommended' ? 'b-open' : 'b-closed';
+            return `
+              <div class="camp-item">
+                <div class="camp-top">
+                  <span class="camp-date">${esc(c.date)}</span>
+                  <span class="badge ${bCls}">${esc(c.status)}</span>
+                </div>
+                <div class="camp-title">${esc(c.title)}</div>
+                <div class="camp-loc">${esc(c.location)}</div>
+                ${c.note ? `<p class="camp-note">${esc(c.note)}</p>` : ''}
+              </div>`;
+          }).join('');
+        } else {
+          campsGrid.innerHTML = '<div class="swe-none">Inga planerade läger inlagda ännu.</div>';
+        }
+
+        // Championships
+        const savedOpen = new Set(readOpenIds());
+        const listEl = document.getElementById('championships-list');
+        listEl.innerHTML = (data.championships || []).map(ch => {
+          const events = ch.events || [];
+          const sweCount = events.reduce((acc, ev) => acc + ((ev.swedishInClass || []).length), 0);
+          const isOpen = savedOpen.has(ch.id);
+
+          const rowsHtml = events.map(ev => {
+            const swe = ev.swedishInClass || [];
+            const sweCell = swe.length
+              ? `<ul class="swe-list">${swe.map(s => `<li><strong>${esc(s.name)}</strong> (${esc(s.division || '—')})<br><span style="color:#64748b">${esc(s.club || '')}${s.license ? ' · ' + esc(s.license) : ''}</span></li>`).join('')}</ul>`
+              : `<span class="swe-none">0 i klassen${ev.registeredInClass ? ` (${ev.registeredInClass} tot. i klassen)` : ''}</span>`;
+            const scLink = ev.simplyCompeteId
+              ? `<a class="sc-link" href="https://worldtkd.simplycompete.com/eventDetails/${encodeURIComponent(ev.simplyCompeteId)}/1" target="_blank" rel="noopener" title="Öppna på SimplyCompete">SC ↗</a>`
+              : '';
+            return `
+              <tr class="${ev.statusType === 'postponed' ? 'row-postponed' : ''}">
+                <td style="white-space:nowrap;font-weight:600;">${esc(ev.date)}</td>
+                <td>
+                  <div class="ev-name">${esc(ev.name)}${scLink}</div>
+                  ${ev.grade ? `<div class="ev-grade">${esc(ev.grade)}</div>` : ''}
+                  ${ev.note ? `<div class="ev-note">${esc(ev.note)}</div>` : ''}
+                </td>
+                <td>${esc(ev.location)}</td>
+                <td><span class="badge ${statusBadgeClass(ev.statusType)}">${esc(ev.status)}</span></td>
+                <td>${sweCell}</td>
+              </tr>`;
+          }).join('');
+
+          return `
+            <details class="champ-acc" data-id="${esc(ch.id)}"${isOpen ? ' open' : ''}>
+              <summary>
+                <div class="acc-left">
+                  <div class="acc-title">
+                    <span>${esc(ch.title)}</span>
+                    <span class="badge b-age">${esc(ch.ageLabel)}</span>
+                  </div>
+                  <div class="acc-sub">${esc(ch.dates)} &middot; ${esc(ch.location)} &middot; ${events.length} uttagna tävlingar</div>
+                </div>
+                <div class="acc-right">
+                  <span class="badge b-cutoff">Cutoff: ${esc(ch.cutoff)}</span>
+                  <span class="badge ${sweCount > 0 ? 'b-swe' : 'b-pending'}">${sweCount} anmälda SWE</span>
+                  <span class="chev">&#9662;</span>
+                </div>
+              </summary>
+              <div class="acc-body">
+                <div class="info-box">
+                  <strong>Cutoff:</strong> ${esc(ch.cutoff)} (${esc(ch.cutoffNote || '')})<br>
+                  <strong>Kriterier:</strong> ${esc(ch.criteria)}
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Datum</th>
+                        <th>Tävling</th>
+                        <th>Plats</th>
+                        <th>Status</th>
+                        <th>Anmälda svenskar (${esc(ch.ageLabel)})</th>
+                      </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </details>`;
+        }).join('');
+
+        const accs = Array.from(listEl.querySelectorAll('details.champ-acc'));
+        function persist() {
+          saveOpenIds(accs.filter(d => d.open).map(d => d.dataset.id));
+        }
+        accs.forEach(d => d.addEventListener('toggle', persist));
+
+        document.getElementById('btn-expand-all').onclick = () => {
+          accs.forEach(d => { d.open = true; });
+          persist();
+        };
+        document.getElementById('btn-collapse-all').onclick = () => {
+          accs.forEach(d => { d.open = false; });
+          persist();
+        };
+      }
+
+      fetch('./events-2027.json?t=' + Date.now())
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(render)
+        .catch(err => {
+          document.getElementById('last-verified').textContent = 'Kunde inte ladda data';
+          document.getElementById('championships-list').innerHTML =
+            `<div class="card">Kunde inte hämta <code>events-2027.json</code> (${esc(err.message)}).</div>`;
+        });
+    })();
+  </script>
+  <script src="https://stu-kyorugi.github.io/assets/faq-widget.js?v=3" defer></script>
+  <script src="https://stu-kyorugi.github.io/assets/nav-menu.js?v=1" defer></script>
+</body>
+</html>

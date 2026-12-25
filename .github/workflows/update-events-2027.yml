@@ -1,0 +1,54 @@
+name: Daglig validering av uttagna tävlingar 2027
+
+on:
+  schedule:
+    # Körs dagligen kl 06:00 UTC (07:00 CET / 08:00 CEST)
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-events:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checka ut repo
+        uses: actions/checkout@v4
+
+      - name: Kontrollera FIRECRAWL_API_KEY
+        id: check_key
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          if [ -z "$FIRECRAWL_API_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::FIRECRAWL_API_KEY saknas i Repository Secrets. Hoppar över daglig uppdatering."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sätt upp Node.js
+        if: steps.check_key.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Hämta & validera mot SimplyCompete (Firecrawl)
+        if: steps.check_key.outputs.configured == 'true'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/update_events_2027.mjs
+
+      - name: Committa och pusha vid ändring
+        if: steps.check_key.outputs.configured == 'true'
+        run: |
+          if git diff --quiet Events/2027/events-2027.json; then
+            echo "Inga ändringar i Events/2027/events-2027.json."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Events/2027/events-2027.json
+            git commit -m "chore(events): daglig SimplyCompete-uppdatering $(date -u +%Y-%m-%d)"
+            git push
+          fi
