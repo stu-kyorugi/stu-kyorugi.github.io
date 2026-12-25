@@ -491,6 +491,7 @@
       .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/hero-banners.css?v=1">
 </head>
 <body>
   <div class="topbar">
@@ -627,169 +628,10 @@
       }
 
       syncFormStatuses();
-
-      const heroSeq = document.getElementById("heroSeq");
-      const heroReplay = document.getElementById("heroReplay");
-      const heroMeta = document.getElementById("heroMeta");
-      const heroAthlete = document.getElementById("heroAthlete");
-      const heroU21Label = document.getElementById("heroU21Label");
-
-      const U21_ATHLETES = [
-        { num: "01", name: "Emilia Pettersen", wt: "-57 kg" },
-        { num: "02", name: "Emilia Millberg", wt: "-57 kg" },
-        { num: "03", name: "Eva-Maria Kanalga", wt: "-49 kg" },
-        { num: "04", name: "Markus Ribbestad", wt: "-68 kg" },
-        { num: "05", name: "Marija Ahlbin", wt: "-67 kg" },
-        { num: "06", name: "Kevin Brink", wt: "+87 kg" },
-        { num: "07", name: "Felicia Billqvist", wt: "-49 kg" },
-        { num: "08", name: "Mussa Marwan", wt: "-54 kg" },
-        { num: "10", name: "Oscar Larsson", wt: "-68 kg" },
-        { num: "11", name: "Jakob Ayoub", wt: "-63 kg" },
-        { num: "09", name: "Emma Kelc Hansson", wt: "-49 kg" }
-      ];
-
-      const JVM_ATHLETES = [
-        { num: "01", name: "Diego Åberg", wt: "-73 kg" },
-        { num: "02", name: "Kevin Johansson", wt: "-55 kg" },
-        { num: "03", name: "Victor Settvik", wt: "-63 kg" },
-        { num: "04", name: "Emilia Millberg", wt: "-63 kg" },
-        { num: "05", name: "Sami Jarrar", wt: "-45 kg" },
-        { num: "06", name: "Annie Hägg", wt: "+68 kg" },
-        { num: "07", name: "Diana Hajjari", wt: "-49 kg" },
-        { num: "09", name: "Marija Ahlbin", wt: "-68 kg" },
-        { num: "10", name: "Jakob Ayoub", wt: "-59 kg" },
-        { num: "11", name: "Fabiola Danielsson", wt: "-52 kg" },
-        { num: "12", name: "Sigrid Johnsson", wt: "-42 kg" },
-        { num: "13", name: "Zack Clint", wt: "-51 kg" },
-        { num: "14", name: "Oscar Larsson", wt: "-68 kg" },
-        { num: "08", name: "Emma Kelc Hansson", wt: "-46 kg" }
-      ];
-
-      const HERO_VARIANTS = {
-        orig: {
-          restOpacity: "0.16",
-          slides: [
-            { img: "assets/hero-orig-1.jpg?v=1", pos: "74% 55%", anim: "orig1 3.6s ease-in-out 0.0s forwards" },
-            { img: "assets/hero-orig-2.jpg?v=1", pos: "74% 52%", anim: "orig2 3.8s ease-in-out 2.8s forwards" },
-            { img: "assets/hero-orig-3.jpg?v=1", pos: "74% 55%", anim: "orig3 4.0s ease-in-out 5.8s forwards" },
-            { img: "assets/hero-orig-4.jpg?v=1", pos: "74% 48%", anim: "orig4 6.2s ease-in-out 9.0s forwards" }
-          ]
-        },
-        fight: {
-          restOpacity: "0.25",
-          slides: [
-            { img: "assets/hero-seq-1.jpg?v=3", pos: "72% 36%", anim: "fight1 3.6s ease-in-out 0.0s forwards" },
-            { img: "assets/hero-seq-2.jpg?v=3", pos: "74% 38%", anim: "fight2 3.7s ease-in-out 2.8s forwards" },
-            { img: "assets/hero-seq-3.jpg?v=3", pos: "72% 36%", anim: "fight3 3.7s ease-in-out 5.7s forwards" },
-            { img: "assets/hero-seq-4.jpg?v=3", pos: "74% 38%", anim: "fight4 3.8s ease-in-out 8.6s forwards" },
-            { img: "assets/hero-seq-5.jpg?v=3", pos: "74% 34%", anim: "fight5 5.0s ease-in-out 11.6s forwards" }
-          ]
-        },
-        u21: {
-          restOpacity: "0.25",
-          label: "U21 2026",
-          slides: U21_ATHLETES.map(function (a, i) {
-            const isLast = i === U21_ATHLETES.length - 1;
-            const delay = i * 3.2;
-            const dur = isLast ? "5.4" : "4.4";
-            const kf = isLast ? "u21Last" : (i % 2 === 0 ? "u21A" : "u21B");
-            const capDelay = (delay + 0.35).toFixed(2);
-            const capDur = isLast ? "4.8" : "4.0";
-            return {
-              img: "assets/hero-u21-" + a.num + ".jpg?v=1",
-              pos: "74% 18%",
-              anim: kf + " " + dur + "s ease-in-out " + delay.toFixed(1) + "s forwards",
-              capAnim: "athleteCap " + capDur + "s ease-in-out " + capDelay + "s forwards",
-              name: a.name,
-              wt: a.wt
-            };
-          })
-        },
-        jvm: {
-          restOpacity: "0.25",
-          label: "Junior-VM 2026",
-          slides: JVM_ATHLETES.map(function (a, i) {
-            const isLast = i === JVM_ATHLETES.length - 1;
-            const delay = i * 3.2;
-            const dur = isLast ? "5.4" : "4.4";
-            const kf = isLast ? "u21Last" : (i % 2 === 0 ? "u21A" : "u21B");
-            const capDelay = (delay + 0.35).toFixed(2);
-            const capDur = isLast ? "4.8" : "4.0";
-            return {
-              img: "assets/hero-jvm-" + a.num + ".jpg?v=1",
-              pos: "74% 18%",
-              anim: kf + " " + dur + "s ease-in-out " + delay.toFixed(1) + "s forwards",
-              capAnim: "athleteCap " + capDur + "s ease-in-out " + capDelay + "s forwards",
-              name: a.name,
-              wt: a.wt
-            };
-          })
-        }
-      };
-
-      function pickHeroVariant() {
-        const params = new URLSearchParams(window.location.search);
-        const forced = params.get("hero");
-        if (forced && HERO_VARIANTS[forced]) return forced;
-        const r = Math.random();
-        if (r < 0.10) return "u21";   // 10%
-        if (r < 0.20) return "jvm";   // 10%
-        if (r < 0.60) return "orig";  // 40% (half of remaining 80%)
-        return "fight";               // 40% (half of remaining 80%)
-      }
-
-      function renderHero(key) {
-        if (!heroSeq) return;
-        const cfg = HERO_VARIANTS[key] || HERO_VARIANTS.fight;
-        heroSeq.innerHTML = "";
-        if (heroAthlete) heroAthlete.innerHTML = "";
-        heroSeq.style.setProperty("--rest-opacity", cfg.restOpacity);
-        if (heroMeta && heroU21Label) {
-          if (cfg.label) {
-            heroU21Label.textContent = cfg.label;
-            heroMeta.classList.add("show");
-          } else {
-            heroMeta.classList.remove("show");
-          }
-        }
-        cfg.slides.forEach(function (s, idx) {
-          const el = document.createElement("div");
-          el.className = "hero-slide" + (idx === cfg.slides.length - 1 ? " is-last" : "");
-          el.style.backgroundImage = 'url("' + s.img + '")';
-          el.style.backgroundPosition = s.pos;
-          el.dataset.anim = s.anim;
-          el.style.animation = s.anim;
-          heroSeq.appendChild(el);
-
-          if (heroAthlete && s.name && s.capAnim) {
-            const cap = document.createElement("div");
-            cap.className = "hero-athlete-item";
-            cap.innerHTML = s.name + '<span class="wt">' + s.wt + '</span>';
-            cap.dataset.anim = s.capAnim;
-            cap.style.animation = s.capAnim;
-            heroAthlete.appendChild(cap);
-          }
-        });
-      }
-
-      if (heroSeq) {
-        const activeKey = pickHeroVariant();
-        renderHero(activeKey);
-        if (heroReplay) {
-          heroReplay.addEventListener("click", function () {
-            const els = heroSeq.querySelectorAll(".hero-slide");
-            const caps = heroAthlete ? heroAthlete.querySelectorAll(".hero-athlete-item") : [];
-            els.forEach(function (el) { el.style.animation = "none"; });
-            caps.forEach(function (c) { c.style.animation = "none"; });
-            void heroSeq.offsetWidth;
-            els.forEach(function (el) { el.style.animation = el.dataset.anim || ""; });
-            caps.forEach(function (c) { c.style.animation = c.dataset.anim || ""; });
-          });
-        }
-      }
     })();
   </script>
   <script src="/assets/faq-widget.js?v=3" defer></script>
   <script src="https://stu-kyorugi.github.io/assets/nav-menu.js?v=1" defer></script>
+  <script src="/assets/hero-banners.js?v=1" defer></script>
 </body>
 </html>
