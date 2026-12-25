@@ -212,10 +212,17 @@
     footer a { color: var(--stu-blue); text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
   </style>
-  <link rel="stylesheet" href="/assets/hero-banners.css?v=1">
+  <link rel="stylesheet" href="/assets/hero-banners.css?v=2">
 </head>
 <body>
-  <header class="hero">
+    <div class="topbar">
+    <div class="topbar-inner">
+      <a href="https://www.svenskataekwondounionen.se/" target="_blank" rel="noopener" class="stu-union-link">Svenska Taekwondounionen</a>
+      <span>Landslagsledning &middot; Kyorugi</span>
+    </div>
+  </div>
+
+<header class="hero">
     <div class="header-inner">
       <div class="eyebrow">STU Landslagsledning &middot; Kyorugi &middot; 2027</div>
       <h1>Landslagsläger 2027 – Intresseanmälan</h1>
@@ -302,8 +309,17 @@
   </div>
 
   <footer>
-    Svenska Taekwondounionen (STU) &middot; Landslagsledning Kyorugi<br>
-    Frågor? Kontakta <a href="mailto:landslag.kyorugi@svenskataekwondounionen.se">landslag.kyorugi@svenskataekwondounionen.se</a>
+    <div class="footer-inner">
+      <div>
+        <strong>Svenska Taekwondounionen (STU)</strong> &middot; Landslagsledning Kyorugi
+      </div>
+      <div>
+        <a href="/faq.html">Vanliga frågor (FAQ)</a>
+      </div>
+      <div>
+        Kontakt: <a href="mailto:landslag.kyorugi@svenskataekwondounionen.se">landslag.kyorugi@&#8203;svenskataekwondounionen.se</a>
+      </div>
+    </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
