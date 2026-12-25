@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landslagsläger 2027 – Intresseanmälan | STU Kyorugi</title>
+  <style>
+    :root {
+      --stu-navy: #002b5c;
+      --stu-blue: #004b8d;
+      --stu-gold: #fecc00;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --err-bg: #fee2e2;
+      --err-fg: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--stu-navy) 0%, var(--stu-blue) 100%);
+      color: #fff;
+      border-bottom: 5px solid var(--stu-gold);
+      padding: 2rem 1.2rem 1.8rem;
+    }
+    .header-inner { max-width: 780px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stu-gold);
+      margin-bottom: 0.3rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: clamp(1.45rem, 3.2vw, 2rem); font-weight: 800; }
+    .subtitle { margin: 0; font-size: 0.96rem; color: #e2e8f0; }
+    main { max-width: 780px; margin: 1.4rem auto 3rem; padding: 0 1rem; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 0.9rem;
+      color: var(--stu-blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.15rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .status-banner {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+      border: 1px solid transparent;
+    }
+    .status-closed { background: var(--err-bg); color: var(--err-fg); border-color: #fecaca; }
+    .status-edit { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+    .status-open { background: var(--ok-bg); color: var(--ok-fg); border-color: #bbf7d0; }
+    .auth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+    }
+    .auth-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--stu-navy);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: #eff6ff; border-color: var(--stu-blue); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--stu-blue); color: #fff; border-color: var(--stu-blue); }
+    .btn-primary:hover:not(:disabled) { background: var(--stu-navy); border-color: var(--stu-navy); }
+    .field { margin-bottom: 1rem; }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--stu-navy);
+      margin-bottom: 0.3rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.58rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--stu-blue);
+      box-shadow: 0 0 0 2px rgba(0, 75, 141, 0.14);
+    }
+    .field input:disabled, .field select:disabled {
+      background: #f8fafc;
+      color: var(--muted);
+    }
+    .req { color: #b91c1c; }
+    .role-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.55rem;
+    }
+    .role-option {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: #f8fafc;
+    }
+    .role-option:has(input:checked) {
+      border-color: var(--stu-blue);
+      background: #eff6ff;
+      color: var(--stu-navy);
+    }
+    .role-option input { width: auto; margin: 0; }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .msg {
+      display: none;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 0.9rem;
+    }
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-fg); }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err-fg); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      width: min(420px, 100%);
+      padding: 1.25rem;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+    }
+    .modal h3 { margin: 0 0 0.75rem; color: var(--stu-navy); }
+    .tabs { display: flex; gap: 0.4rem; margin-bottom: 0.9rem; }
+    .tab {
+      flex: 1;
+      padding: 0.4rem 0.5rem;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--stu-blue); color: #fff; border-color: var(--stu-blue); }
+    .hidden { display: none !important; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 1.6rem 1rem 2.2rem;
+      border-top: 1px solid #e2e8f0;
+      background: #fff;
+    }
+    footer a { color: var(--stu-blue); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+  <link rel="stylesheet" href="/assets/hero-banners.css?v=1">
+</head>
+<body>
+  <header class="hero">
+    <div class="header-inner">
+      <div class="eyebrow">STU Landslagsledning &middot; Kyorugi &middot; 2027</div>
+      <h1>Landslagsläger 2027 – Intresseanmälan</h1>
+      <p class="subtitle">Information kommer.</p>
+    </div>
+  </header>
+
+  <main>
+    <a class="back-link" href="index.html">&larr; Tillbaka till Anmälan 2027</a>
+
+    <div id="form-state-banner" class="status-banner status-closed">
+      Formuläret är för närvarande <strong>stängt (ej aktivt)</strong>. Information kommer.
+    </div>
+
+    <section class="card">
+      <div class="auth-bar">
+        <span id="auth-bar-text">Du kan läsa formuläret utan konto. Logga in för att kunna skicka in när det öppnar.</span>
+        <div class="auth-actions">
+          <button type="button" id="btn-google" class="btn">Logga in med Google</button>
+          <button type="button" id="btn-open-email" class="btn">E-post</button>
+          <button type="button" id="btn-signout" class="btn hidden">Logga ut</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p style="margin:0 0 1rem;color:var(--muted);font-size:0.95rem;">Information kommer.</p>
+
+      <form id="camp-form">
+        <div class="field">
+          <label for="f-namn">Namn <span class="req">*</span></label>
+          <input type="text" id="f-namn" name="namn" required placeholder="Förnamn Efternamn">
+        </div>
+
+        <div class="field">
+          <label for="f-epost">E-post <span class="req">*</span></label>
+          <input type="email" id="f-epost" name="epost" required placeholder="namn@exempel.se">
+        </div>
+
+        <div class="field">
+          <label>Roll <span class="req">*</span></label>
+          <div class="role-options">
+            <label class="role-option"><input type="radio" name="roll" value="Kadett" required> Kadett</label>
+            <label class="role-option"><input type="radio" name="roll" value="Junior" required> Junior</label>
+            <label class="role-option"><input type="radio" name="roll" value="Senior" required> Senior</label>
+            <label class="role-option"><input type="radio" name="roll" value="Coach" required> Coach</label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-save-draft" class="btn">Spara utkast</button>
+          <button type="submit" id="btn-submit" class="btn btn-primary">Skicka in intresseanmälan</button>
+        </div>
+
+        <div id="form-msg" class="msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <div id="email-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
+    <div class="modal">
+      <h3 id="email-modal-title">Logga in med e-post</h3>
+      <div class="tabs">
+        <button type="button" class="tab active" data-mode="password">Lösenord</button>
+        <button type="button" class="tab" data-mode="magic">Engångslänk</button>
+        <button type="button" class="tab" data-mode="signup">Skapa konto</button>
+      </div>
+      <form id="email-auth-form">
+        <div class="field">
+          <label for="auth-email">E-post</label>
+          <input type="email" id="auth-email" required placeholder="namn@exempel.se">
+        </div>
+        <div class="field" id="auth-pw-wrap">
+          <label for="auth-pw">Lösenord</label>
+          <input type="password" id="auth-pw" required minlength="6">
+        </div>
+        <div style="display:flex;gap:0.5rem;justify-content:flex-end;">
+          <button type="button" id="btn-close-email" class="btn">Avbryt</button>
+          <button type="submit" id="btn-email-submit" class="btn btn-primary">Logga in</button>
+        </div>
+        <div id="email-msg" class="msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    Svenska Taekwondounionen (STU) &middot; Landslagsledning Kyorugi<br>
+    Frågor? Kontakta <a href="mailto:landslag.kyorugi@svenskataekwondounionen.se">landslag.kyorugi@svenskataekwondounionen.se</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+  (() => {
+    const FORM_SLUG = 'landslagslager-2027';
+    const SUPABASE_URL = 'https://herpjzolhsbeuirhyhqx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_joBK4EOxHkbQ6hAZMe-p6w_f2Nddras';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      db: { schema: 'stu_landslag' },
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+
+    const formEl = document.getElementById('camp-form');
+    const stateBanner = document.getElementById('form-state-banner');
+    const authBarText = document.getElementById('auth-bar-text');
+    const btnGoogle = document.getElementById('btn-google');
+    const btnOpenEmail = document.getElementById('btn-open-email');
+    const btnSignOut = document.getElementById('btn-signout');
+    const btnSaveDraft = document.getElementById('btn-save-draft');
+    const btnSubmit = document.getElementById('btn-submit');
+    const formMsg = document.getElementById('form-msg');
+
+    const emailModal = document.getElementById('email-modal');
+    const emailForm = document.getElementById('email-auth-form');
+    const emailMsg = document.getElementById('email-msg');
+    const authPwWrap = document.getElementById('auth-pw-wrap');
+    const authPw = document.getElementById('auth-pw');
+    const btnEmailSubmit = document.getElementById('btn-email-submit');
+
+    let currentUser = null;
+    let formState = 'closed';
+    let existingId = null;
+    let authMode = 'password';
+
+    const params = new URLSearchParams(window.location.search);
+    const editId = params.get('edit_id');
+
+    function setMsg(el, text, cls) {
+      el.textContent = text || '';
+      el.className = 'msg' + (text ? ' ' + cls : '');
+    }
+
+    function setFormDisabled(disabled) {
+      formEl.querySelectorAll('input, select, button').forEach(el => {
+        el.disabled = disabled;
+      });
+    }
+
+    function applyStateBanner() {
+      if (formState === 'open') {
+        stateBanner.className = 'status-banner status-open';
+        stateBanner.innerHTML = 'Formuläret är <strong>öppet för nyanmälan</strong>.';
+      } else if (formState === 'edit_only') {
+        stateBanner.className = 'status-banner status-edit';
+        stateBanner.innerHTML = 'Formuläret är öppet <strong>enbart för redigering</strong> av befintlig anmälan.';
+      } else {
+        stateBanner.className = 'status-banner status-closed';
+        stateBanner.innerHTML = 'Formuläret är för närvarande <strong>stängt (ej aktivt)</strong>. Information kommer.';
+      }
+      const canEdit = !!currentUser && (formState === 'open' || (formState === 'edit_only' && !!existingId) || !!editId);
+      setFormDisabled(!canEdit);
+    }
+
+    async function loadFormState() {
+      const { data } = await sb.from('forms').select('state').eq('slug', FORM_SLUG).maybeSingle();
+      if (data && data.state) formState = data.state;
+      applyStateBanner();
+    }
+
+    async function loadExisting() {
+      if (!currentUser) {
+        existingId = null;
+        applyStateBanner();
+        return;
+      }
+      let query = sb.from('anmalningar').select('id, status, payload').eq('form_slug', FORM_SLUG);
+      query = editId ? query.eq('id', editId) : query.eq('user_id', currentUser.id);
+      const { data } = await query.maybeSingle();
+      if (data) {
+        existingId = data.id;
+        const p = data.payload || {};
+        if (p.namn) document.getElementById('f-namn').value = p.namn;
+        if (p.epost) document.getElementById('f-epost').value = p.epost;
+        if (p.roll) {
+          const r = formEl.querySelector(`input[name="roll"][value="${CSS.escape(p.roll)}"]`);
+          if (r) r.checked = true;
+        }
+      } else {
+        existingId = null;
+        const emailField = document.getElementById('f-epost');
+        if (!emailField.value && currentUser.email) emailField.value = currentUser.email;
+        const nameField = document.getElementById('f-namn');
+        const metaName = currentUser.user_metadata && (currentUser.user_metadata.full_name || currentUser.user_metadata.name);
+        if (!nameField.value && metaName) nameField.value = metaName;
+      }
+      applyStateBanner();
+    }
+
+    async function saveEntry(status) {
+      if (!currentUser) {
+        setMsg(formMsg, 'Logga in först för att spara eller skicka in.', 'err');
+        return;
+      }
+      const namn = document.getElementById('f-namn').value.trim();
+      const epost = document.getElementById('f-epost').value.trim();
+      const rollEl = formEl.querySelector('input[name="roll"]:checked');
+      const roll = rollEl ? rollEl.value : '';
+      if (status === 'submitted' && (!namn || !epost || !roll)) {
+        setMsg(formMsg, 'Fyll i namn, e-post och välj roll.', 'err');
+        return;
+      }
+      btnSaveDraft.disabled = true;
+      btnSubmit.disabled = true;
+      setMsg(formMsg, '', '');
+      try {
+        const payload = { namn, epost, roll };
+        if (existingId && editId) {
+          const { error } = await sb.from('anmalningar').update({ status, payload }).eq('id', existingId);
+          if (error) throw error;
+        } else {
+          const { data, error } = await sb.from('anmalningar').upsert(
+            {
+              form_slug: FORM_SLUG,
+              user_id: currentUser.id,
+              user_email: currentUser.email,
+              status,
+              payload
+            },
+            { onConflict: 'form_slug,user_id' }
+          ).select('id').single();
+          if (error) throw error;
+          if (data && data.id) existingId = data.id;
+        }
+        setMsg(formMsg, status === 'submitted' ? 'Tack! Din intresseanmälan är inskickad.' : 'Utkast sparat.', 'ok');
+      } catch (err) {
+        setMsg(formMsg, 'Kunde inte spara: ' + (err.message || err), 'err');
+      } finally {
+        applyStateBanner();
+      }
+    }
+
+    btnSaveDraft.addEventListener('click', () => saveEntry('draft'));
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveEntry('submitted');
+    });
+
+    async function refreshAuth() {
+      const { data: { session } } = await sb.auth.getSession();
+      currentUser = session ? session.user : null;
+      if (currentUser) {
+        try { await sb.rpc('register_form_user'); } catch {}
+        authBarText.textContent = `Inloggad som ${currentUser.email}`;
+        btnGoogle.classList.add('hidden');
+        btnOpenEmail.classList.add('hidden');
+        btnSignOut.classList.remove('hidden');
+      } else {
+        authBarText.textContent = 'Du kan läsa formuläret utan konto. Logga in för att kunna skicka in när det öppnar.';
+        btnGoogle.classList.remove('hidden');
+        btnOpenEmail.classList.remove('hidden');
+        btnSignOut.classList.add('hidden');
+      }
+      await loadFormState();
+      await loadExisting();
+    }
+
+    btnGoogle.addEventListener('click', async () => {
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.href }
+      });
+      if (error) setMsg(formMsg, error.message, 'err');
+    });
+    btnSignOut.addEventListener('click', async () => {
+      await sb.auth.signOut();
+      await refreshAuth();
+    });
+    btnOpenEmail.addEventListener('click', () => {
+      setMsg(emailMsg, '', '');
+      emailModal.classList.add('open');
+    });
+    document.getElementById('btn-close-email').addEventListener('click', () => emailModal.classList.remove('open'));
+    emailModal.addEventListener('click', (e) => { if (e.target === emailModal) emailModal.classList.remove('open'); });
+    emailModal.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        authMode = tab.dataset.mode;
+        emailModal.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
+        if (authMode === 'magic') {
+          authPwWrap.classList.add('hidden');
+          authPw.required = false;
+          btnEmailSubmit.textContent = 'Skicka engångslänk';
+        } else if (authMode === 'signup') {
+          authPwWrap.classList.remove('hidden');
+          authPw.required = true;
+          btnEmailSubmit.textContent = 'Skapa konto';
+        } else {
+          authPwWrap.classList.remove('hidden');
+          authPw.required = true;
+          btnEmailSubmit.textContent = 'Logga in';
+        }
+      });
+    });
+    emailForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = authPw.value;
+      btnEmailSubmit.disabled = true;
+      setMsg(emailMsg, '', '');
+      try {
+        if (authMode === 'magic') {
+          const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href } });
+          if (error) throw error;
+          setMsg(emailMsg, 'Engångslänk skickad! Kontrollera din inkorg.', 'ok');
+        } else if (authMode === 'signup') {
+          const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: window.location.href } });
+          if (error) throw error;
+          setMsg(emailMsg, 'Konto skapat! Kontrollera din e-post om bekräftelse krävs.', 'ok');
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          emailModal.classList.remove('open');
+          await refreshAuth();
+        }
+      } catch (err) {
+        setMsg(emailMsg, err.message || String(err), 'err');
+      } finally {
+        btnEmailSubmit.disabled = false;
+      }
+    });
+
+    refreshAuth();
+  })();
+  </script>
+  <script src="/assets/faq-widget.js?v=3" defer></script>
+  <script src="https://stu-kyorugi.github.io/assets/nav-menu.js?v=1" defer></script>
+  <script src="/assets/hero-banners.js?v=1" defer></script>
+</body>
+</html>

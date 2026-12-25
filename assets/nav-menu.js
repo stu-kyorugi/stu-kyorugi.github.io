@@ -63,6 +63,7 @@
         { label: 'U21-VM – Allmän', url: `${ORIGIN}/Anmälan/2027/u21-vm-allman.html`, badge: 'Ej aktiv' },
         { label: 'Kadett-EM – 1:a & 2:a', url: `${ORIGIN}/Anmälan/2027/kadett-em-1-2.html`, badge: 'Ej aktiv' },
         { label: 'Kadett-EM – Allmän', url: `${ORIGIN}/Anmälan/2027/kadett-em-allman.html`, badge: 'Ej aktiv' },
+        { label: 'Landslagsläger 2027 – Intresseanmälan', url: `${ORIGIN}/Anmälan/2027/landslagslager.html`, badge: 'Ej aktiv' },
       ]
     },
     {
