@@ -96,23 +96,72 @@
     }
   }
 
-  async function getMyRole() {
+  const AUTH_KEY = 'sb-' + PROJECT_REF + '-auth-token';
+
+  function readStoredSession() {
     try {
-      const raw = localStorage.getItem('sb-' + PROJECT_REF + '-auth-token');
+      const raw = localStorage.getItem(AUTH_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      const token = parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token));
-      if (!token) return null;
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_my_role`, {
+      return (parsed && parsed.currentSession) ? parsed.currentSession : parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function refreshSession(refreshToken) {
+    if (!refreshToken) return null;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
         method: 'POST',
         headers: {
           apikey: SUPABASE_KEY,
-          Authorization: 'Bearer ' + token,
-          'Content-Profile': SCHEMA,
           'Content-Type': 'application/json'
         },
-        body: '{}'
+        body: JSON.stringify({ refresh_token: refreshToken })
       });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || !data.access_token) return null;
+      if (!data.expires_at && data.expires_in) {
+        data.expires_at = Math.floor(Date.now() / 1000) + Number(data.expires_in);
+      }
+      localStorage.setItem(AUTH_KEY, JSON.stringify(data));
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function fetchRoleWithToken(token) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_my_role`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: 'Bearer ' + token,
+        'Content-Profile': SCHEMA,
+        'Content-Type': 'application/json'
+      },
+      body: '{}'
+    });
+    return res;
+  }
+
+  async function getMyRole() {
+    try {
+      let session = readStoredSession();
+      if (!session) return null;
+      const now = Math.floor(Date.now() / 1000);
+      if (!session.access_token || (session.expires_at && session.expires_at < now + 60)) {
+        session = await refreshSession(session.refresh_token);
+        if (!session || !session.access_token) return null;
+      }
+      let res = await fetchRoleWithToken(session.access_token);
+      if (res.status === 401 && session.refresh_token) {
+        session = await refreshSession(session.refresh_token);
+        if (!session || !session.access_token) return null;
+        res = await fetchRoleWithToken(session.access_token);
+      }
       if (!res.ok) return null;
       return await res.json();
     } catch (e) {
@@ -282,9 +331,23 @@
     document.head.appendChild(style);
   }
 
-  async function init() {
-    const role = await getMyRole();
-    if (role !== 'Editor' && role !== 'Admin' && role !== 'SuperAdmin') return;
+  let mountedEls = null;
+  let lastRole = null;
+  let syncing = false;
+
+  function unmountMenu() {
+    if (!mountedEls) return;
+    mountedEls.btn.remove();
+    mountedEls.backdrop.remove();
+    mountedEls.drawer.remove();
+    mountedEls = null;
+    lastRole = null;
+  }
+
+  function mountMenu(role) {
+    if (mountedEls && lastRole === role) return;
+    unmountMenu();
+    lastRole = role;
 
     injectStyles();
     const isAdminOrSuper = role === 'Admin' || role === 'SuperAdmin';
@@ -342,6 +405,7 @@
     document.body.appendChild(btn);
     document.body.appendChild(backdrop);
     document.body.appendChild(drawer);
+    mountedEls = { btn, backdrop, drawer };
 
     const searchInput = drawer.querySelector('.stu-nav-search');
     const closeBtn = drawer.querySelector('.stu-nav-close');
@@ -357,9 +421,6 @@
     btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
     backdrop.addEventListener('click', () => setOpen(false));
     closeBtn.addEventListener('click', () => setOpen(false));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
-    });
 
     searchInput.addEventListener('input', () => {
       const q = (searchInput.value || '').trim().toLowerCase();
@@ -376,6 +437,37 @@
       });
     });
   }
+
+  async function init() {
+    if (syncing) return;
+    syncing = true;
+    try {
+      const role = await getMyRole();
+      if (role === 'Editor' || role === 'Admin' || role === 'SuperAdmin') {
+        mountMenu(role);
+      } else {
+        unmountMenu();
+      }
+    } finally {
+      syncing = false;
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mountedEls && mountedEls.drawer.classList.contains('open')) {
+      mountedEls.backdrop.classList.remove('open');
+      mountedEls.drawer.classList.remove('open');
+      mountedEls.btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === AUTH_KEY || e.key === null) init();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') init();
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

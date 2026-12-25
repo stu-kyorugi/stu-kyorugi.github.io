@@ -110,21 +110,49 @@
   async function getMyRole() {
     try {
       const ref = 'herpjzolhsbeuirhyhqx';
-      const raw = localStorage.getItem('sb-' + ref + '-auth-token');
+      const authKey = 'sb-' + ref + '-auth-token';
+      const raw = localStorage.getItem(authKey);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      const token = parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token));
-      if (!token) return null;
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_my_role`, {
+      let session = (parsed && parsed.currentSession) ? parsed.currentSession : parsed;
+      if (!session) return null;
+      const refresh = async (rt) => {
+        if (!rt) return null;
+        const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh_token: rt })
+        });
+        if (!r.ok) return null;
+        const d = await r.json();
+        if (!d || !d.access_token) return null;
+        if (!d.expires_at && d.expires_in) {
+          d.expires_at = Math.floor(Date.now() / 1000) + Number(d.expires_in);
+        }
+        localStorage.setItem(authKey, JSON.stringify(d));
+        return d;
+      };
+      const callRole = (tok) => fetch(`${SUPABASE_URL}/rest/v1/rpc/get_my_role`, {
         method: 'POST',
         headers: {
           apikey: SUPABASE_KEY,
-          Authorization: 'Bearer ' + token,
+          Authorization: 'Bearer ' + tok,
           'Content-Profile': SCHEMA,
           'Content-Type': 'application/json'
         },
         body: '{}'
       });
+      const now = Math.floor(Date.now() / 1000);
+      if (!session.access_token || (session.expires_at && session.expires_at < now + 60)) {
+        session = await refresh(session.refresh_token);
+        if (!session || !session.access_token) return null;
+      }
+      let res = await callRole(session.access_token);
+      if (res.status === 401 && session.refresh_token) {
+        session = await refresh(session.refresh_token);
+        if (!session || !session.access_token) return null;
+        res = await callRole(session.access_token);
+      }
       if (!res.ok) return null;
       return await res.json();
     } catch (e) {
