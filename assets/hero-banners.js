@@ -47,7 +47,7 @@
       const capDelay = (delay + 0.35).toFixed(2);
       const capDur = isLast ? "4.8" : "4.0";
       return {
-        img: "/assets/hero-" + prefix + "-" + a.num + ".jpg?v=2",
+        img: "/assets/hero-" + prefix + "-" + a.num + ".jpg?v=3",
         pos: "74% 18%",
         anim: kf + " " + dur + "s ease-in-out " + delay.toFixed(1) + "s forwards",
         capAnim: "stuAthleteCap " + capDur + "s ease-in-out " + capDelay + "s forwards",
