@@ -304,12 +304,96 @@
     }
     tr:last-child td { border-bottom: none; }
     tr.row-postponed { background: #fff5f5; }
-    .ev-name { font-weight: 700; color: var(--stu-navy); }
-    .ev-grade { font-size: 0.78rem; color: var(--muted); }
-    .ev-note { font-size: 0.78rem; color: #475569; margin-top: 0.2rem; }
-    .swe-list { margin: 0; padding-left: 1rem; font-size: 0.83rem; }
-    .swe-list li { margin-bottom: 0.15rem; }
-    .swe-none { color: #94a3b8; font-size: 0.82rem; }
+    tr.ev-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    tr.ev-row:hover { background: #f8fafc; }
+    tr.row-postponed.ev-row:hover { background: #fee2e2; }
+    tr.ev-row.expanded td { border-bottom-color: transparent; }
+    tr.ev-row td {
+      line-height: 1.32;
+      padding: 0.56rem 0.7rem;
+    }
+    .ev-toggle-icon {
+      display: inline-block;
+      width: 0.9rem;
+      color: var(--stu-blue);
+      font-size: 0.78rem;
+      margin-right: 0.25rem;
+      transition: transform 0.15s ease;
+      user-select: none;
+    }
+    tr.ev-row.expanded .ev-toggle-icon { transform: rotate(90deg); }
+    .ev-name {
+      font-weight: 700;
+      color: var(--stu-navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+    .ev-grade {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+      margin-top: 0.1rem;
+    }
+    .ev-note { font-size: 0.82rem; color: #334155; margin: 0; line-height: 1.45; }
+    .ev-detail-row.hidden { display: none; }
+    .ev-detail-row td {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 0.1rem 0.7rem 0.75rem 1.85rem;
+    }
+    .ev-detail-row.row-postponed td { background: #fff1f2; }
+    .ev-detail-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      border-left: 3px solid var(--stu-blue);
+      padding: 0.5rem 0.8rem;
+      background: #ffffff;
+      border-radius: 0 8px 8px 0;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .ev-detail-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .swe-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.45rem;
+    }
+    .swe-grid li {
+      font-size: 0.82rem;
+      padding: 0.42rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #f8fafc;
+    }
+    .swe-compact {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .swe-hint { color: var(--stu-blue); font-size: 0.75rem; font-weight: 600; }
+    .swe-none { color: #94a3b8; font-size: 0.8rem; white-space: nowrap; }
+    @media (max-width: 680px) {
+      .ev-name, .ev-grade { max-width: 210px; }
+      .ev-detail-row td { padding-left: 0.7rem; }
+    }
     .sc-link {
       font-size: 0.75rem;
       color: var(--stu-blue);
@@ -483,36 +567,78 @@
         }
 
         // Championships
+        const ROW_COOKIE = 'stu_events_2027_rows';
+        function readOpenRows() {
+          try {
+            const m = document.cookie.match(new RegExp('(?:^|; )' + ROW_COOKIE + '=([^;]*)'));
+            if (!m) return [];
+            const arr = JSON.parse(decodeURIComponent(m[1]));
+            return Array.isArray(arr) ? arr : [];
+          } catch (e) {
+            return [];
+          }
+        }
+        function saveOpenRows(ids) {
+          try {
+            const expires = new Date(Date.now() + 30 * 864e5).toUTCString();
+            document.cookie = `${ROW_COOKIE}=${encodeURIComponent(JSON.stringify(ids))}; expires=${expires}; path=/; SameSite=Lax`;
+          } catch (e) {}
+        }
+
         const savedOpen = new Set(readOpenIds());
+        const savedOpenRows = new Set(readOpenRows());
         const listEl = document.getElementById('championships-list');
         listEl.innerHTML = (data.championships || []).map(ch => {
           const events = ch.events || [];
           const sweCount = events.reduce((acc, ev) => acc + ((ev.swedishInClass || []).length), 0);
           const isOpen = savedOpen.has(ch.id);
 
-          const rowsHtml = events.map(ev => {
+          const rowsHtml = events.map((ev, idx) => {
+            const rowKey = `${ch.id}::${ev.simplyCompeteId || ev.name || idx}`;
+            const rowExpanded = savedOpenRows.has(rowKey);
             const swe = ev.swedishInClass || [];
-            const sweCell = ev.externalUrl && !swe.length
-              ? `<a class="sc-link" style="margin-left:0;" href="${esc(ev.externalUrl)}" target="_blank" rel="noopener">Se anmälda på newtpss.eu ↗</a>`
+            const sweSummary = ev.externalUrl && !swe.length
+              ? `<a class="sc-link" style="margin-left:0;" href="${esc(ev.externalUrl)}" target="_blank" rel="noopener">newtpss.eu ↗</a>`
               : swe.length
-                ? `<ul class="swe-list">${swe.map(s => `<li><strong>${esc(s.name)}</strong> (${esc(s.division || '—')})<br><span style="color:#64748b">${esc(s.club || '')}${s.license ? ' · ' + esc(s.license) : ''}</span></li>`).join('')}</ul>`
-                : `<span class="swe-none">0 i klassen${ev.registeredInClass ? ` (${ev.registeredInClass} tot. i klassen)` : ''}</span>`;
+                ? `<span class="swe-compact"><span class="badge b-swe">${swe.length} SWE</span><span class="swe-hint">${rowExpanded ? 'Dölj' : 'Visa'}</span></span>`
+                : `<span class="swe-none">0 i klassen${ev.registeredInClass ? ` (${ev.registeredInClass} tot.)` : ''}</span>`;
             const scLink = ev.simplyCompeteId
               ? `<a class="sc-link" href="https://worldtkd.simplycompete.com/eventDetails/${encodeURIComponent(ev.simplyCompeteId)}/1" target="_blank" rel="noopener" title="Öppna på SimplyCompete">SC ↗</a>`
               : ev.externalUrl
                 ? `<a class="sc-link" href="${esc(ev.externalUrl)}" target="_blank" rel="noopener" title="Öppna extern tävlingssida">${esc(ev.externalLabel || 'Länk ↗')}</a>`
                 : '';
+
+            const metaParts = [];
+            if (ev.registeredTotal) metaParts.push(`${ev.registeredTotal} anmälda totalt`);
+            if (ev.registeredInClass) metaParts.push(`${ev.registeredInClass} i klassen (${esc(ch.ageLabel)})`);
+            if (ev.grade) metaParts.push(ev.grade);
+
+            const sweDetailHtml = swe.length
+              ? `<ul class="swe-grid">${swe.map(s => `<li><strong>${esc(s.name)}</strong> (${esc(s.division || '—')})<br><span style="color:#64748b">${esc(s.club || '')}${s.license ? ' · ' + esc(s.license) : ''}</span></li>`).join('')}</ul>`
+              : ev.externalUrl
+                ? `<div class="ev-detail-meta">Deltagarlista och anmälan finns på <a class="sc-link" style="margin-left:0;" href="${esc(ev.externalUrl)}" target="_blank" rel="noopener">newtpss.eu ↗</a></div>`
+                : `<div class="ev-detail-meta">Inga svenskar anmälda i klassen (${esc(ch.ageLabel)}) ännu.</div>`;
+
+            const postponedCls = ev.statusType === 'postponed' ? ' row-postponed' : '';
             return `
-              <tr class="${ev.statusType === 'postponed' ? 'row-postponed' : ''}">
-                <td style="white-space:nowrap;font-weight:600;">${esc(ev.date)}</td>
+              <tr class="ev-row${postponedCls}${rowExpanded ? ' expanded' : ''}" data-row-key="${esc(rowKey)}" aria-expanded="${rowExpanded ? 'true' : 'false'}" title="Klicka för att visa/dölja detaljer">
+                <td style="white-space:nowrap;font-weight:600;"><span class="ev-toggle-icon" aria-hidden="true">&#9656;</span>${esc(ev.date)}</td>
                 <td>
-                  <div class="ev-name">${esc(ev.name)}${scLink}</div>
+                  <div class="ev-name" title="${esc(ev.name)}">${esc(ev.name)}${scLink}</div>
                   ${ev.grade ? `<div class="ev-grade">${esc(ev.grade)}</div>` : ''}
-                  ${ev.note ? `<div class="ev-note">${esc(ev.note)}</div>` : ''}
                 </td>
-                <td>${esc(ev.location)}</td>
+                <td style="white-space:nowrap;">${esc(ev.location)}</td>
                 <td><span class="badge ${statusBadgeClass(ev.statusType)}">${esc(ev.status)}</span></td>
-                <td>${sweCell}</td>
+                <td>${sweSummary}</td>
+              </tr>
+              <tr class="ev-detail-row${postponedCls}${rowExpanded ? '' : ' hidden'}" data-detail-for="${esc(rowKey)}">
+                <td colspan="5">
+                  <div class="ev-detail-box">
+                    ${ev.note ? `<p class="ev-note">${esc(ev.note)}</p>` : ''}
+                    ${metaParts.length ? `<div class="ev-detail-meta">${metaParts.join(' &middot; ')}</div>` : ''}
+                    ${sweDetailHtml}
+                  </div>
+                </td>
               </tr>`;
           }).join('');
 
@@ -563,6 +689,25 @@
               </div>
             </details>`;
         }).join('');
+
+        // Expand/collapse individual competition rows with cookie persistence
+        listEl.querySelectorAll('tr.ev-row').forEach(tr => {
+          tr.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
+            const key = tr.dataset.rowKey;
+            const detail = listEl.querySelector(`tr.ev-detail-row[data-detail-for="${CSS.escape(key)}"]`);
+            if (!detail) return;
+            const willExpand = !tr.classList.contains('expanded');
+            tr.classList.toggle('expanded', willExpand);
+            tr.setAttribute('aria-expanded', willExpand ? 'true' : 'false');
+            detail.classList.toggle('hidden', !willExpand);
+            const hint = tr.querySelector('.swe-hint');
+            if (hint) hint.textContent = willExpand ? 'Dölj' : 'Visa';
+            if (willExpand) savedOpenRows.add(key);
+            else savedOpenRows.delete(key);
+            saveOpenRows(Array.from(savedOpenRows));
+          });
+        });
 
         const accs = Array.from(listEl.querySelectorAll('details.champ-acc'));
         function persist() {
