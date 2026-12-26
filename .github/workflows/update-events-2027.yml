@@ -2,8 +2,8 @@ name: Daglig validering av uttagna tävlingar 2027
 
 on:
   schedule:
-    # Körs dagligen kl 06:00 UTC (07:00 CET / 08:00 CEST)
-    - cron: '0 6 * * *'
+    # Körs dagligen kl 06:17 UTC (07:17 CET / 08:17 CEST) – udda minut för bättre tillförlitlighet på GitHub Actions
+    - cron: '17 6 * * *'
   push:
     branches: [main]
     paths:
