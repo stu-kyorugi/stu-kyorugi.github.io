@@ -61,14 +61,35 @@ const jsScript = `
         const seen = new Set();
         let lastStatus = null;
         let lastErr = null;
-        for (let p = 0; p <= 30; p++) {
+        let expectedTotal = athleteCount;
+        const sleep = (ms) => new Promise(res => setTimeout(res, ms));
+        for (let p = 0; p <= 40; p++) {
           const url = 'https://worldtkd.simplycompete.com/events/getEventParticipant?eventId=' + encodeURIComponent(id) + '&isHideUnpaidEntries=false&pageNo=' + p;
-          const r = await fetch(url, { credentials: 'include', headers: { Accept: 'application/json' } });
-          lastStatus = r.status;
-          if (!r.ok) {
-            lastErr = 'HTTP ' + r.status;
-            break;
+          let r = null;
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              r = await fetch(url, { credentials: 'include', headers: { Accept: 'application/json' } });
+              lastStatus = r.status;
+              if (r.ok) {
+                lastErr = null;
+                break;
+              }
+              lastErr = 'HTTP ' + r.status;
+              if ((r.status === 403 || r.status === 429 || r.status >= 500) && attempt < 2) {
+                await sleep(1000 * (attempt + 1));
+                continue;
+              }
+              break;
+            } catch (e) {
+              lastErr = 'Fetch error: ' + String(e);
+              if (attempt < 2) {
+                await sleep(1000 * (attempt + 1));
+                continue;
+              }
+              break;
+            }
           }
+          if (!r || !r.ok) break;
           let j;
           try {
             j = await r.json();
@@ -76,7 +97,11 @@ const jsScript = `
             lastErr = 'JSON parse error: ' + String(e);
             break;
           }
-          const rows = j?.data?.data?.participantList || [];
+          const d = j?.data?.data || {};
+          if (typeof d.participantTotalCount === 'number' && d.participantTotalCount > 0) {
+            expectedTotal = d.participantTotalCount;
+          }
+          const rows = d.participantList || [];
           if (p > 0 && rows.length === 0) break;
           for (const x of rows) {
             const key = (x.userId || '') + '|' + (x.divisionId || '') + '|' + (x.subeventId || '');
@@ -100,11 +125,19 @@ const jsScript = `
               });
             }
           }
+          if (seen.size >= expectedTotal) break;
+          await sleep(300);
         }
+        entry.expectedTotal = expectedTotal;
         entry.fetchedTotal = seen.size;
         entry.lastStatus = lastStatus;
         entry.lastErr = lastErr;
-        if (seen.size > 0) entry.athleteCount = seen.size;
+        entry.complete = !lastErr && seen.size >= expectedTotal;
+        if (entry.complete && seen.size > 0) entry.athleteCount = seen.size;
+      } else {
+        entry.expectedTotal = 0;
+        entry.fetchedTotal = 0;
+        entry.complete = true;
       }
       result[id] = entry;
     }
@@ -156,7 +189,6 @@ async function run() {
       const info = fetched[ev.simplyCompeteId];
       if (!info || !info.found) continue;
 
-      ev.registeredTotal = info.athleteCount;
       if (info.postponed) {
         ev.status = 'Uppskjuten (POSTPONED)';
         ev.statusType = 'postponed';
@@ -168,11 +200,13 @@ async function run() {
         ev.statusType = 'pending';
       }
 
-      // Skydd: skriv inte över befintliga klass/SWE-siffror om participant-anropet gav 0 rader trots athleteCount > 0
-      if (info.athleteCount > 0 && !info.fetchedTotal) {
-        console.warn(`Varning: ${ev.name} har athleteCount=${info.athleteCount} men fetchedTotal=0 (${info.lastErr || info.lastStatus}). Behåller tidigare klassdata.`);
+      // Strikt skydd: skriv INTE över befintliga siffror eller SWE-listor vid ofullständig hämtning (t.ex. HTTP 403 mitt i paginering)
+      if (!info.complete) {
+        console.warn(`Varning: ofullständig hämtning för ${ev.name} (fetched=${info.fetchedTotal}/${info.expectedTotal}, err=${info.lastErr || info.lastStatus}). Behåller tidigare verifierad data.`);
         continue;
       }
+
+      ev.registeredTotal = info.athleteCount;
 
       if (age === 'cadet') {
         ev.registeredInClass = info.counts.cadet || 0;
