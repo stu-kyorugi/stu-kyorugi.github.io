@@ -648,6 +648,7 @@
           <input type="text" id="f-namn" data-key="namn" list="ranking-athletes-list" autocomplete="off" required placeholder="Förnamn Efternamn (välj ur ranking eller skriv fritt)">
           <datalist id="ranking-athletes-list"></datalist>
           <span id="ranking-hint" style="font-size:0.75rem;color:var(--muted);"></span>
+          <div id="ranking-redirect-warn" class="msg" style="margin-top:0.4rem;"></div>
         </div>
         <div class="field">
           <label for="f-placering">Placering Ranking 2026 (valfritt)</label>
@@ -1607,44 +1608,66 @@
       return String(wc || '').replace(/\s*\(\d+\)\s*$/, '').trim();
     }
 
-    function applyRankingAutofillIfEmpty() {
+    const ALLMAN_FORM_URL = '';
+
+    function applyRankingAutofill() {
       const namnEl = document.getElementById('f-namn');
+      const warnEl = document.getElementById('ranking-redirect-warn');
       if (!namnEl) return;
       const key = namnEl.value.trim().toLowerCase();
-      if (!key) return;
+      if (!key) {
+        if (warnEl) showMsg(warnEl, '', '');
+        return;
+      }
       const row = rankingByName.get(key);
-      if (!row) return;
+      if (!row) {
+        if (warnEl) showMsg(warnEl, '', '');
+        return;
+      }
 
+      const cleanedWc = cleanWeightClass(row.weight_class);
       const placEl = document.getElementById('f-placering');
-      if (placEl && !placEl.value && row.place) {
+      if (placEl) {
         let candidate = '';
         if (row.place === 1) candidate = '1:a';
         else if (row.place === 2) candidate = '2:a';
         else if (row.place === 3) candidate = '3:a';
-        else candidate = 'Ej placerad';
+        else if (row.place) candidate = 'Ej placerad';
         const hasOpt = Array.from(placEl.options).some(o => o.value === candidate);
-        if (hasOpt) placEl.value = candidate;
+        placEl.value = hasOpt ? candidate : '';
       }
 
-      const cleanedWc = cleanWeightClass(row.weight_class);
       const smViktEl = document.getElementById('f-sm-vikt');
-      if (smViktEl && !smViktEl.value.trim() && cleanedWc) {
+      if (smViktEl && cleanedWc) {
         smViktEl.value = cleanedWc;
       }
 
       const onskadEl = document.getElementById('f-onskad-vikt');
-      if (onskadEl && !onskadEl.value && cleanedWc) {
+      if (onskadEl && cleanedWc) {
         const hasWcOpt = Array.from(onskadEl.options).some(o => o.value === cleanedWc);
         if (hasWcOpt) onskadEl.value = cleanedWc;
+      }
+
+      if (warnEl) {
+        if (ALLMAN_FORM_URL && row.place && row.place >= 3) {
+          warnEl.className = 'msg warn';
+          warnEl.innerHTML = `OBS: <strong>${esc(row.name)}</strong> är rankad <strong>${row.place}:a</strong> (${esc(cleanedWc || row.category)}). Det här formuläret är endast för <strong>1:a &amp; 2:a</strong> på rankingen 2026 &ndash; använd istället <a href="${ALLMAN_FORM_URL}" style="color:inherit;font-weight:700;text-decoration:underline;">Allmän intresseanmälan &rarr;</a>`;
+        } else {
+          showMsg(warnEl, '', '');
+        }
       }
     }
 
     const namnInputEl = document.getElementById('f-namn');
     if (namnInputEl) {
-      namnInputEl.addEventListener('change', applyRankingAutofillIfEmpty);
+      namnInputEl.addEventListener('change', applyRankingAutofill);
       namnInputEl.addEventListener('input', () => {
-        if (rankingByName.has(namnInputEl.value.trim().toLowerCase())) {
-          applyRankingAutofillIfEmpty();
+        const key = namnInputEl.value.trim().toLowerCase();
+        if (!key || rankingByName.has(key)) {
+          applyRankingAutofill();
+        } else {
+          const warnEl = document.getElementById('ranking-redirect-warn');
+          if (warnEl) showMsg(warnEl, '', '');
         }
       });
     }
@@ -1669,7 +1692,7 @@
         rankingDatalist.innerHTML = opts.join('');
         rankingLoaded = true;
         if (rankingHint && opts.length > 0) {
-          rankingHint.textContent = `Tips: Välj bland ${opts.length} namn från ranking 2026 (${RANKING_CATEGORIES.join(' / ')}) eller skriv fritt. Placering & viktklass fylls i automatiskt om de är tomma.`;
+          rankingHint.textContent = `Tips: Välj bland ${opts.length} namn från ranking 2026 (${RANKING_CATEGORIES.join(' / ')}) eller skriv fritt. Placering & viktklass fylls i automatiskt.`;
         }
       } catch (_) {}
     }
