@@ -638,6 +638,12 @@
       </div>
 
       <div class="form-grid">
+        <div class="field full">
+          <label for="f-namn">Namn (utövare) <span class="req">*</span></label>
+          <input type="text" id="f-namn" data-key="namn" list="ranking-athletes-list" autocomplete="off" required placeholder="Förnamn Efternamn (välj ur ranking eller skriv fritt)">
+          <datalist id="ranking-athletes-list"></datalist>
+          <span id="ranking-hint" style="font-size:0.75rem;color:var(--muted);"></span>
+        </div>
         <div class="field">
           <label for="f-placering">Placering Ranking 2026 (valfritt)</label>
           <select id="f-placering" data-key="placering_sm2026">
@@ -652,12 +658,6 @@
         <div class="field">
           <label for="f-sm-vikt">I viktklass (Ranking 2026, valfritt)</label>
           <input type="text" id="f-sm-vikt" data-key="sm_viktklass" placeholder="t.ex. Herrar -45 kg">
-        </div>
-        <div class="field">
-          <label for="f-namn">Namn (utövare) <span class="req">*</span></label>
-          <input type="text" id="f-namn" data-key="namn" list="ranking-athletes-list" autocomplete="off" required placeholder="Förnamn Efternamn (välj ur ranking eller skriv fritt)">
-          <datalist id="ranking-athletes-list"></datalist>
-          <span id="ranking-hint" style="font-size:0.75rem;color:var(--muted);"></span>
         </div>
         <div class="field">
           <label for="f-fodelsear">Födelseår <span class="req">*</span></label>
@@ -1316,12 +1316,12 @@
     function resetFormForNew(keepEmail) {
       editingSubmissionId = null;
       const keepEpost = keepEmail && currentUser && currentUser.email ? currentUser.email : '';
-      const prevCoachNamn = document.getElementById('f-coach-namn') ? document.getElementById('f-coach-namn').value : '';
+      const prevCoachNamn = document.getElementById('f-coach') ? document.getElementById('f-coach').value : '';
       const prevCoachEpost = document.getElementById('f-coach-epost') ? document.getElementById('f-coach-epost').value : '';
       fillFormPayload({});
       const ep = document.getElementById('f-epost');
       if (ep && keepEpost) ep.value = keepEpost;
-      const cn = document.getElementById('f-coach-namn');
+      const cn = document.getElementById('f-coach');
       if (cn && prevCoachNamn && keepEmail) cn.value = prevCoachNamn;
       const ce = document.getElementById('f-coach-epost');
       if (ce && prevCoachEpost && keepEmail) ce.value = prevCoachEpost;
@@ -1415,26 +1415,75 @@
       });
     }
 
+    const rankingByName = new Map();
+
+    function cleanWeightClass(wc) {
+      return String(wc || '').replace(/\s*\(\d+\)\s*$/, '').trim();
+    }
+
+    function applyRankingAutofillIfEmpty() {
+      const namnEl = document.getElementById('f-namn');
+      if (!namnEl) return;
+      const key = namnEl.value.trim().toLowerCase();
+      if (!key) return;
+      const row = rankingByName.get(key);
+      if (!row) return;
+
+      const placEl = document.getElementById('f-placering');
+      if (placEl && !placEl.value && row.place) {
+        let candidate = '';
+        if (row.place === 1) candidate = '1:a';
+        else if (row.place === 2) candidate = '2:a';
+        else if (row.place === 3) candidate = '3:a';
+        else candidate = 'Ej placerad';
+        const hasOpt = Array.from(placEl.options).some(o => o.value === candidate);
+        if (hasOpt) placEl.value = candidate;
+      }
+
+      const cleanedWc = cleanWeightClass(row.weight_class);
+      const smViktEl = document.getElementById('f-sm-vikt');
+      if (smViktEl && !smViktEl.value.trim() && cleanedWc) {
+        smViktEl.value = cleanedWc;
+      }
+
+      const onskadEl = document.getElementById('f-onskad-vikt');
+      if (onskadEl && !onskadEl.value && cleanedWc) {
+        const hasWcOpt = Array.from(onskadEl.options).some(o => o.value === cleanedWc);
+        if (hasWcOpt) onskadEl.value = cleanedWc;
+      }
+    }
+
+    const namnInputEl = document.getElementById('f-namn');
+    if (namnInputEl) {
+      namnInputEl.addEventListener('change', applyRankingAutofillIfEmpty);
+      namnInputEl.addEventListener('input', () => {
+        if (rankingByName.has(namnInputEl.value.trim().toLowerCase())) {
+          applyRankingAutofillIfEmpty();
+        }
+      });
+    }
+
     async function loadRankingAutofill() {
       if (rankingLoaded || !currentUser || !rankingDatalist || !RANKING_CATEGORIES.length) return;
       try {
         const { data, error } = await sb.rpc('get_ranking_autocomplete', { p_categories: RANKING_CATEGORIES });
         if (error || !Array.isArray(data)) return;
-        const seen = new Set();
+        rankingByName.clear();
         const opts = [];
         data.forEach(r => {
           const name = (r && r.name ? String(r.name) : '').trim();
           if (!name) return;
           const key = name.toLowerCase();
-          if (seen.has(key)) return;
-          seen.add(key);
-          const meta = [r.weight_class, r.place ? (r.place + ':a') : '', r.category].filter(Boolean).join(' · ');
+          if (rankingByName.has(key)) return;
+          rankingByName.set(key, r);
+          const wcClean = cleanWeightClass(r.weight_class);
+          const meta = [wcClean, r.place ? (r.place + ':a') : '', r.category].filter(Boolean).join(' · ');
           opts.push(`<option value="${esc(name)}" label="${esc(meta)}"></option>`);
         });
         rankingDatalist.innerHTML = opts.join('');
         rankingLoaded = true;
         if (rankingHint && opts.length > 0) {
-          rankingHint.textContent = `Tips: Välj bland ${opts.length} namn från ranking 2026 (${RANKING_CATEGORIES.join(' / ')}) eller skriv fritt.`;
+          rankingHint.textContent = `Tips: Välj bland ${opts.length} namn från ranking 2026 (${RANKING_CATEGORIES.join(' / ')}) eller skriv fritt. Placering & viktklass fylls i automatiskt om de är tomma.`;
         }
       } catch (_) {}
     }
