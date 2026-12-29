@@ -447,6 +447,49 @@
       .comp-row select, .comp-row select.comp-medal-sel { min-width: 0; width: 100%; }
       .comp-row-hdr { display: none; }
     }
+  
+    .my-sub-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .my-sub-item.editing {
+      border-color: #004b8d;
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(0, 75, 141, 0.12);
+    }
+    .my-sub-info { min-width: 180px; }
+    .my-sub-meta { font-size: 0.8rem; color: var(--muted); margin-top: 0.12rem; }
+    .my-sub-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .btn-danger-outline {
+      background: #fff;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+    .edit-banner {
+      display: none;
+      margin-bottom: 0.9rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.86rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .edit-banner.show { display: flex; }
   </style>
   <link rel="stylesheet" href="/assets/hero-banners.css?v=3">
 </head>
@@ -528,6 +571,7 @@
 
     <!-- Registration Form -->
     <form id="kadett-form" class="card">
+      <div id="edit-mode-bar" class="edit-banner"><span id="edit-mode-text"></span><button type="button" id="btn-cancel-edit" class="btn btn-secondary" style="padding:0.25rem 0.65rem;font-size:0.8rem;">Avbryt / Ny anmälan</button></div>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;border-bottom:2px solid var(--stu-blue-soft);padding-bottom:0.45rem;">
         <h2 style="margin:0;border:none;padding:0;"><span class="step-num">1</span> Uppgifter om utövare</h2>
         <span id="form-status-pill" class="status-pill draft hidden">Utkast</span>
@@ -548,7 +592,9 @@
         </div>
         <div class="field">
           <label for="f-namn">Namn (utövare) <span class="req">*</span></label>
-          <input type="text" id="f-namn" data-key="namn" required placeholder="Förnamn Efternamn">
+          <input type="text" id="f-namn" data-key="namn" list="ranking-athletes-list" autocomplete="off" required placeholder="Förnamn Efternamn (välj ur ranking eller skriv fritt)">
+          <datalist id="ranking-athletes-list"></datalist>
+          <span id="ranking-hint" style="font-size:0.75rem;color:var(--muted);"></span>
         </div>
         <div class="field">
           <label for="f-fodelsear">Födelseår <span class="req">*</span></label>
@@ -886,15 +932,15 @@
       <div class="comp-list" style="margin-bottom:1rem;">
         <label class="comp-item" style="background:#eef4fb;border-color:#bfd3ea;">
           <input type="checkbox" id="f-bekrafta" data-key="bekraftad">
-          <span>Jag (utövare/vårdnadshavare) har tagit del av uttagningskriterierna inför Senior-VM 2027 och bekräftar att uppgifterna stämmer.</span>
+          <span>Jag (utövare/vårdnadshavare/coach) har tagit del av uttagningskriterierna inför Senior-VM 2027 och bekräftar att uppgifterna stämmer.</span>
         </label>
         <label class="comp-item" style="background:#eef4fb;border-color:#bfd3ea;">
           <input type="checkbox" id="f-bekrafta-kostnad" data-key="bekraftad_kostnad">
-          <span>Jag (utövare/vårdnadshavare) är medveten om att jag <strong>betalar allt själv</strong> (samtliga kostnader för resa, boende, anmälningsavgifter m.m.).</span>
+          <span>Jag (utövare/vårdnadshavare/coach) är medveten om att jag <strong>betalar allt själv</strong> (samtliga kostnader för resa, boende, anmälningsavgifter m.m.).</span>
         </label>
         <label class="comp-item" style="background:#eef4fb;border-color:#bfd3ea;">
           <input type="checkbox" id="f-bekrafta-coach" data-key="bekraftad_coach">
-          <span>Jag (utövare/vårdnadshavare) är medveten om att <strong>enbart coacher från landslagsledningen tillåts coacha</strong> under mästerskapet.</span>
+          <span>Jag (utövare/vårdnadshavare/coach) är medveten om att <strong>enbart coacher från landslagsledningen tillåts coacha</strong> under mästerskapet.</span>
         </label>
       </div>
 
@@ -907,6 +953,19 @@
       </div>
       <div id="form-msg" class="msg"></div>
     </form>
+
+
+    <!-- Mina anmälningar (synlig för inloggade användare, stödjer flera anmälningar t.ex. coach med flera elever) -->
+    <section id="my-subs-panel" class="card hidden">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
+        <h2 style="margin:0;border:none;padding:0;">Dina anmälningar till detta event (<span id="my-sub-count">0</span>)</h2>
+        <button type="button" id="btn-new-sub" class="btn btn-primary">+ Ny anmälan</button>
+      </div>
+      <p id="my-subs-note" style="font-size:0.86rem;color:var(--muted);margin:0 0 0.7rem;">
+        Du (t.ex. som coach eller vårdnadshavare) kan lägga till flera utövare till samma event. Välj en nedan för att redigera eller radera fram tills anmälan stängs.
+      </p>
+      <div id="my-subs-list" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+    </section>
 
     <!-- Staff View: Only visible to Landslagsledning, STU personal, or SuperAdmin -->
     <section id="staff-panel" class="card hidden">
@@ -1006,6 +1065,23 @@
     const staffPanel = document.getElementById('staff-panel');
     const subsTbody = document.getElementById('subs-tbody');
     const subCount = document.getElementById('sub-count');
+    const RANKING_CATEGORIES = ["Seniorer"];
+    const PROJECT_REF = 'herpjzolhsbeuirhyhqx';
+    const AUTH_STORAGE_KEY = 'sb-' + PROJECT_REF + '-auth-token';
+    const mySubsPanel = document.getElementById('my-subs-panel');
+    const mySubCount = document.getElementById('my-sub-count');
+    const mySubsList = document.getElementById('my-subs-list');
+    const mySubsNote = document.getElementById('my-subs-note');
+    const btnNewSub = document.getElementById('btn-new-sub');
+    const editModeBar = document.getElementById('edit-mode-bar');
+    const editModeText = document.getElementById('edit-mode-text');
+    const btnCancelEdit = document.getElementById('btn-cancel-edit');
+    const rankingDatalist = document.getElementById('ranking-athletes-list');
+    const rankingHint = document.getElementById('ranking-hint');
+    let mySubmissions = [];
+    let rankingLoaded = false;
+    let isRefreshingSession = false;
+    let pendingRefresh = false;
 
     let currentUser = null;
     let userRole = 'Public';
@@ -1135,56 +1211,238 @@
       }
     }
 
+    function isStaffUser() {
+      return userRole === 'SuperAdmin' || userRole === 'Admin' || userGroup === 'Landslagsledning' || userGroup === 'STU personal';
+    }
+
     function isEditingAllowedForUser() {
       if (!currentUser) return false;
-      if (userRole === 'SuperAdmin' || userGroup === 'Landslagsledning' || userGroup === 'STU personal') return true;
+      if (isStaffUser()) return true;
       if (formState === 'closed') return false;
-      if (formState === 'edit_only') return hasExistingSubmission;
+      if (formState === 'edit_only') return Boolean(editingSubmissionId);
       return true;
+    }
+
+    function canCreateNewSubmission() {
+      if (!currentUser) return false;
+      if (isStaffUser()) return true;
+      return formState === 'open';
+    }
+
+    function canModifyExistingSubmission() {
+      if (!currentUser) return false;
+      if (isStaffUser()) return true;
+      return formState === 'open' || formState === 'edit_only';
     }
 
     const EDIT_ID_PARAM = new URLSearchParams(window.location.search).get('edit_id') || '';
     let editingSubmissionId = null;
 
-    async function loadMySubmission() {
-      if (!currentUser) return;
-      let query = sb.from('anmalningar').select('*').eq('form_slug', FORM_SLUG);
-      const staffEditMode = Boolean(EDIT_ID_PARAM) && canViewAllSubmissions();
-      if (staffEditMode) {
-        query = query.eq('id', EDIT_ID_PARAM);
+    function updateEditModeBar(row) {
+      if (!editModeBar || !editModeText) return;
+      if (row) {
+        const pName = (row.payload && row.payload.namn) || row.user_email || row.id;
+        editModeText.innerHTML = `Redigerar befintlig anmälan för <strong>${esc(pName)}</strong>`;
+        editModeBar.classList.add('show');
       } else {
-        query = query.eq('user_id', currentUser.id);
+        editModeBar.classList.remove('show');
+        editModeText.textContent = '';
       }
-      const { data, error } = await query.maybeSingle();
+    }
 
+    function resetFormForNew(keepEmail) {
+      editingSubmissionId = null;
+      const keepEpost = keepEmail && currentUser && currentUser.email ? currentUser.email : '';
+      const prevCoachNamn = document.getElementById('f-coach-namn') ? document.getElementById('f-coach-namn').value : '';
+      const prevCoachEpost = document.getElementById('f-coach-epost') ? document.getElementById('f-coach-epost').value : '';
+      fillFormPayload({});
+      const ep = document.getElementById('f-epost');
+      if (ep && keepEpost) ep.value = keepEpost;
+      const cn = document.getElementById('f-coach-namn');
+      if (cn && prevCoachNamn && keepEmail) cn.value = prevCoachNamn;
+      const ce = document.getElementById('f-coach-epost');
+      if (ce && prevCoachEpost && keepEmail) ce.value = prevCoachEpost;
+      statusPill.classList.add('hidden');
+      lastSavedEl.textContent = canCreateNewSubmission() ? 'Ny anmälan (ej sparad ännu).' : 'Anmälan är stängd.';
+      updateEditModeBar(null);
+      setFormEditable(isEditingAllowedForUser());
+      renderMySubmissions();
+    }
+
+    function selectSubmissionToEdit(row, scrollToTop) {
+      if (!row) return;
+      editingSubmissionId = row.id;
+      fillFormPayload(row.payload);
+      statusPill.classList.remove('hidden', 'draft', 'submitted');
+      statusPill.classList.add(row.status === 'inskickad' ? 'submitted' : 'draft');
+      statusPill.textContent = row.status === 'inskickad' ? 'Inskickad' : 'Utkast';
+      lastSavedEl.textContent = `Senast sparad: ${fmtTime(row.updated_at)}`;
+      updateEditModeBar(row);
+      setFormEditable(isEditingAllowedForUser());
+      renderMySubmissions();
+      if (scrollToTop) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function deleteSubmission(row) {
+      if (!row || !currentUser || !canModifyExistingSubmission()) return;
+      const pName = (row.payload && row.payload.namn) || row.user_email || 'denna anmälan';
+      if (!window.confirm(`Vill du verkligen radera anmälan för "${pName}"? Det går inte att ångra.`)) return;
+      showMsg(formMsg, '', '');
+      const { error } = await sb.from('anmalningar').delete().eq('id', row.id);
       if (error) {
-        showMsg(formMsg, 'Kunde inte hämta sparad anmälan: ' + error.message, 'err');
+        showMsg(formMsg, 'Kunde inte radera: ' + error.message, 'err');
         return;
       }
-      hasExistingSubmission = Boolean(data);
-      if (data) {
-        editingSubmissionId = staffEditMode ? data.id : null;
-        if (staffEditMode) {
-          const pName = (data.payload && data.payload.namn) || data.user_email || data.id;
-          authBarText.innerHTML = `<strong>Adminläge:</strong> Redigerar inlämnat svar för <strong>${esc(pName)}</strong> (${esc(data.user_email || '')}) &middot; Inloggad som ${esc(currentUser.email)}.`;
-        }
-        fillFormPayload(data.payload);
-        statusPill.classList.remove('hidden', 'draft', 'submitted');
-        statusPill.classList.add(data.status === 'inskickad' ? 'submitted' : 'draft');
-        statusPill.textContent = data.status === 'inskickad' ? 'Inskickad' : 'Utkast';
-        lastSavedEl.textContent = `Senast sparad: ${fmtTime(data.updated_at)}`;
-      } else {
-        // Pre-fill email from account
-        const ep = document.getElementById('f-epost');
-        if (ep && !ep.value && currentUser.email) ep.value = currentUser.email;
-        statusPill.classList.add('hidden');
-        lastSavedEl.textContent = 'Ingen anmälan sparad ännu.';
+      showMsg(formMsg, `Anmälan för "${pName}" har raderats.`, 'ok');
+      const wasEditing = editingSubmissionId === row.id;
+      await loadMySubmissions(wasEditing ? 'reset' : 'keep');
+      if (canViewAllSubmissions()) await loadAllSubmissions();
+    }
+
+    function renderMySubmissions() {
+      if (!mySubsPanel || !mySubsList || !mySubCount) return;
+      if (!currentUser) {
+        mySubsPanel.classList.add('hidden');
+        return;
       }
-      setFormEditable(isEditingAllowedForUser());
+      mySubsPanel.classList.remove('hidden');
+      mySubCount.textContent = String(mySubmissions.length);
+      if (btnNewSub) btnNewSub.disabled = !canCreateNewSubmission();
+      const canMod = canModifyExistingSubmission();
+      if (mySubsNote) {
+        mySubsNote.textContent = canMod
+          ? 'Du (t.ex. som coach eller vårdnadshavare) kan lägga till flera utövare till samma event. Välj en nedan för att redigera eller radera fram tills anmälan stängs.'
+          : 'Anmälan är stängd – du kan se dina inlämnade anmälningar men inte längre ändra eller radera dem.';
+      }
+      if (mySubmissions.length === 0) {
+        mySubsList.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);">Du har inga sparade anmälningar till detta event ännu.</div>';
+        return;
+      }
+      mySubsList.innerHTML = mySubmissions.map(row => {
+        const p = row.payload || {};
+        const name = p.namn || '(Namnlös anmälan)';
+        const weight = p.onskad_viktklass || p.sm_viktklass || '—';
+        const comps = Array.isArray(p.tavlingar) ? p.tavlingar.length : 0;
+        const badge = row.status === 'inskickad'
+          ? '<span class="status-pill submitted">Inskickad</span>'
+          : '<span class="status-pill draft">Utkast</span>';
+        const isEditing = editingSubmissionId === row.id;
+        return `<div class="my-sub-item${isEditing ? ' editing' : ''}">
+          <div class="my-sub-info">
+            <div><strong>${esc(name)}</strong> ${badge}</div>
+            <div class="my-sub-meta">Viktklass: ${esc(weight)} &middot; ${comps} tävlingar &middot; Uppdaterad ${fmtTime(row.updated_at)}</div>
+          </div>
+          <div class="my-sub-actions">
+            <button type="button" class="btn btn-secondary" data-edit-id="${esc(row.id)}"${canMod ? '' : ' disabled'} style="padding:0.35rem 0.7rem;font-size:0.82rem;">${isEditing ? 'Redigeras nu' : 'Redigera'}</button>
+            <button type="button" class="btn btn-danger-outline" data-del-id="${esc(row.id)}"${canMod ? '' : ' disabled'} style="padding:0.35rem 0.7rem;font-size:0.82rem;">Radera</button>
+          </div>
+        </div>`;
+      }).join('');
+      mySubsList.querySelectorAll('[data-edit-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const row = mySubmissions.find(r => r.id === btn.dataset.editId);
+          if (row) selectSubmissionToEdit(row, true);
+        });
+      });
+      mySubsList.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const row = mySubmissions.find(r => r.id === btn.dataset.delId);
+          if (row) deleteSubmission(row);
+        });
+      });
+    }
+
+    async function loadRankingAutofill() {
+      if (rankingLoaded || !currentUser || !rankingDatalist || !RANKING_CATEGORIES.length) return;
+      try {
+        const { data, error } = await sb.rpc('get_ranking_autocomplete', { p_categories: RANKING_CATEGORIES });
+        if (error || !Array.isArray(data)) return;
+        const seen = new Set();
+        const opts = [];
+        data.forEach(r => {
+          const name = (r && r.name ? String(r.name) : '').trim();
+          if (!name) return;
+          const key = name.toLowerCase();
+          if (seen.has(key)) return;
+          seen.add(key);
+          const meta = [r.weight_class, r.place ? (r.place + ':a') : '', r.category].filter(Boolean).join(' · ');
+          opts.push(`<option value="${esc(name)}" label="${esc(meta)}"></option>`);
+        });
+        rankingDatalist.innerHTML = opts.join('');
+        rankingLoaded = true;
+        if (rankingHint && opts.length > 0) {
+          rankingHint.textContent = `Tips: Välj bland ${opts.length} namn från ranking 2026 (${RANKING_CATEGORIES.join(' / ')}) eller skriv fritt.`;
+        }
+      } catch (_) {}
+    }
+
+    async function loadMySubmissions(mode = 'auto') {
+      if (!currentUser) return;
+      const staffEditMode = Boolean(EDIT_ID_PARAM) && canViewAllSubmissions();
+      if (staffEditMode && mode === 'auto') {
+        const { data: editRow, error: editErr } = await sb
+          .from('anmalningar')
+          .select('*')
+          .eq('form_slug', FORM_SLUG)
+          .eq('id', EDIT_ID_PARAM)
+          .maybeSingle();
+        if (!editErr && editRow) {
+          const pName = (editRow.payload && editRow.payload.namn) || editRow.user_email || editRow.id;
+          authBarText.innerHTML = `<strong>Adminläge:</strong> Redigerar inlämnat svar för <strong>${esc(pName)}</strong> (${esc(editRow.user_email || '')}) &middot; Inloggad som ${esc(currentUser.email)}.`;
+          const { data: mine } = await sb
+            .from('anmalningar')
+            .select('*')
+            .eq('form_slug', FORM_SLUG)
+            .eq('user_id', currentUser.id)
+            .order('updated_at', { ascending: false });
+          mySubmissions = mine || [];
+          hasExistingSubmission = mySubmissions.length > 0;
+          selectSubmissionToEdit(editRow, false);
+          return;
+        }
+      }
+
+      const { data, error } = await sb
+        .from('anmalningar')
+        .select('*')
+        .eq('form_slug', FORM_SLUG)
+        .eq('user_id', currentUser.id)
+        .order('updated_at', { ascending: false });
+
+      if (error) {
+        showMsg(formMsg, 'Kunde inte hämta sparade anmälningar: ' + error.message, 'err');
+        return;
+      }
+      mySubmissions = data || [];
+      hasExistingSubmission = mySubmissions.length > 0;
+
+      if (mode === 'reset') {
+        resetFormForNew(true);
+        return;
+      }
+      if (mode === 'keep' && editingSubmissionId) {
+        const still = mySubmissions.find(r => r.id === editingSubmissionId);
+        if (still) {
+          selectSubmissionToEdit(still, false);
+          return;
+        }
+      }
+      if (mySubmissions.length > 0 && mode === 'auto') {
+        selectSubmissionToEdit(mySubmissions[0], false);
+      } else if (mySubmissions.length === 0) {
+        resetFormForNew(true);
+      } else {
+        setFormEditable(isEditingAllowedForUser());
+        renderMySubmissions();
+      }
     }
 
     async function saveSubmission(status) {
       if (!currentUser) return;
+      if (!isEditingAllowedForUser()) {
+        showMsg(formMsg, 'Formuläret är stängt för redigering.', 'err');
+        return;
+      }
       if (status === 'inskickad') {
         if (!formEl.reportValidity()) return;
         const c1 = document.getElementById('f-bekrafta').checked;
@@ -1212,40 +1470,43 @@
             .single()
         : await sb
             .from('anmalningar')
-            .upsert({
+            .insert({
               form_slug: FORM_SLUG,
               user_id: currentUser.id,
               user_email: currentUser.email || '',
               status,
               payload,
               updated_at: new Date().toISOString()
-            }, { onConflict: 'form_slug,user_id' })
+            })
             .select()
             .single();
       const { data, error } = saveRes;
 
-      btnSaveDraft.disabled = false;
-      btnSubmitForm.disabled = false;
+      setFormEditable(isEditingAllowedForUser());
       if (error) {
         showMsg(formMsg, 'Kunde inte spara: ' + error.message, 'err');
         return;
       }
+      editingSubmissionId = data.id;
+      hasExistingSubmission = true;
       statusPill.classList.remove('hidden', 'draft', 'submitted');
       statusPill.classList.add(status === 'inskickad' ? 'submitted' : 'draft');
       statusPill.textContent = status === 'inskickad' ? 'Inskickad' : 'Utkast';
       lastSavedEl.textContent = `Senast sparad: ${fmtTime(data.updated_at)}`;
+      updateEditModeBar(data);
       showMsg(
         formMsg,
         status === 'inskickad'
-          ? 'Tack! Din intresseanmälan är inskickad. Du kan logga in igen när som helst för att uppdatera resultat eller uppgifter.'
+          ? 'Tack! Anmälan är inskickad. Du kan redigera, radera eller lägga till fler utövare nedan fram tills anmälan stängs.'
           : 'Utkast sparat! Kom tillbaka och skicka in när du är redo.',
         'ok'
       );
+      await loadMySubmissions('keep');
       if (canViewAllSubmissions()) await loadAllSubmissions();
     }
 
     function canViewAllSubmissions() {
-      return userRole === 'SuperAdmin' || userGroup === 'Landslagsledning' || userGroup === 'STU personal';
+      return isStaffUser();
     }
 
     async function loadAllSubmissions() {
@@ -1308,40 +1569,92 @@
       URL.revokeObjectURL(url);
     }
 
+    async function recoverSessionFromStorage() {
+      try {
+        const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        const s = (parsed && parsed.currentSession) ? parsed.currentSession : parsed;
+        if (!s || !s.refresh_token) return null;
+        const { data, error } = await sb.auth.refreshSession({ refresh_token: s.refresh_token });
+        if (error || !data || !data.session) return null;
+        return data.session;
+      } catch (_) {
+        return null;
+      }
+    }
+
     async function refreshSession() {
-      const { data: { session } } = await sb.auth.getSession();
-      currentUser = session ? session.user : null;
-      if (!currentUser) {
-        userRole = 'Public';
-        userGroup = 'Atleter';
-        authBar.classList.remove('unlocked');
-        authBarText.innerHTML = '<strong>Läsläge:</strong> Logga in med <strong>Google</strong> (skapar konto automatiskt första gången) eller e-post för att fylla i och skicka in din intresseanmälan.';
-        btnGoogle.classList.remove('hidden');
-        btnOpenEmail.classList.remove('hidden');
-        btnSignOut.classList.add('hidden');
-        setFormEditable(false);
-        statusPill.classList.add('hidden');
-        staffPanel.classList.add('hidden');
-        lastSavedEl.textContent = 'Logga in för att redigera och skicka in.';
+      if (isRefreshingSession) {
+        pendingRefresh = true;
         return;
       }
+      isRefreshingSession = true;
+      try {
+        let { data: { session } } = await sb.auth.getSession();
+        if (!session) {
+          session = await recoverSessionFromStorage();
+        }
+        currentUser = session ? session.user : null;
+        if (!currentUser) {
+          userRole = 'Public';
+          userGroup = 'Atleter';
+          mySubmissions = [];
+          editingSubmissionId = null;
+          rankingLoaded = false;
+          authBar.classList.remove('unlocked');
+          authBarText.innerHTML = '<strong>Läsläge:</strong> Logga in med <strong>Google</strong> (skapar konto automatiskt första gången) eller e-post för att fylla i och skicka in din intresseanmälan.';
+          btnGoogle.classList.remove('hidden');
+          btnOpenEmail.classList.remove('hidden');
+          btnSignOut.classList.add('hidden');
+          updateEditModeBar(null);
+          setFormEditable(false);
+          statusPill.classList.add('hidden');
+          if (mySubsPanel) mySubsPanel.classList.add('hidden');
+          staffPanel.classList.add('hidden');
+          lastSavedEl.textContent = 'Logga in för att redigera och skicka in.';
+          return;
+        }
 
-      // Ensure external form signups automatically get FormulärEditorExtern / Atleter
-      const { data: regData } = await sb.rpc('register_form_user');
-      if (regData && regData.length > 0) {
-        userRole = regData[0].role || 'FormulärEditorExtern';
-        userGroup = regData[0].org_group || 'Atleter';
+        // Ensure external form signups automatically get FormulärEditorExtern / Atleter
+        const { data: regData } = await sb.rpc('register_form_user');
+        if (regData && regData.length > 0) {
+          userRole = regData[0].role || 'FormulärEditorExtern';
+          userGroup = regData[0].org_group || 'Atleter';
+        }
+
+        authBar.classList.add('unlocked');
+        authBarText.innerHTML = `<strong>Inloggad som ${esc(currentUser.email)}</strong> (${esc(userGroup)} &middot; ${esc(userRole)}) – du kan nu fylla i och spara din anmälan.`;
+        btnGoogle.classList.add('hidden');
+        btnOpenEmail.classList.add('hidden');
+        btnSignOut.classList.remove('hidden');
+        await loadFormState();
+        await loadMySubmissions('auto');
+        await loadAllSubmissions();
+        loadRankingAutofill();
+      } finally {
+        isRefreshingSession = false;
+        if (pendingRefresh) {
+          pendingRefresh = false;
+          refreshSession();
+        }
       }
-
-      authBar.classList.add('unlocked');
-      authBarText.innerHTML = `<strong>Inloggad som ${esc(currentUser.email)}</strong> (${esc(userGroup)} &middot; ${esc(userRole)}) – du kan nu fylla i och spara din anmälan.`;
-      btnGoogle.classList.add('hidden');
-      btnOpenEmail.classList.add('hidden');
-      btnSignOut.classList.remove('hidden');
-      await loadFormState();
-      await loadMySubmission();
-      await loadAllSubmissions();
     }
+
+    if (btnNewSub) {
+      btnNewSub.addEventListener('click', () => {
+        showMsg(formMsg, '', '');
+        resetFormForNew(true);
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    if (btnCancelEdit) {
+      btnCancelEdit.addEventListener('click', () => {
+        showMsg(formMsg, '', '');
+        resetFormForNew(true);
+      });
+    }
+    window.addEventListener('stu:auth-refreshed', () => refreshSession());
 
     btnSaveDraft.addEventListener('click', () => saveSubmission('utkast'));
     formEl.addEventListener('submit', (e) => {
@@ -1445,7 +1758,7 @@
   })();
   </script>
   <script src="/assets/faq-widget.js?v=3" defer></script>
-  <script src="https://stu-kyorugi.github.io/assets/nav-menu.js?v=1" defer></script>
+  <script src="https://stu-kyorugi.github.io/assets/nav-menu.js?v=2" defer></script>
   <script src="/assets/hero-banners.js?v=1" defer></script>
 </body>
 </html>

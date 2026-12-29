@@ -142,6 +142,9 @@
         data.expires_at = Math.floor(Date.now() / 1000) + Number(data.expires_in);
       }
       localStorage.setItem(AUTH_KEY, JSON.stringify(data));
+      try {
+        window.dispatchEvent(new CustomEvent('stu:auth-refreshed', { detail: data }));
+      } catch (_) {}
       return data;
     } catch (e) {
       return null;

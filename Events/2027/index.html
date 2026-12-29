@@ -248,6 +248,40 @@
     .b-age { background: #e0e7ff; color: #3730a3; }
 
     .acc-body { padding: 1rem 1.25rem 1.25rem; }
+    .ch-forms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      align-items: center;
+    }
+    .ch-form-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--stu-navy, #002b5c);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ch-form-link:hover {
+      background: #eff6ff;
+      border-color: #004b8d;
+    }
+    .ch-form-state {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+    }
+    .ch-form-state.open { background: #dcfce7; color: #166534; }
+    .ch-form-state.edit_only { background: #fef3c7; color: #92400e; }
+    .ch-form-state.closed { background: #f1f5f9; color: #475569; }
     .info-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -642,6 +676,42 @@
               </tr>`;
           }).join('');
 
+          const CHAMP_FORMS = {
+            'kadett-vm-2027': [
+              { label: '1:a & 2:a (Ranking 2026)', url: '/Anmälan/2027/kadett-vm-1-2.html', slug: 'kadett-vm-2027-top2' },
+              { label: 'Allmän intresseanmälan', url: '/Anmälan/2027/kadett-vm-allman.html', slug: 'kadett-vm-2027-allman' }
+            ],
+            'senior-vm-2027': [
+              { label: '1:a & 2:a (Ranking 2026)', url: '/Anmälan/2027/senior-vm-1-2.html', slug: 'senior-vm-2027-top2' },
+              { label: 'Allmän intresseanmälan', url: '/Anmälan/2027/senior-vm-allman.html', slug: 'senior-vm-2027-allman' }
+            ],
+            'junior-em-2027': [
+              { label: '1:a & 2:a (Ranking 2026)', url: '/Anmälan/2027/junior-em-1-2.html', slug: 'junior-em-2027-top2' },
+              { label: 'Allmän intresseanmälan', url: '/Anmälan/2027/junior-em-allman.html', slug: 'junior-em-2027-allman' }
+            ],
+            'u21-em-2027': [
+              { label: '1:a & 2:a (Ranking 2026)', url: '/Anmälan/2027/u21-em-1-2.html', slug: 'u21-em-2027-top2' },
+              { label: 'Allmän intresseanmälan', url: '/Anmälan/2027/u21-em-allman.html', slug: 'u21-em-2027-allman' }
+            ],
+            'u21-vm-2027': [
+              { label: '1:a & 2:a (Ranking 2026)', url: '/Anmälan/2027/u21-vm-1-2.html', slug: 'u21-vm-2027-top2' },
+              { label: 'Allmän intresseanmälan', url: '/Anmälan/2027/u21-vm-allman.html', slug: 'u21-vm-2027-allman' }
+            ],
+            'kadett-em-2027': [
+              { label: '1:a & 2:a (Ranking 2026)', url: '/Anmälan/2027/kadett-em-1-2.html', slug: 'kadett-em-2027-top2' },
+              { label: 'Allmän intresseanmälan', url: '/Anmälan/2027/kadett-em-allman.html', slug: 'kadett-em-2027-allman' }
+            ]
+          };
+          const linkedForms = CHAMP_FORMS[ch.id] || [];
+          const formLinksHtml = linkedForms.length
+            ? `<div class="ch-forms"><span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Anmälan:</span>${linkedForms.map(f => {
+                const st = (window.__STU_FORM_STATES && window.__STU_FORM_STATES[f.slug]) || '';
+                const stLabel = st === 'open' ? 'Öppen' : st === 'edit_only' ? 'Endast redigering' : st === 'closed' ? 'Ej aktiv' : '';
+                const badge = stLabel ? `<span class="ch-form-state ${esc(st)}">${esc(stLabel)}</span>` : '';
+                return `<a class="ch-form-link" href="${esc(f.url)}">${esc(f.label)}${badge}</a>`;
+              }).join('')}</div>`
+            : '';
+
           return `
             <details class="champ-acc" data-id="${esc(ch.id)}"${isOpen ? ' open' : ''}>
               <summary>
@@ -664,12 +734,14 @@
                       <div class="info-box-text">
                         <strong>Cutoff:</strong> ${esc(ch.cutoff)} (${esc(ch.cutoffNote || '')})<br>
                         <strong>Kriterier:</strong> ${esc(ch.criteria)}
+                        ${formLinksHtml}
                       </div>
                       <img class="champ-banner" src="${esc(ch.bannerImage)}" alt="${esc(ch.title)}" loading="lazy">
                     </div>`
                   : `<div class="info-box">
                       <strong>Cutoff:</strong> ${esc(ch.cutoff)} (${esc(ch.cutoffNote || '')})<br>
                       <strong>Kriterier:</strong> ${esc(ch.criteria)}
+                      ${formLinksHtml}
                     </div>`
                 }
                 <div class="table-wrap">
@@ -725,12 +797,28 @@
         };
       }
 
-      fetch('./events-2027.json?t=' + Date.now())
-        .then(r => {
+      const formsPromise = fetch('https://herpjzolhsbeuirhyhqx.supabase.co/rest/v1/forms?select=slug,state', {
+        headers: {
+          apikey: 'sb_publishable_joBK4EOxHkbQ6hAZMe-p6w_f2Nddras',
+          'Accept-Profile': 'stu_landslag'
+        }
+      })
+        .then(r => (r.ok ? r.json() : []))
+        .then(rows => {
+          const map = {};
+          (Array.isArray(rows) ? rows : []).forEach(x => { if (x && x.slug) map[x.slug] = x.state; });
+          window.__STU_FORM_STATES = map;
+        })
+        .catch(() => { window.__STU_FORM_STATES = {}; });
+
+      Promise.all([
+        fetch('./events-2027.json?t=' + Date.now()).then(r => {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
-        })
-        .then(render)
+        }),
+        formsPromise
+      ])
+        .then(([data]) => render(data))
         .catch(err => {
           document.getElementById('last-verified').textContent = 'Kunde inte ladda data';
           document.getElementById('championships-list').innerHTML =
@@ -739,7 +827,7 @@
     })();
   </script>
   <script src="https://stu-kyorugi.github.io/assets/faq-widget.js?v=3" defer></script>
-  <script src="https://stu-kyorugi.github.io/assets/nav-menu.js?v=1" defer></script>
+  <script src="https://stu-kyorugi.github.io/assets/nav-menu.js?v=2" defer></script>
   <script src="/assets/hero-banners.js?v=1" defer></script>
 </body>
 </html>
