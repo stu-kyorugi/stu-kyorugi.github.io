@@ -30,6 +30,7 @@
         { label: 'Admin – Användare & Roller', url: `${ORIGIN}/Landslagsledning/Admin/`, role: 'admin' },
         { label: 'Admin – Formulärsvar', url: `${ORIGIN}/Landslagsledning/Admin/formular.html`, role: 'admin' },
         { label: 'Admin – Jobb & Status', url: `${ORIGIN}/Landslagsledning/Admin/jobb.html`, role: 'admin', jobTrigger: 'update-events-2027.yml' },
+        { label: 'Resultat – taekwondo.tv (Editor+)', url: `${ORIGIN}/Landslagsledning/Admin/jobb.html` },
         { label: 'Admin – FAQ', url: `${ORIGIN}/Landslagsledning/Admin/faq.html` },
       ]
     },
