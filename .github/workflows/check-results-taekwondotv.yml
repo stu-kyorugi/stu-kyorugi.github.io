@@ -1,0 +1,53 @@
+name: Kontroll av resultat på taekwondo.tv (Editor+)
+
+on:
+  schedule:
+    # Körs dagligen kl 06:37 UTC (07:37 CET / 08:37 CEST)
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+    inputs:
+      event_filter:
+        description: 'Valfritt: filtrera på tävlingsnamn (t.ex. Balkan Open)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  check-results:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checka ut repo
+        uses: actions/checkout@v4
+
+      - name: Kontrollera Secrets
+        id: check_secrets
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$FIRECRAWL_API_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::FIRECRAWL_API_KEY saknas i Repository Secrets. Hoppar över resultatkontroll."
+          elif [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SUPABASE_SERVICE_ROLE_KEY saknas i Repository Secrets. Lägg till den för att läsa formulärsvar och spara resultat i stu_landslag.event_results."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sätt upp Node.js
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Kör resultatkontroll mot taekwondo.tv (Firecrawl)
+        if: steps.check_secrets.outputs.configured == 'true'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_URL: 'https://herpjzolhsbeuirhyhqx.supabase.co'
+          CHECK_EVENT_FILTER: ${{ github.event.inputs.event_filter }}
+        run: node scripts/check_results_taekwondotv.mjs
