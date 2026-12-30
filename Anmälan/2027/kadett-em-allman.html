@@ -1501,6 +1501,8 @@
     }
 
     function resetFormForNew(keepEmail) {
+      clearLocalDraft();
+      lastSavedName = '';
       editingSubmissionId = null;
       const keepEpost = keepEmail && currentUser && currentUser.email ? currentUser.email : '';
       const prevCoachNamn = document.getElementById('f-coach') ? document.getElementById('f-coach').value : '';
@@ -1521,6 +1523,10 @@
 
     function selectSubmissionToEdit(row, scrollToTop) {
       if (!row) return;
+      if (scrollToTop) {
+        clearLocalDraft();
+        lastSavedName = '';
+      }
       editingSubmissionId = row.id;
       fillFormPayload(row.payload);
       statusPill.classList.remove('hidden', 'draft', 'submitted');
@@ -1658,12 +1664,140 @@
       }
     }
 
+    const LOCAL_DRAFT_KEY = 'stu_form_draft_' + FORM_SLUG;
+    let lastSavedName = '';
+    let restoringDraft = false;
+
+    function normWeightText(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/\s*\(\d+\)\s*$/, '')
+        .replace(/[–—−]/g, '-')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function matchWeightOption(selectEl, rawVal) {
+      if (!selectEl || !rawVal) return '';
+      const target = normWeightText(rawVal);
+      if (!target) return '';
+      const opts = Array.from(selectEl.options).filter(o => o.value);
+      // 1. Exakt (normaliserad) träff
+      let hit = opts.find(o => normWeightText(o.value) === target);
+      if (hit) return hit.value;
+      // 2. Utan "kg"
+      const targetNoKg = target.replace(/\s*kg\b/, '').trim();
+      hit = opts.find(o => normWeightText(o.value).replace(/\s*kg\b/, '').trim() === targetNoKg);
+      if (hit) return hit.value;
+      // 3. Om användaren bara skrev t.ex. "-58" eller "-58 kg" och det bara finns en unik match
+      const numHits = opts.filter(o => {
+        const nv = normWeightText(o.value).replace(/\s*kg\b/, '').trim();
+        return nv.endsWith(' ' + targetNoKg);
+      });
+      if (numHits.length === 1) return numHits[0].value;
+      return '';
+    }
+
+    function syncDesiredWeightIfEmpty() {
+      const smViktEl = document.getElementById('f-sm-vikt');
+      const onskadEl = document.getElementById('f-onskad-vikt');
+      if (!smViktEl || !onskadEl || onskadEl.value) return;
+      const matched = matchWeightOption(onskadEl, smViktEl.value);
+      if (matched) onskadEl.value = matched;
+    }
+
+    function saveLocalDraft() {
+      if (restoringDraft || !currentUser || EDIT_ID_PARAM) return;
+      try {
+        const payload = readFormPayload();
+        const draft = {
+          editingSubmissionId: editingSubmissionId || null,
+          payload,
+          savedAt: new Date().toISOString()
+        };
+        localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(draft));
+      } catch (_) {}
+    }
+
+    function readLocalDraft() {
+      if (EDIT_ID_PARAM) return null;
+      try {
+        const raw = localStorage.getItem(LOCAL_DRAFT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || !parsed.payload) return null;
+        return parsed;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearLocalDraft() {
+      try {
+        localStorage.removeItem(LOCAL_DRAFT_KEY);
+      } catch (_) {}
+    }
+
+    function resetFieldsForNewAthlete(newNameValue) {
+      const keepEpost = currentUser && currentUser.email ? currentUser.email : '';
+      const prevCoach = document.getElementById('f-coach') ? document.getElementById('f-coach').value : '';
+      const prevCoachEpost = document.getElementById('f-coach-epost') ? document.getElementById('f-coach-epost').value : '';
+      editingSubmissionId = null;
+      lastSavedName = '';
+      restoringDraft = true;
+      fillFormPayload({});
+      const namnEl = document.getElementById('f-namn');
+      if (namnEl) namnEl.value = newNameValue;
+      const ep = document.getElementById('f-epost');
+      if (ep && keepEpost) ep.value = keepEpost;
+      const cn = document.getElementById('f-coach');
+      if (cn && prevCoach) cn.value = prevCoach;
+      const ce = document.getElementById('f-coach-epost');
+      if (ce && prevCoachEpost) ce.value = prevCoachEpost;
+      restoringDraft = false;
+      statusPill.classList.add('hidden');
+      updateEditModeBar(null);
+      lastSavedEl.textContent = canCreateNewSubmission() ? 'Ny anmälan (ej sparad ännu).' : 'Anmälan är stängd.';
+      setFormEditable(isEditingAllowedForUser());
+      renderMySubmissions();
+    }
+
+    const smViktInputEl = document.getElementById('f-sm-vikt');
+    if (smViktInputEl) {
+      smViktInputEl.addEventListener('change', () => { syncDesiredWeightIfEmpty(); saveLocalDraft(); });
+      smViktInputEl.addEventListener('input', () => { syncDesiredWeightIfEmpty(); });
+    }
+
+    formEl.addEventListener('input', saveLocalDraft);
+    formEl.addEventListener('change', saveLocalDraft);
+
     const namnInputEl = document.getElementById('f-namn');
     if (namnInputEl) {
-      namnInputEl.addEventListener('change', applyRankingAutofill);
+      const handleNameChange = () => {
+        const raw = namnInputEl.value;
+        const key = raw.trim().toLowerCase();
+        if (lastSavedName && key && key !== lastSavedName) {
+          clearLocalDraft();
+          resetFieldsForNewAthlete(raw);
+          if (rankingByName.has(key)) applyRankingAutofill();
+          saveLocalDraft();
+          return;
+        }
+        if (!key || rankingByName.has(key)) {
+          applyRankingAutofill();
+        } else {
+          const warnEl = document.getElementById('ranking-redirect-warn');
+          if (warnEl) showMsg(warnEl, '', '');
+        }
+      };
+      namnInputEl.addEventListener('change', handleNameChange);
       namnInputEl.addEventListener('input', () => {
         const key = namnInputEl.value.trim().toLowerCase();
         if (!key || rankingByName.has(key)) {
+          if (lastSavedName && key && key !== lastSavedName && rankingByName.has(key)) {
+            clearLocalDraft();
+            resetFieldsForNewAthlete(namnInputEl.value);
+          }
           applyRankingAutofill();
         } else {
           const warnEl = document.getElementById('ranking-redirect-warn');
@@ -1748,6 +1882,31 @@
           return;
         }
       }
+      if (mode === 'auto') {
+        const localDraft = readLocalDraft();
+        if (localDraft && localDraft.payload) {
+          const matchRow = localDraft.editingSubmissionId
+            ? mySubmissions.find(r => r.id === localDraft.editingSubmissionId)
+            : null;
+          editingSubmissionId = matchRow ? matchRow.id : null;
+          restoringDraft = true;
+          fillFormPayload(localDraft.payload);
+          restoringDraft = false;
+          if (matchRow) {
+            statusPill.classList.remove('hidden', 'draft', 'submitted');
+            statusPill.classList.add(matchRow.status === 'inskickad' ? 'submitted' : 'draft');
+            statusPill.textContent = matchRow.status === 'inskickad' ? 'Inskickad' : 'Utkast';
+            updateEditModeBar(matchRow);
+          } else {
+            statusPill.classList.add('hidden');
+            updateEditModeBar(null);
+          }
+          lastSavedEl.textContent = `Osparade ändringar återställda från denna enhet (${fmtTime(localDraft.savedAt)}).`;
+          setFormEditable(isEditingAllowedForUser());
+          renderMySubmissions();
+          return;
+        }
+      }
       if (mySubmissions.length > 0 && mode === 'auto') {
         selectSubmissionToEdit(mySubmissions[0], false);
       } else if (mySubmissions.length === 0) {
@@ -1810,6 +1969,8 @@
       }
       editingSubmissionId = data.id;
       hasExistingSubmission = true;
+      clearLocalDraft();
+      lastSavedName = (payload && payload.namn ? String(payload.namn) : '').trim().toLowerCase();
       statusPill.classList.remove('hidden', 'draft', 'submitted');
       statusPill.classList.add(status === 'inskickad' ? 'submitted' : 'draft');
       statusPill.textContent = status === 'inskickad' ? 'Inskickad' : 'Utkast';
@@ -1992,6 +2153,8 @@
     });
 
     btnSignOut.addEventListener('click', async () => {
+      clearLocalDraft();
+      lastSavedName = '';
       await sb.auth.signOut();
       showMsg(formMsg, '', '');
       await refreshSession();
