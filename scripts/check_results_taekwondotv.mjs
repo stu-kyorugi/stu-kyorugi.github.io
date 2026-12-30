@@ -206,11 +206,14 @@ function extractAthleteResultFromMarkdown(athleteName, markdown) {
 }
 
 async function supabaseFetch(endpoint, options = {}) {
+  const isJwt = SUPABASE_SERVICE_ROLE_KEY && !SUPABASE_SERVICE_ROLE_KEY.startsWith('sb_secret_');
+  const authHeaders = isJwt
+    ? { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` }
+    : { apikey: SUPABASE_SERVICE_ROLE_KEY };
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`, {
     ...options,
     headers: {
-      apikey: SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+      ...authHeaders,
       'Accept-Profile': 'stu_landslag',
       'Content-Profile': 'stu_landslag',
       'Content-Type': 'application/json',
