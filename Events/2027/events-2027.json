@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "lastVerified": "2027-01-01T15:03:24.813Z",
+  "lastVerified": "2027-01-01T16:50:59.478Z",
   "source": "SimplyCompete + newtpss.eu + STU Tävlingskalender & Uttagningskriterier 2027",
   "driveMasterDoc": "https://docs.google.com/document/d/1L_EY8xp3jfDR2xz7Fe4PanlySDJZk2uQTxFnaUHgs7A/edit",
   "camps": [
@@ -337,8 +337,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1feb6-a559-e1e0-aacd-02ffdf5500ad",
-          "registeredTotal": 125,
-          "registeredInClass": 68,
+          "registeredTotal": 126,
+          "registeredInClass": 69,
           "swedishInClass": [],
           "note": "DAEDO. 3 anmälda juniorer totalt."
         },
@@ -798,7 +798,7 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1feb6-a559-e1e0-aacd-02ffdf5500ad",
-          "registeredTotal": 125,
+          "registeredTotal": 126,
           "registeredInClass": 37,
           "swedishInClass": [],
           "note": "DAEDO. 6 anmälda kadetter totalt."
