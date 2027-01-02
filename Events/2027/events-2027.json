@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "lastVerified": "2027-01-02T06:17:33.406Z",
+  "lastVerified": "2027-01-02T13:50:43.180Z",
   "source": "SimplyCompete + newtpss.eu + STU Tävlingskalender & Uttagningskriterier 2027",
   "driveMasterDoc": "https://docs.google.com/document/d/1L_EY8xp3jfDR2xz7Fe4PanlySDJZk2uQTxFnaUHgs7A/edit",
   "camps": [
@@ -73,8 +73,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
-          "registeredTotal": 92,
-          "registeredInClass": 14,
+          "registeredTotal": 100,
+          "registeredInClass": 16,
           "swedishInClass": [],
           "note": "DAEDO. 12 anmälda kadetter totalt (övriga SWE i tävlingen: 2 seniorer + 2 ledare)."
         },
@@ -153,7 +153,7 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
-          "registeredTotal": 92,
+          "registeredTotal": 100,
           "registeredInClass": 33,
           "swedishInClass": [
             {
@@ -285,8 +285,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
-          "registeredTotal": 92,
-          "registeredInClass": 16,
+          "registeredTotal": 100,
+          "registeredInClass": 20,
           "swedishInClass": [],
           "note": "DAEDO. 10 anmälda juniorer totalt."
         },
@@ -337,7 +337,7 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1feb6-a559-e1e0-aacd-02ffdf5500ad",
-          "registeredTotal": 150,
+          "registeredTotal": 152,
           "registeredInClass": 77,
           "swedishInClass": [],
           "note": "DAEDO. 3 anmälda juniorer totalt."
@@ -430,8 +430,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
-          "registeredTotal": 92,
-          "registeredInClass": 49,
+          "registeredTotal": 100,
+          "registeredInClass": 53,
           "swedishInClass": [
             {
               "name": "Anis Mubarak",
@@ -575,8 +575,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
-          "registeredTotal": 92,
-          "registeredInClass": 49,
+          "registeredTotal": 100,
+          "registeredInClass": 53,
           "swedishInClass": [
             {
               "name": "Anis Mubarak",
@@ -746,8 +746,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1f220-88a0-070c-bd6e-02fffc8655e3",
-          "registeredTotal": 92,
-          "registeredInClass": 14,
+          "registeredTotal": 100,
+          "registeredInClass": 16,
           "swedishInClass": [],
           "note": "DAEDO. 12 anmälda kadetter totalt."
         },
@@ -798,8 +798,8 @@
           "status": "Anmälan öppen",
           "statusType": "open",
           "simplyCompeteId": "11f1feb6-a559-e1e0-aacd-02ffdf5500ad",
-          "registeredTotal": 150,
-          "registeredInClass": 49,
+          "registeredTotal": 152,
+          "registeredInClass": 50,
           "swedishInClass": [],
           "note": "DAEDO. 6 anmälda kadetter totalt."
         },
